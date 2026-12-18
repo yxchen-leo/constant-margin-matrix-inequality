@@ -1,0 +1,12 @@
+RUN check_four
+PASS check_four matched the saved data
+RUN audit_four
+PASS audit_four matched the saved data
+PASS independent calculations agree on all six exceptional cases
+RUN check_three
+PASS check_three matched the saved data
+RUN check_forest
+PASS check_forest matched the saved data
+RUN check_recursions
+PASS check_recursions matched the saved data
+PASS finite checks. Analytic arguments are in the paper.

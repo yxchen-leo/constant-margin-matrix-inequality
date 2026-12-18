@@ -1,0 +1,87 @@
+\section{The inequality}\label{sec:main}
+
+For $k,n\ge1$ let $\cD_{k,n}$ consist of the nonnegative integer
+$k$-by-$k$ matrices whose row and column sums all equal $n$. Fix
+$N>M>0$, let $B=(b_{ij})\in\cD_{k,N}$ and write $C=\binom NM$.
+The question of Navin K.~\cite{MO} asks whether
+\begin{equation}\label{eq:Z}
+ Z(B,M)\defeq C^{k^2-2k}
+ \sum_{\substack{A\in\cD_{k,M}\\A\le B}}
+ \ \prod_{i,j=1}^k
+ \frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}
+ \ \ge\ 1 .
+\end{equation}
+Here $A\le B$ is entrywise. The other entries in a row give
+$0\le M-a_{ij}\le N-b_{ij}$, so the denominators are positive.
+Complementing $A$ within $B$ exchanges $M$ and $N-M$.
+Put $m=\min(M,N-M)$.
+
+\begin{thm}\label{thm:main}
+Inequality~\eqref{eq:Z} holds in each of the following ranges.
+\begin{enumerate}
+\item $1\le k\le4$, for all $M,N$.
+\item $k\ge4$ and $m\ge\max\{3,k/2,T(k,D)\}$, where $3\le D\le k$
+is any upper bound on the number of positive entries in a row and
+\begin{equation}\label{eq:threshold}
+ T(k,D)=\frac{k^2}{\pi(k-1)}
+   \left(\frac{D}{D-1}\right)^{(k-1)(D-1)^2/D}.
+\end{equation}
+\end{enumerate}
+In these ranges, $Z(B,M)=1$ if and only if $B$ is $N$ times a
+permutation matrix.
+\end{thm}
+
+For example, the second part with $D=k$ gives thresholds $12,35,103$
+at orders $4,5,6$, respectively. When at most three entries in each
+row are positive these become $9,18,35$. The first part removes the
+threshold for order four. No cutoff on $N$ is imposed in either part.
+
+Here is the connection to graph covers. For $D'=(d_{ij})\in\cD_{k,n}$ set
+\begin{equation}\label{eq:coeff}
+ c(D')=(n!)^{2k-k^2}\prod_{i,j=1}^k\frac{(n-d_{ij})!}{d_{ij}!},
+ \qquad
+ P_n(X)=\sum_{D'\in\cD_{k,n}}c(D')X^{D'},
+ \quad X^{D'}=\prod_{i,j}X_{ij}^{d_{ij}} .
+\end{equation}
+Factorial cancellation in~\eqref{eq:Z} gives
+\begin{equation}\label{eq:profile}
+ Z(B,M)=\frac{\sum_{A\le B}c(A)c(B-A)}{c(B)}
+       =\frac{[X^B]P_M(X)P_{N-M}(X)}{[X^B]P_N(X)} ,
+\end{equation}
+where $A$ has margins $M$. Section~\ref{sec:cover} derives the
+interpretation of $P_n$ as a permanent averaged over graph covers.
+Thus Theorem~\ref{thm:main} proves a coefficientwise form of the
+inequality in \cite[Conjecture~28]{HKV} in the stated ranges.
+
+\begin{cor}\label{cor:lim}
+For every nonnegative square matrix $X$, the sequence
+$P_n(X)^{1/n}=\Bpern{n}(X)$ converges to $\Bper(X)$. Its limit is
+the infimum of every tail, including the entire sequence.
+\end{cor}
+
+Section~\ref{sec:cover} explains both the consequence of eventual
+subadditivity and the short argument from known bounds that yields
+this corollary independently.
+
+\subsection*{Method and context}
+Each row and column will carry a uniform sample of $m$ out of $N$
+labelled positions. A matrix entry of size $b$ specifies a group of
+$b$ positions at each of its endpoints. The normalized sum is a tensor
+contraction that matches the two counts in each group.
+The principal observation is that matching an entire group along a
+forest preserves real stability. The operation consists of setting
+several variables equal, shifting an exponent and polarizing.
+An edge that closes a cycle does not have a fresh endpoint.
+We handle such edges by matching individual positions and controlling
+the resulting change of weight.
+
+The real-stable approach to lower bounds for binary graphical models
+has a precedent in Straszak and Vishnoi~\cite[Theorem~3.2]{SV}.
+The normalization used here and the binary contraction were recorded
+on the public Left to Solve boards~\cite{board,steps}. We give the
+details to make the argument self-contained apart from standard
+stability results. The new estimates used below keep one edge or one
+row to the end. A fractional bound for forests then reduces order four
+to inequalities on single rows. Section~\ref{sec:finite} specifies the
+finite part of the proof. The general case of~\eqref{eq:Z} outside
+the stated ranges remains open in this work.

@@ -1,0 +1,29 @@
+A coefficient inequality for finite-cover Bethe permanents
+Copyright 2026 Chen Yanxi
+
+Original software, including the Lean sources, Python programs and
+verification scripts, is licensed under the Apache License, Version 2.0
+(LICENSE). To the extent rights attach to the original computation
+outputs, these are also offered under the Apache License, Version 2.0.
+
+The manuscript, its figures and TeX sources in paper/, the PDF in
+output/pdf/ and the paper-source archive are copyright 2026 Chen Yanxi.
+All rights reserved. The software license does not cover these works.
+
+The problem is due to Navin K.
+https://mathoverflow.net/questions/198423
+The public discussion at Left to Solve provided the overlap formulation,
+the binary contraction and related approaches. See the paper, HISTORY.md
+and docs/contributions.md for source credits and the scope of the work.
+https://lefttosolve.com/p/mo-198423
+https://lefttosolve.com/p/mo-198423.R1.H2
+No third-party Lean statement or board transcript is distributed here.
+
+The build scripts, release checks and compiled-type comparator include
+code reused or adapted from software by Chen Yanxi, Apache-2.0.
+https://github.com/yxchen-leo/record-lattice-triangles/tree/v1.0.0
+https://github.com/yxchen-leo/powers-of-two-traces
+https://github.com/yxchen-leo/planar-cosine-sums
+The Lean replay script is adapted for this project's module graph and
+the release verifier checks the local coverage and paper. Mathlib, Lean
+and the other external tools retain their respective licenses.

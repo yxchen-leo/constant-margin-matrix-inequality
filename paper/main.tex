@@ -1,0 +1,36 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={A coefficient inequality for finite-cover Bethe permanents},
+  pdfsubject={Nonnegative integer matrices with constant margins},
+  pdfkeywords={Bethe permanent, graph covers, stable polynomials, hypergeometric distribution}}
+\title[A coefficient inequality for Bethe permanents]{A coefficient inequality for\\ finite-cover Bethe permanents}
+\author{Chen Yanxi}
+\date{December 18, 2026\quad Version 1.0.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 05A20. Secondary 05C70, 15A15, 60C05}
+\keywords{Bethe permanent, graph cover, constant margins, real stability, hypergeometric law}
+\begin{document}
+\begin{abstract}
+Let $P_n$ be the expected permanent of a uniformly random $n$-fold
+permutation lift of a square matrix of indeterminates. We prove the
+coefficientwise inequality $P_{m+n}\le P_mP_n$ for matrices of order
+at most four. Equality at a given exponent matrix of margins $m+n$
+holds exactly on multiples of permutation matrices. Our proof in order
+three is analytic. For order four we reduce to a finite calculation
+verified with rational arithmetic. For each higher order we give a
+uniform explicit threshold on $\min(m,n)$ above which the same result
+holds. The proof uses real stability to contract a forest of groups
+of variables. A convex interpolation controls the remaining edges.
+We also identify the equality cases after nonnegative evaluation
+and give a counterexample to a termwise dilation argument.
+\end{abstract}
+\maketitle
+\input{sections/01-result}
+\input{sections/02-slots}
+\input{sections/03-costs}
+\input{sections/04-forest}
+\input{sections/05-order-three}
+\input{sections/06-order-four}
+\input{sections/07-finite}
+\input{sections/08-cover}
+\input{references}
+\end{document}

@@ -1,0 +1,114 @@
+\section{The finite calculation}\label{sec:finite}
+
+We describe the calculation in \texttt{computations/check\_four.py}
+in enough detail to reproduce it. All tests of sign use integer or
+rational arithmetic.
+
+\subsection*{Bounds for logarithms}
+Factor powers of two out of each positive integer. For $1\le x\le2$
+let $z=(x-1)/(x+1)$. The series for the inverse hyperbolic tangent gives
+\[
+ 0\le\log x-2\sum_{j=0}^{29}\frac{z^{2j+1}}{2j+1}
+ \le \frac{2z^{61}}{61(1-z^2)}.
+\]
+Round these lower and upper bounds outwards to multiples of $10^{-25}$
+before forming integer linear combinations. For a negative coefficient
+use the opposite endpoint. Obtain $\log(j!)$ by addition and
+$\log\binom ab$ by subtraction. For~\eqref{eq:grid} enumerate the
+nondecreasing four-tuples of sum $m$ with last entry below $m$.
+Table~\ref{tab:grid} gives lower bounds on $L_m$ minus the largest
+left side, rounded down in units of $1/1000$.
+\begin{table}[ht]
+\caption{Grid vertices and lower bounds on the gaps}\label{tab:grid}
+\centering
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+$m$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\\midrule
+Number of rows & 1&2&4&5&8&10&14&17&22&26\\
+Gap $\times 1000$ &232&172&160&290&369&422&460&525&575&615\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Rows for small margins}
+The remaining pairs $1\le m\le11$, $2m\le N<8m$ number
+$\sum_{m=1}^{11}6m=396$. Write $bm=Ni+r$ with $0\le r<N$.
+By interpolation,
+\begin{align*}
+ N\ell(b)
+  &=(N-r)\log\binom{N-b}{m-i}+r\log\binom{N-b}{m-i-1}
+       -N\log\binom Nm\\
+  &\qquad-b\big(m\log m+(N-m)\log(N-m)-N\log N\big),
+\end{align*}
+omitting the second term when $r=0$. Let $w(b)$ be an upper bound on
+$(N^2+3(N-b)^2)N\ell(b)$ for each $0\le b<N$ obtained as above.
+Start with $D_0(0)=0$, $D_0(u)=-\infty$ for $1\le u\le N$. Compute
+\[
+ D_{a+1}(u)=\max_{0\le b\le\min(u,N-1)}
+                  \big(D_a(u-b)+w(b)\big),\qquad 0\le a<4 .
+\]
+This includes repetitions and covers precisely the nonpure rows at
+$a+1=4$, $u=N$. Add an upper bound on $N^3\log g$ to $D_4(N)$.
+The result bounds $N^3 S_i$ from above for any nonpure row. It is
+negative for 390 pairs.
+
+For the six remaining pairs Table~\ref{tab:cases} gives an upper bound
+$A$ on the score of a nonpure row, and an upper bound $A'$ for a row
+with at least one entry not divisible by the indicated integer $d$.
+The second bound uses the same weights and direct enumeration of
+nondecreasing rows. Both are rounded up to millionths.
+Since $d\mid N$, every column with one entry indivisible by $d$ has
+at least two. Thus at least two rows satisfy the stronger bound as
+soon as one entry fails divisibility. The other two rows, including
+any pure rows, have score at most $A$. Now $2(A+A')<0$ in all six
+cases, so~\eqref{eq:average} gives strictness.
+
+\begin{table}[ht]
+\caption{Exceptional pairs. Matrix counts refer to the case $d\mid b_{ij}$
+for all $i,j$. The last column gives the smallest $Z$ strictly above 1.}
+\label{tab:cases}
+\centering
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$N$&$m$&$d$& $10^6 A$ & $10^6 A'$ & Labelled & Orbits & Minimum\\\midrule
+4 &2&2& 26059& $-477385$&282&5&3\\
+6 &3&2&113101& $-312316$&2008&12&3\\
+9 &3&3&  9621& $-265719$&2008&12&$1911/500$\\
+8 &4&2&138781& $-288937$&10147&43&3\\
+12&4&3& 26255& $-255764$&10147&43&4\\
+10&5&2& 17811& $-266256$&40176&106&3\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Divisible matrices}
+It remains to take $B=dB_0$ with $B_0\in\cD_{4,N/d}$, $N/d\le5$.
+Enumerate $B_0$ by filling successive rows subject to the remaining
+column sums. The fourth row is determined. Take the lexicographically
+least sorted list of rows over all column permutations. This identifies
+exactly the orbits under independent row and column permutations,
+which preserve~\eqref{eq:Z}. Across the six parameter pairs this
+gives 64,768 labelled matrices and 221 orbits.
+
+For each representative enumerate in row $i$ the vectors $a$ of sum
+$m$ with $0\le a_j\le b_{ij}$. Set
+\[
+ W_i(a)=\prod_{j=1}^4
+   \frac{\binom{b_{ij}}{a_j}}{\binom{N-b_{ij}}{m-a_j}}.
+\]
+Initialize $T_0(0)=1$ and $T_0(u)=0$ otherwise. At each row compute
+$T_i(u)=\sum_a W_i(a)T_{i-1}(u-a)$ for $u\in\{0,\ldots,m\}^4$,
+taking outside values to be zero. Row denominators can be cleared
+before the recurrence and restored at the end. Then
+$Z=C^8T_4(m,m,m,m)$. Direct comparison gives $Z=1$ on the scaled
+permutations and $Z>1$ on all other representatives, with minima as in
+Table~\ref{tab:cases}. Together with Section~\ref{sec:four}, this
+finishes the proof of Theorem~\ref{thm:main}.
+
+\subsection*{Independent calculation}
+The second program \texttt{audit\_four.py} uses the series for
+$-\log(1-z)$ on $0\le z\le1/2$, with remainder at most
+$z^{70}/(70(1-z))$ after 69 terms. It enumerates all 357,095
+nonpure sorted rows over the 396 pairs and recovers the same six
+exceptions. It constructs both $B_0$ and $A$ as sums of permutation
+matrices, removing duplicates. This is exhaustive by Hall's theorem,
+since a positive regular bipartite multigraph has a perfect matching
+and removal of that matching lowers its degree by one. Evaluating
+\eqref{eq:profile} directly gives the same orbit counts, equality
+test and strict minima.

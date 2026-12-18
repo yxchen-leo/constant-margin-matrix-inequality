@@ -1,0 +1,83 @@
+\section{An analytic proof in order three}\label{sec:three}
+
+For $k=1$ the normalized value is 1. For $k=2$, the entries of $B$
+alternate between $b$ and $N-b$ around a square. Once one entry of $A$
+is fixed, the other three are determined. Every feasible term has
+weight 1 and the number of terms is the support size of $h_b$.
+This is 1 exactly for a scaled permutation matrix.
+
+For order three, include the zero entries as edges in $K_{3,3}$.
+Take three smallest entries as $F$, and let $t$ be their maximum.
+Each row has an entry at most $N/3$, so $t\le N/3$. Ties can be
+resolved so that the other six edges give a connected graph.
+Indeed, a cut with $i$ rows and $j$ columns on one side has size
+$3i+3j-2ij$. A three-edge cut can only isolate a vertex. In that
+case the three smallest entries have sum $N$, forcing every entry to
+equal $N/3$. We can then take a perfect matching for $F$.
+
+The six remaining edges contain a unique cycle. Select $e$ on that
+cycle. We have $t\le b_e\le N-t$, using an adjacent cycle edge for
+the upper bound. If $t=N/3$, we can ensure $b_e=N/3$. Indeed at most
+two entries are below $N/3$. Each entry above $N/3$ must be in a row
+and a column containing a smaller entry. This leaves at most two
+positions above $N/3$, while the cycle has length at least four.
+Figure~\ref{fig:support} shows a choice of $F,e$.
+\input{figures/cycle}
+
+Set $b=\min(b_e,N-b_e)$. Proposition~\ref{prop:edge} gives
+\begin{equation}\label{eq:k3}
+ Z(B,m)\ge\frac{\prod_{f\in F}\rho_{b_f}}{H_b}
+       \ge\frac{(1-t/N)^{3/2}}{H_b}.
+\end{equation}
+For $t\le1$ the numerator in the first bound is 1. Hence we may
+suppose $t\ge2$ and $N\ge6$. The second inequality is now strict.
+
+\smallskip\noindent
+\emph{Case $m\ge3$, $N\ge7$.}
+Sampling without replacement yields $h_b(0)\le(1-b/N)^m$.
+If $b\ge3$, the other masses are bounded by
+Lemma~\ref{lem:peak}. If $b=2$, then $t=2$ and
+$h_b(1)\le7/12<(5/7)^{3/2}$, $h_b(2)\le1/4$.
+Thus $H_b\le(1-t/N)^{3/2}$.
+
+\smallskip\noindent
+\emph{Case $m=2$.}
+The same bound holds for $h_b(0)$ and $h_b(2)$.
+If $t<N/3$, then $t\le(N-1)/3$ and
+\[
+ h_b(1)\le\frac{N}{2(N-1)}
+  \le\left(\frac{2N+1}{3N}\right)^{3/2}
+  \le (1-t/N)^{3/2}.
+\]
+For the middle inequality, square and clear denominators. The
+difference is $N^3(5N^2-16N-40)+4N^2+16N+4>0$ for $N\ge5$.
+If $t=N/3$ take $b=N/3$, so that
+$h_b(1)=4N/(9(N-1))\le8/15<(2/3)^{3/2}$.
+
+\smallskip\noindent
+\emph{Case $m=1$.}
+For a split edge of fraction $x=b_f/N\le1/3$, interpolation gives
+\[
+ \log\rho_{b_f}=x(N-1)\log q-(1-x)\log(1-x)
+ \ge -x-(1-x)\log(1-x)\ge\tfrac13\log(1-x).
+\]
+The first inequality follows from $\log(1+y)\le y$. For the second
+use $4/3-x\ge1$ and $-\log(1-x)\ge x$. The comparison is strict for
+$x>0$. Hence the first numerator in~\eqref{eq:k3} is greater than
+$1-t/N\ge H_b$.
+
+\smallskip\noindent
+\emph{Case $N=6$, $m=3$.}
+Here $t=b=2$ and $H_2=3/5$. If one of the split edges has size less
+than two, the numerator in~\eqref{eq:k3} is at least $2/3$.
+Otherwise every entry is 2. The all-ones matrix $A$ has normalized
+weight $20^3/3^9$. On any two rows and two columns alternately add
+and subtract 1 at the four corners, giving 18 distinct further
+matrices. These terms alone contribute
+$(20^3/3^9)(1+18(3/4)^4)>1$.
+
+We have obtained strictness for $t\ge2$. If $t=1$ then $H_b<1$.
+If $t=0$, every cycle of positive edges survives deletion of $F$ and
+we can take a positive $e$ on it, again giving $H_b<1$. A forest of
+positive edges can only have isolated full edges, as is seen by
+examining a leaf. This proves all assertions in order three.

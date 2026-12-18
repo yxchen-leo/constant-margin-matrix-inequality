@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A coefficient inequality for finite-cover Bethe permanents
+  description: We prove a coefficient inequality for the expected permanent of a random permutation lift
+    through order four, with an equality criterion and an explicit sufficient condition for higher orders. Two
+    exact programs check the finite part in order four. The Lean sources verify selected lemmas.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: A coefficient inequality for finite-cover Bethe permanents
+    authors:
+      - Chen Yanxi
+    id: output/pdf/ConstantMarginInequality.pdf
+    type: paper
+    relationship: formalizes
+    location: Selected results in Sections 1, 2, 4, 6 and 8. See docs/lean-bridge.md.
+    note: The manuscript is excluded from the software license.
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05A20
+    - 05C70
+    - 15A15
+    - 60C05
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - gpt-6.3-astra
+      tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python and Tectonic.
+  notes: Extensive AI assistance in derivation, implementation, checks and exposition. See
+    docs/contributions.md.
+status:
+  scope: Seven interface results and ten supporting lemmas. The seven placeholders in Challenge.lean specify
+    types and are outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: MatchingSlot.contract
+      file: lean/MatchingSlot.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: ForestCharge.component
+      file: lean/ForestCharge.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: ForestCharge.residual
+      file: lean/ForestCharge.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: ForestCharge.four_rows
+      file: lean/ForestCharge.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: ForestCharge.curvature
+      file: lean/ForestCharge.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: CoverMass.profile
+      file: lean/CoverMass.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: TailLimit.log_limit
+      file: lean/TailLimit.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+fidelity:
+  divergences: Selected statements only. Graph, stability, analytic and enumeration arguments in the
+    manuscript are outside the formalization. The tail argument assumes the specified bounds. See
+    docs/lean-bridge.md.
+review:
+  status: agent-reviewed
+  notes: Review included proof analysis, exact computations, compiled type comparisons and axiom checks using
+    Codex. No independent peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Lemma 2.2, scalar implication under the determinant and capacity bounds
+      lean: MatchingSlot.contract
+      module: lean/MatchingSlot.lean
+      status: proved
+    - source: Lemma 4.1, component mass estimate
+      lean: ForestCharge.component
+      module: lean/ForestCharge.lean
+      status: proved
+    - source: Equation (4.1), remaining weight assuming prefix inequalities
+      lean: ForestCharge.residual
+      module: lean/ForestCharge.lean
+      status: proved
+    - source: Equation (6.1), summation of the four omitted-row bounds
+      lean: ForestCharge.four_rows
+      module: lean/ForestCharge.lean
+      status: proved
+    - source: Section 6, final positivity estimate for the curvature
+      lean: ForestCharge.curvature
+      module: lean/ForestCharge.lean
+      status: proved
+    - source: Equation (1.4), the normalized summand identity
+      lean: CoverMass.profile
+      module: lean/CoverMass.lean
+      status: proved
+    - source: Corollary 1.2, log limit assuming the tail lower and product bounds
+      lean: TailLimit.log_limit
+      module: lean/TailLimit.lean
+      status: proved
+acknowledgements: Navin K. posed the original matrix question. Public notes on Left to Solve contributed the
+  normalization and binary contraction. See docs/contributions.md.
+repository:
+  role: substantive-development

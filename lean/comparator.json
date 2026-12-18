@@ -1,0 +1,19 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "MatchingSlot.contract",
+  "ForestCharge.component",
+  "ForestCharge.residual",
+  "ForestCharge.four_rows",
+  "ForestCharge.curvature",
+  "CoverMass.profile",
+  "TailLimit.log_limit"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}

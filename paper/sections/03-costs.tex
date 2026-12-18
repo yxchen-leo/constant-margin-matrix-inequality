@@ -1,0 +1,119 @@
+\section{Splitting an edge and keeping a constraint}\label{sec:costs}
+
+For $0\le b\le N$ and $s$ in the support of $h_b$ define
+\begin{equation}\label{eq:w}
+ w_b(s)=\frac{Cp^s q^{b-s}}{\binom{N-b}{m-s}} .
+\end{equation}
+Let $\log\rho_b$ be the value at $pb$ of the linear interpolation of
+$\log w_b(s)$ between consecutive integers. In particular
+$\rho_0=\rho_1=1$ and $\rho_N=g$. The latter convention will be used
+for a row kept to the end. An edge of size $N$ is an isolated component
+and can always be processed in the forest.
+
+\begin{lem}\label{lem:split}
+In addition to matching a forest, suppose we wish to match a disjoint
+set $F$ of further edges. We can replace each $f\in F$ by pairwise
+matches of its individual positions, with suitable positive rescalings
+of those variables. This gives a lower bound with a factor
+$\prod_{f\in F}\rho_{b_f}$. The rescalings preserve the starting
+capacity and stability.
+\end{lem}
+\begin{proof}
+For one edge of size $b$ pair its two sets of positions by any
+bijection. Conditionally on all vertex group counts, the internal
+orderings in the different groups are independent and uniform.
+Different counts give zero under either type of matching. At equal
+counts $s$, the probability of matching every position is
+$1/\binom bs$. The mean weight of the binary matches is therefore
+$1/(\binom bs p^s q^{b-s})$. The desired weight $1/h_b(s)$ is
+$w_b(s)$ times this mean. This comparison can be multiplied over $F$,
+also in the presence of any further nonnegative function of the counts.
+
+The binomial coefficients are log-concave, so the interpolated
+$\log w_b$ is convex. A supporting line at $pb$ gives some $t_b>0$
+for which
+\begin{equation}\label{eq:tilt}
+        w_b(s)\ge \rho_b\, t_b^{s-pb}.
+\end{equation}
+The factor after $\rho_b$ is implemented by multiplying the $b$ row
+variables by $t_b$ and the polynomial by $t_b^{-pb}$. This preserves
+both stability and capacity. All rescalings may be done before any
+binary contractions, so Lemma~\ref{lem:binary} applies successively.
+\end{proof}
+
+\begin{prop}\label{prop:edge}
+Suppose that after deleting a set $F$ and one more edge $e$ the
+positive edges form a forest. Then
+\begin{equation}\label{eq:edge}
+ Z(B,m)\ge H_{b_e}^{-1}\prod_{f\in F}\rho_{b_f}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Use Lemmas~\ref{lem:tree} and~\ref{lem:split} and set all remaining
+variables to 1. Only $e$ is open. The total numbers of selections on
+the two sides both equal $km$. Equality of counts on every other edge
+forces equality on $e$, so the last weight is at least $1/H_{b_e}$.
+\end{proof}
+
+\begin{prop}\label{prop:row}
+Remove a row $r$. Let $L$ be any forest in the remaining graph, and
+let $F$ consist of the positive edges in the remaining graph outside
+$L$. Then
+\begin{equation}\label{eq:row}
+ Z(B,m)\ge \frac{1}{g}
+   \left(\prod_j\rho_{b_{rj}}\right)\prod_{f\in F}\rho_{b_f}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Retain the corresponding positions at the columns, initially leaving
+out the random sample at $r$. In configurations matching all edges
+outside $r$, the open column counts $s_j$ satisfy $\sum_j s_j=m$ by
+conservation. Averaging the missing row over its uniform law gives
+the factor
+\[
+ \frac1C\prod_j\frac{\binom{b_{rj}}{s_j}}{h_{b_{rj}}(s_j)}
+   =\frac1g \prod_j w_{b_{rj}}(s_j).
+\]
+Apply~\eqref{eq:tilt} also to these groups. The column variables
+record nonselections, so the rescaling is now $1/t_b$ with compensating
+factor $t_b^{qb}$. All these rescalings can again be made before the
+binary matches. On configurations that do not match outside the row,
+the binary matching weights are already zero. The result follows from
+capacity at the all-ones vector.
+\end{proof}
+
+\subsection*{A bound independent of the rounding of $pb$}
+For real $x>0$ put
+\[
+ g(x)=\frac{\Gamma(x+1)}{\Gamma(px+1)\Gamma(qx+1)}p^{px}q^{qx},
+ \qquad g(N)=g.
+\]
+The function
+\[
+ R(x)=\log\Gamma(x+1)-(x+\tfrac12)\log x+x-\tfrac12\log(2\pi)
+\]
+satisfies Binet's formula~\cite[Eq.~5.9.10]{DLMF}
+\begin{equation}\label{eq:binet}
+ R(x)=2\int_0^\infty\frac{\arctan(t/x)}{\exp(2\pi t)-1}\dd t.
+\end{equation}
+In particular $R$ is positive and decreasing, with strictly increasing
+derivative. Differentiation under the integral on compact positive
+intervals follows by domination, using
+$\partial_x\arctan(t/x)=-t/(x^2+t^2)$.
+
+\begin{lem}\label{lem:rho}
+For $0<b<N$ one has $\rho_b>\sqrt{1-b/N}$.
+Also $g<(2\pi Npq)^{-1/2}$.
+\end{lem}
+\begin{proof}
+Extending the binomial coefficient by gamma functions gives a convex
+extension of $\log w_b$ by convexity of $\log\Gamma$. It lies below
+its linear interpolation. Evaluating at $pb$ gives
+$\rho_b\ge g(N)/g(N-b)$. Moreover
+\begin{equation}\label{eq:gamma}
+ \log\big(\sqrt{2\pi pqx}\,g(x)\big)=R(x)-R(px)-R(qx).
+\end{equation}
+The right side is negative and its derivative
+$R'(x)-pR'(px)-qR'(qx)$ is positive. These two properties give both
+inequalities.
+\end{proof}

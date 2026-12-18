@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and
+  computations. See NOTICE for license scope and attribution.
+title: A coefficient inequality for finite-cover Bethe permanents (Lean proofs and replication materials)
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+version: 1.0.0
+date-released: '2026-12-18'
+abstract: We prove a coefficient inequality for the expected permanent of a random permutation lift through
+  order four, with an equality criterion and an explicit sufficient condition for higher orders. Two exact
+  programs check the finite part in order four. The Lean sources verify selected lemmas.
+keywords:
+  - Bethe permanent
+  - graph covers
+  - constant margins
+  - stable polynomials
+  - Lean 4
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/constant-margin-matrix-inequality
+preferred-citation:
+  type: unpublished
+  title: A coefficient inequality for finite-cover Bethe permanents
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
+  url:
+    https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.0.0/output/pdf/ConstantMarginInequality.pdf

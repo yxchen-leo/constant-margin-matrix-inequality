@@ -1,0 +1,36 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+COMPILE CoverDefinitions
+COMPILE MatchingSlot
+COMPILE ForestCharge
+COMPILE CoverMass
+COMPILE TailLimit
+COMPILE Solution
+COMPILE Audit
+AXIOMS MatchingSlot.slotRayleigh Classical.choice Quot.sound propext
+AXIOMS MatchingSlot.slotYoung Classical.choice Quot.sound propext
+AXIOMS MatchingSlot.witness Classical.choice Quot.sound propext
+AXIOMS MatchingSlot.contract Classical.choice Quot.sound propext
+AXIOMS ForestCharge.square_sum Classical.choice Quot.sound propext
+AXIOMS ForestCharge.component Classical.choice Quot.sound propext
+AXIOMS ForestCharge.abel_bound Classical.choice Quot.sound propext
+AXIOMS ForestCharge.prefix_gain Classical.choice Quot.sound propext
+AXIOMS ForestCharge.residual Classical.choice Quot.sound propext
+AXIOMS ForestCharge.four_rows Classical.choice Quot.sound propext
+AXIOMS ForestCharge.curvature Classical.choice Quot.sound propext
+AXIOMS CoverMass.choose_value Classical.choice Quot.sound propext
+AXIOMS CoverMass.edge Classical.choice Quot.sound propext
+AXIOMS CoverMass.profile Classical.choice Quot.sound propext
+AXIOMS TailLimit.linear_bound Classical.choice Quot.sound propext
+AXIOMS TailLimit.tail_limit Classical.choice Quot.sound propext
+AXIOMS TailLimit.log_limit Classical.choice Quot.sound propext
+COMPILE Challenge
+MATCH MatchingSlot.contract
+MATCH ForestCharge.component
+MATCH ForestCharge.residual
+MATCH ForestCharge.four_rows
+MATCH ForestCharge.curvature
+MATCH CoverMass.profile
+MATCH TailLimit.log_limit
+REPLAY leanchecker -v --fresh Audit
+PASS fresh replay including all listed lemmas and their dependency closure

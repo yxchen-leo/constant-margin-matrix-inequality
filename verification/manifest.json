@@ -1,0 +1,81 @@
+{
+ "title": "A coefficient inequality for finite-cover Bethe permanents",
+ "version": "1.0.0",
+ "author": "Chen Yanxi",
+ "date": "2026-12-18",
+ "repository": "https://github.com/yxchen-leo/constant-margin-matrix-inequality",
+ "assistance": {
+  "framework": "OpenAI Codex",
+  "model": "gpt-6.3-astra"
+ },
+ "paper": "output/pdf/ConstantMarginInequality.pdf",
+ "paper_sha256": "2a3deeebfff71aafb39f6714ee2855915c7ac9a63e98a33c0490f1c2ee76c905",
+ "pages": 14,
+ "tex_files": 12,
+ "build_time_utc": "2026-12-18T09:55:13+00:00",
+ "tex_engine": "Tectonic 0.17.0+20260731",
+ "platform": "Windows x86-64",
+ "python": "3.13.13",
+ "computations": {
+  "finished_utc": "2026-12-18T09:45:04+00:00",
+  "main": {
+   "lattice_rows": 109,
+   "small_parameters": 396,
+   "exceptional_parameters": 6,
+   "matrix_orbits": 221,
+   "labelled_matrices": 64768
+  },
+  "second": {
+   "poisson_rows": 109,
+   "finite_rows": 357095,
+   "exceptional_parameters": 6,
+   "matrices": 64768,
+   "classes": 221
+  },
+  "order_three_supplement": {
+   "graph_orbits": 1270,
+   "orbits_and_margins": 7476,
+   "labelled_including_complements": 415345,
+   "direct_evaluations": 1059,
+   "peak_checks": 40922,
+   "charge_checks": 44280,
+   "uniform_six_exception": 1
+  }
+ },
+ "lean": "4.33.1",
+ "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+ "local_modules": 8,
+ "fresh_replay_utc": "2026-12-18T09:56:50+00:00",
+ "axiom_lists": [
+  "MatchingSlot.slotRayleigh",
+  "MatchingSlot.slotYoung",
+  "MatchingSlot.witness",
+  "MatchingSlot.contract",
+  "ForestCharge.square_sum",
+  "ForestCharge.component",
+  "ForestCharge.abel_bound",
+  "ForestCharge.prefix_gain",
+  "ForestCharge.residual",
+  "ForestCharge.four_rows",
+  "ForestCharge.curvature",
+  "CoverMass.choose_value",
+  "CoverMass.edge",
+  "CoverMass.profile",
+  "TailLimit.linear_bound",
+  "TailLimit.tail_limit",
+  "TailLimit.log_limit"
+ ],
+ "type_matches": [
+  "MatchingSlot.contract",
+  "ForestCharge.component",
+  "ForestCharge.residual",
+  "ForestCharge.four_rows",
+  "ForestCharge.curvature",
+  "CoverMass.profile",
+  "TailLimit.log_limit"
+ ],
+ "proof_placeholders": 0,
+ "specification_placeholders": 7,
+ "formal_scope": "Selected lemmas only, including a tail limit under explicit assumptions. See docs/lean-bridge.md.",
+ "verification": "agent-reviewed"
+}

@@ -1,4 +1,4 @@
-# Reproducing version 1.0.0
+# Reproducing repository release v1.0.1
 
 Start at the repository root. Use Python 3.10 or later, with assertions enabled. On systems with separate Python commands, use `python3` for `python`. The calculation scripts require only the standard library. The Git checkout should use LF line endings as in [.gitattributes](../.gitattributes).
 

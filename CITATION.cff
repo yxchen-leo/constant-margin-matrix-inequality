@@ -7,7 +7,7 @@ type: software
 authors:
   - family-names: Chen
     given-names: Yanxi
-version: 1.0.0
+version: 1.0.1
 date-released: '2026-12-18'
 abstract: We prove a coefficient inequality for the expected permanent of a random permutation lift through
   order four, with an equality criterion and an explicit sufficient condition for higher orders. Two exact
@@ -29,4 +29,4 @@ preferred-citation:
   year: 2026
   notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
   url:
-    https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.0.0/output/pdf/ConstantMarginInequality.pdf
+    https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.0.1/output/pdf/ConstantMarginInequality.pdf

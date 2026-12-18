@@ -1,6 +1,6 @@
 {
  "title": "A coefficient inequality for finite-cover Bethe permanents",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": "Chen Yanxi",
  "date": "2026-12-18",
  "repository": "https://github.com/yxchen-leo/constant-margin-matrix-inequality",
@@ -77,5 +77,7 @@
  "proof_placeholders": 0,
  "specification_placeholders": 7,
  "formal_scope": "Selected lemmas only, including a tail limit under explicit assumptions. See docs/lean-bridge.md.",
- "verification": "agent-reviewed"
+ "verification": "agent-reviewed",
+ "tag": "v1.0.1",
+ "manuscript_version": "1.0.0"
 }

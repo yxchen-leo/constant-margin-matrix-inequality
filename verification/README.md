@@ -1,5 +1,7 @@
 # Verification record
 
+Repository release v1.0.1 updates the documentation. The logs cover the unchanged manuscript, computations and Lean sources from v1.0.0.
+
 | Artifact | Scope |
 | --- | --- |
 | [manifest.json](manifest.json) | Versions, digests, counts, completion times and formal coverage |

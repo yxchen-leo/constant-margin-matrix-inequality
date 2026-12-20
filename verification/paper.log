@@ -1,11 +1,28 @@
-Tectonic 0.17.0+20260731
-SOURCE_DATE_EPOCH=1797552000
-python -B scripts/build_paper.py --cached
-python -B scripts/package_arxiv.py
-PASS tectonic ConstantMarginInequality.pdf (152107 bytes)
+PASS tectonic ConstantMarginInequality.pdf (177872 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS build/paper-source.zip (12 TeX files)
-The separate build and tracked PDF have identical bytes.
-14 pages rendered and inspected. Title and author metadata checked.
-10 external hyperlinks. No unresolved cross-references.
-SHA-256 2a3deeebfff71aafb39f6714ee2855915c7ac9a63e98a33c0490f1c2ee76c905
+PASS tectonic ConstantMarginInequality.pdf (177872 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS rebuilt the manuscript from a fresh ZIP extraction
+ZIP ConstantMarginInequality-arXiv.zip 53 files SHA256 5f17a36008724b07fe4beda6d34023238c3b046a9613909ddfe45062b35c5f22
+
+Layout check using Poppler
+US Letter, 18 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  28.75  28.75  48.15  25.40
+02  28.58  28.40  27.52  38.81
+03  28.58  28.40  27.52  46.21
+04  28.58  28.40  27.52  33.34
+05  28.58  28.22  27.52  38.63
+06  28.58  28.40  27.52  31.75
+07  28.58  28.40  27.52  52.39
+08  28.58  28.40  27.52  32.10
+09  28.58  28.40  27.52  35.10
+10  28.58  28.40  27.52  33.69
+11  28.58  28.40  27.52  35.45
+12  28.58  28.58  27.52  32.63
+13  28.58  28.40  27.52  36.34
+14  28.58  28.40  27.52  35.10
+15  28.58  28.40  27.52  35.98
+16  28.75  28.58  27.52  37.92
+17  28.58  28.40  27.52  127.88
+18  29.10  28.75  27.52  148.17
+All page margins passed, including the running heads and page numbers.

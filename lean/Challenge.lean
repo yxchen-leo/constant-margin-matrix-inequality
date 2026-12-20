@@ -1,6 +1,108 @@
-import CoverDefinitions
-import Mathlib.Analysis.Subadditive
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Combinatorics.Hall.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+/- Shared rational functions for the profile identity. -/
+
+namespace CoverMass
+set_option autoImplicit false
+
+/-- One factorial ratio in the coefficient. -/
+def factor (n d : ℕ) : ℚ := ((n-d).factorial : ℚ) / d.factorial
+
+variable {I : Type*} [Fintype I]
+
+/-- The coefficient for an arbitrary finite set of entries. -/
+def coeff (k n : ℕ) (d : I → ℕ) : ℚ :=
+  (n.factorial : ℚ) ^ (2*(k : ℤ)-(k : ℤ)^2) * ∏ i, factor n (d i)
+
+end CoverMass
+
+/- The two problem definitions below adapt @caprest's statement for mo-198423
+   at lefttosolve2/open-math-agents, commit 7a565c6b4cad04e0ae5bdeca9ca0a252ec228be6.
+   Changes include the namespace, documentation and local use of Classical.
+   See UPSTREAM-NOTICE.txt and the repository NOTICE. -/
+namespace Margin
+open Finset
+set_option autoImplicit false
+
+/-- Every row and every column has the same prescribed sum. -/
+def hasMargins {k : ℕ} (m : ℕ) (A : Fin k → Fin k → ℕ) : Prop :=
+  (∀ i, (∑ j, A i j) = m) ∧ ∀ j, (∑ i, A i j) = m
+
+/-- Matrices dominated by B with the given common margin. -/
+noncomputable def lowerMatrices {k : ℕ} (m : ℕ) (B : Fin k → Fin k → ℕ) :
+    Finset (Fin k → Fin k → Fin (m + 1)) :=
+  open scoped Classical in
+    Finset.univ.filter fun A =>
+      hasMargins m (fun i j => (A i j).val) ∧ ∀ i j, (A i j).val ≤ B i j
+
+variable {k m n : ℕ}
+
+/-- The entries of a bounded matrix, regarded as natural numbers. -/
+def entries (A : Fin k → Fin k → Fin (m+1)) : Fin k → Fin k → ℕ :=
+  fun i j => (A i j).val
+
+/-- One summand in the unnormalized question. -/
+def weight (m n : ℕ) (B : Fin k → Fin k → ℕ) (A : Fin k → Fin k → Fin (m+1)) : ℚ :=
+  ∏ i, ∏ j, ((B i j).choose (A i j).val : ℚ) / ((n-B i j).choose (m-(A i j).val) : ℚ)
+
+/-- The sum on the right of the catalogue's lower bound. -/
+noncomputable def total (m n : ℕ) (B : Fin k → Fin k → ℕ) : ℚ :=
+  ∑ A ∈ lowerMatrices m B, weight m n B A
+
+/-- The coefficient c(B) of (1.3), indexing entries by pairs. -/
+def coeff (n : ℕ) (B : Fin k → Fin k → ℕ) : ℚ :=
+  CoverMass.coeff k n (fun ij : Fin k × Fin k => B ij.1 ij.2)
+
+/-- The coefficient convolution for a split at m. -/
+noncomputable def convolution (m n : ℕ) (B : Fin k → Fin k → ℕ) : ℚ :=
+  ∑ A ∈ lowerMatrices m B, coeff m (entries A) *
+    coeff (n-m) (fun i j => B i j - (A i j).val)
+
+/-- All matrices with the specified margins, each encoded once. -/
+noncomputable def matrices (k n : ℕ) : Finset (Fin k → Fin k → Fin (n+1)) :=
+  lowerMatrices n (fun _ _ => n)
+
+/-- The monomial of the given exponent matrix at X. -/
+noncomputable def monomial (X : Fin k → Fin k → ℝ) (B : Fin k → Fin k → ℕ) : ℝ :=
+  ∏ i, ∏ j, X i j ^ B i j
+
+/-- Evaluate the finite polynomial of (1.3). -/
+noncomputable def evaluate (n : ℕ) (X : Fin k → Fin k → ℝ) : ℝ :=
+  ∑ B ∈ matrices k n, (coeff n (entries B) : ℝ) * monomial X (entries B)
+
+/-- Entry at (i,j) in n times the permutation matrix of p. -/
+def scaled (p : Equiv.Perm (Fin k)) (n : ℕ) (i j : Fin k) : ℕ :=
+  if j = p i then n else 0
+
+/-- A permutation is supported when all its chosen entries are nonzero. -/
+def supports (X : Fin k → Fin k → ℝ) (p : Equiv.Perm (Fin k)) : Prop :=
+  ∀ i, X i (p i) ≠ 0
+
+/-- A coefficient inequality on the support with its equality criterion. -/
+def sharp (m n : ℕ) (X : Fin k → Fin k → ℝ) : Prop :=
+  ∀ B : Fin k → Fin k → ℕ, hasMargins n B → monomial X B ≠ 0 →
+    coeff n B ≤ convolution m n B ∧
+      (coeff n B = convolution m n B ↔ ∃ p, B = scaled p n)
+
+/-- The degree-n root, used only at positive n in the limit and tail statements. -/
+noncomputable def degreeRoot (X : Fin k → Fin k → ℝ) (n : ℕ) : ℝ :=
+  evaluate n X ^ (n : ℝ)⁻¹
+
+end Margin
 
 /- Statement comparison only. This file is compiled separately from Solution.
    It contains no proof relied upon by any other local module. -/
@@ -69,3 +171,128 @@ theorem log_limit (P : ℕ → ℝ) (L : ℕ) (hL : 0 < L) (h : ℝ) (hh : 0 < h
   sorry
 
 end TailLimit
+
+namespace Margin
+open Finset
+set_option autoImplicit false
+
+variable {k m n l : ℕ}
+variable {B : Fin k → Fin k → ℕ} {X : Fin k → Fin k → ℝ}
+
+theorem positiveDenom (hm : m ≤ n) (h : hasMargins n B) {A : Fin k → Fin k → Fin (m+1)}
+    (ha : A ∈ lowerMatrices m B) (i j : Fin k) :
+    0 < (n - B i j).choose (m - (A i j).val) := by
+  sorry
+
+theorem symmetric (hm : m ≤ n) (hb : hasMargins n B) :
+    total m n B = total (n-m) n B := by
+  sorry
+
+theorem profileSum (hm : m ≤ n) (h : hasMargins n B) :
+    convolution m n B / coeff n B =
+      (n.choose m : ℚ) ^ ((k : ℤ)^2 - 2*(k : ℤ)) * total m n B := by
+  sorry
+
+theorem comparison (hm : m ≤ n) (h : hasMargins n B) :
+    (n.choose m : ℚ) ^ (2*(k : ℤ) - (k : ℤ)^2) ≤ total m n B ↔
+    coeff n B ≤ convolution m n B := by
+  sorry
+
+theorem unique_matrix (A : Fin k → Fin k → ℕ) (ha : hasMargins m A) (hab : ∀ i j, A i j ≤ B i j) :
+    ∃! U : Fin k → Fin k → Fin (m+1), U ∈ lowerMatrices m B ∧ entries U = A := by
+  sorry
+
+theorem expansion (m l : ℕ) (X : Fin k → Fin k → ℝ) :
+    evaluate m X * evaluate l X =
+    ∑ B ∈ matrices k (m+l), (convolution m (m+l) (entries B) : ℝ) *
+      monomial X (entries B) := by
+  sorry
+
+theorem pointwise (m l : ℕ) (X : Fin k → Fin k → ℝ) (hx : ∀ i j, 0 ≤ X i j)
+    (h : ∀ B : Fin k → Fin k → ℕ, hasMargins (m+l) B → monomial X B ≠ 0 →
+      ((m+l).choose m : ℚ) ^ (2*(k : ℤ) - (k : ℤ)^2) ≤ total m (m+l) B) :
+    evaluate (m+l) X ≤ evaluate m X * evaluate l X := by
+  sorry
+
+theorem perm_equality (p : Equiv.Perm (Fin k)) (hm : m ≤ n) :
+    total m n (scaled p n) = (n.choose m : ℚ) ^ (2*(k : ℤ) - (k : ℤ)^2) := by
+  sorry
+
+theorem totalTwo (hm : m ≤ n) {C : Fin 2 → Fin 2 → ℕ} (hc : hasMargins n C) :
+    total m n C = (min (min m (n-m)) (min (C 0 0) (n-C 0 0)) : ℕ) + (1 : ℚ) := by
+  sorry
+
+theorem orderTwo (hp : 0 < m) (hm : m < n) {C : Fin 2 → Fin 2 → ℕ} (hc : hasMargins n C) :
+    1 ≤ total m n C ∧ (total m n C = 1 ↔ C 0 0 = 0 ∨ C 0 0 = n) := by
+  sorry
+
+theorem smallOrders : ∀ k M N : ℕ, 0 < k → k ≤ 2 → 0 < M → M < N →
+    ∀ B : Fin k → Fin k → ℕ, hasMargins N B →
+    (N.choose M : ℚ) ^ (2 * (k : ℤ) - (k : ℤ) ^ 2) ≤
+      ∑ A ∈ lowerMatrices M B, ∏ i, ∏ j,
+        ((B i j).choose (A i j).val : ℚ) / ((N - B i j).choose (M - (A i j).val) : ℚ) := by
+  sorry
+
+theorem numericalSmall (hk : 0 < k) (hb : k ≤ 2) (hp : 0 < m) (hl : 0 < l)
+    (X : Fin k → Fin k → ℝ) (hx : ∀ i j, 0 ≤ X i j) :
+    evaluate (m+l) X ≤ evaluate m X * evaluate l X := by
+  sorry
+
+theorem decompose (hb : hasMargins n B) :
+    ∃ P : Fin n → Equiv.Perm (Fin k),
+      (∀ t i, 0 < B i (P t i)) ∧ ∀ i j, B i j = ∑ t, scaled (P t) 1 i j := by
+  sorry
+
+theorem zero_eval (hn : 0 < n) (h : ¬∃ p, supports X p) : evaluate n X = 0 := by
+  sorry
+
+theorem evaluated_sharp (hm : 0 < m) (hl : 0 < l) (hx : ∀ i j, 0 ≤ X i j)
+    (h : sharp m (m+l) X) :
+    evaluate (m+l) X ≤ evaluate m X * evaluate l X ∧
+      (evaluate (m+l) X = evaluate m X * evaluate l X ↔
+        ∀ p q, supports X p → supports X q → p = q) := by
+  sorry
+
+theorem sharpSmall (hk : 0 < k) (hk' : k ≤ 2) (hp : 0 < m) (hm : m < n)
+    (X : Fin k → Fin k → ℝ) : sharp m n X := by
+  sorry
+
+theorem evaluated_small (hk : 0 < k) (hk' : k ≤ 2) (hm : 0 < m) (hl : 0 < l)
+    (hx : ∀ i j, 0 ≤ X i j) :
+    evaluate (m+l) X ≤ evaluate m X * evaluate l X ∧
+      (evaluate (m+l) X = evaluate m X * evaluate l X ↔
+        ∀ p q, supports X p → supports X q → p = q) := by
+  sorry
+
+theorem scaled_coeff (p : Equiv.Perm (Fin k)) (n : ℕ) : coeff n (scaled p n) = 1 := by
+  sorry
+
+theorem matching_bound (hx : ∀ i j, 0 ≤ X i j) (p : Equiv.Perm (Fin k)) (n : ℕ) :
+    (∏ i, X i (p i)) ^ n ≤ evaluate n X := by
+  sorry
+
+theorem positive_iff (hn : 0 < n) (hx : ∀ i j, 0 ≤ X i j) :
+    0 < evaluate n X ↔ ∃ p, supports X p := by
+  sorry
+
+open Filter Set Topology
+
+theorem from_coefficients {L : ℕ} (hL : 0 < L) (hx : ∀ i j, 0 ≤ X i j)
+    (h : ∀ i j, L ≤ i → L ≤ j → ∀ C, hasMargins (i+j) C → monomial X C ≠ 0 →
+      ((i+j).choose i : ℚ) ^ (2*(k : ℤ) - (k : ℤ)^2) ≤ total i (i+j) C) :
+    Tendsto (degreeRoot X) atTop (𝓝 (sInf (degreeRoot X '' Ici L))) := by
+  sorry
+
+theorem limit_small (hk : 0 < k) (hk' : k ≤ 2) (hx : ∀ i j, 0 ≤ X i j) {L : ℕ} (hL : 0 < L) :
+    Tendsto (degreeRoot X) atTop (𝓝 (sInf (degreeRoot X '' Ici L))) := by
+  sorry
+
+theorem from_limsup (X : Fin k → Fin k → ℝ) (b : ℝ)
+    (lo : ∀ n, 0 < n → b ≤ degreeRoot X n)
+    (bounded : IsBoundedUnder (· ≤ ·) atTop (degreeRoot X))
+    (hs : limsup (degreeRoot X) atTop = b) :
+    Tendsto (degreeRoot X) atTop (𝓝 b) ∧
+      ∀ L : ℕ, 0 < L → sInf (degreeRoot X '' Ici L) = b := by
+  sorry
+
+end Margin

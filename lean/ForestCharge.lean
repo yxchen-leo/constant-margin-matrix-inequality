@@ -1,7 +1,10 @@
-import MatchingSlot
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.GCongr
+module
 
+public import MatchingSlot
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 /-!
 # Fractional estimate for a weighted forest
 

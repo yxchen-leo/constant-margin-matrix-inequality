@@ -1,21 +1,43 @@
-# Mathematical statements checked in Lean
+# From the earlier coefficient theorem to MathOverflow 198423
 
-The Lean development isolates 17 results used in the argument. Seven have a separate interface in [Challenge.lean](../lean/Challenge.lean). The table identifies the mathematical content of these seven. The other ten are supporting lemmas. [Audit.lean](../lean/Audit.lean) lists every declaration in the axiom check.
+The [original problem](https://mathoverflow.net/questions/198423) and [catalogue statement by @caprest](https://github.com/lefttosolve2/open-math-agents/blob/7a565c6b4cad04e0ae5bdeca9ca0a252ec228be6/statements/mo-198423.lean) ask for the same inequality. This page describes how to check the answer for every order. The [theorem map](theorem-map.md) records the separate proofs in this repository's 4.35.0 project.
 
-| Paper | Lean theorem | What the theorem uses and proves |
-| --- | --- | --- |
-| Lemma 2.2 | [MatchingSlot.contract](../lean/MatchingSlot.lean) | For nonnegative $A,B,C,D$ with $AD\le BC$ and complementary positive $p,q$, a scalar lower bound $Lx^py^q\le A+Bx+Cy+Dxy$ implies $L\le B/p+C/q$. Zero coefficients are allowed. |
-| Lemma 4.1 | [ForestCharge.component](../lean/ForestCharge.lean) | Given bounds on the number of edges and the total mass of a component with $a$ rows and $b$ columns, the sum of $2x-x^2$ is at most $a+b-1$. |
-| Equation (4.1) | [ForestCharge.residual](../lean/ForestCharge.lean) | For decreasing weights with a nonnegative final weight and a prefix inequality on selected edges, the residual weight is bounded by the weighted sum of $(1-x)^2$. |
-| Equation (6.1) | [ForestCharge.four_rows](../lean/ForestCharge.lean) | Given each of the four inequalities with one omitted row, sum and rearrange them. |
-| Section 6 | [ForestCharge.curvature](../lean/ForestCharge.lean) | The final quadratic estimate for the second derivative is positive when $r\le m$, $t>0$ and $\ell\le 7/10$. On paper $r=j+1$ and $\ell=\log 2$. |
-| Equation (1.4) | [CoverMass.profile](../lean/CoverMass.lean) | Rational identity for one normalized summand. The index set is any finite type. The complementary entry bounds are hypotheses. Apply it to all pairs of matrix indices, then sum. |
-| Corollary 1.2 | [TailLimit.log_limit](../lean/TailLimit.lean) | Given $L>0$, $h>0$, the lower bound $P_n\ge h^n$ for $n\ge L$ and submultiplicativity for both indices at least $L$, the sequence $\log(P_n)/n$ tends to its tail infimum. |
+## What is being compared
 
-## Checking the boundary
+* The order k is positive. The integers M and N satisfy 0 < M < N, so N is positive. Both row and column sums of the nonnegative integer matrix B equal N.
+* The sum is over nonnegative integer matrices A of margin M with A bounded entry by entry by B. Every entry is at most M. Thus `Fin (M+1)` includes the endpoint and encodes each admissible matrix exactly once. See `Margin.unique_matrix` and `Margin.legal_iff` in [MatrixBridge.lean](../lean/MatrixBridge.lean).
+* The other entries of the row have sum M minus the chosen entry of A. Their sum in B is N minus the corresponding entry. This proves the bound between the two indices in the lower binomial coefficient, hence strict positivity of the denominator. A zero entry of B contributes the factor $1/\binom NM$ before normalization.
+* The exponent $2k-k^2$ is an integer. It is 1 at order one, 0 at order two and negative at every larger order. In order one the single term is $\binom NM$. For the all-ones matrix of order two with M = 1 and N = 2 the two admissible terms each have weight 1. The comparison is strict in that example.
 
-The [shared definitions](../lean/CoverDefinitions.lean) define the rational factorial expressions. [Solution.lean](../lean/Solution.lean) imports the proof modules. The seven `sorry` terms are confined to the independent specification. Neither the solution nor its audit imports that specification. [CheckTypes.lean](../scripts/CheckTypes.lean) loads the two compiled environments separately and compares the level parameters and Lean expressions of the seven theorem types. This is a local type comparison, separate from kernel replay and from any external registry.
+## Implication in all orders
 
-The proof closure has no placeholders. Each audited result uses at most `propext`, `Quot.sound` and `Classical.choice`. The [log](../verification/lean.log) records the module order, types compared and replay result.
+The [earlier formalization by yukiiqwq245](https://github.com/yukiiqwq245/Math/tree/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28) proves [HKV.coefficientwise](https://github.com/yukiiqwq245/Math/blob/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28/HKV28/Conjecture28.lean#L17-L20) for splits into two margins. For a table B it bounds its factorial coefficient by the sum of the products of coefficients for all pairs of tables adding to B. This is an inequality for each exponent matrix. A comparison of numerical evaluations alone would not give the required implication.
 
-The arguments establishing stability of polynomials, the graph construction of the greedy forest, the analytic comparisons involving interpolation and the gamma function, and the reduction to finite computations are in the paper. The two Python checks are outside the kernel. The Lean statement of the tail limit takes the upper and lower bounds as hypotheses. It does not formalize graph covers or identify the limit with the Bethe permanent. The matrix theorem as a whole is a paper proof with a finite computational part in order four.
+[HKVBridge.lean](../scripts/prior/HKVBridge.lean) bijects the split tables with the admissible A. The second table is B minus A. Dividing by the positive coefficient of B and multiplying by the signed power of the binomial coefficient gives precisely the unnormalized sum. The lemma `TableTranslation.identity` computes this equality in the reals. Then `TableTranslation.of_coeff` uses order reflection for the rational embedding to recover the rational conclusion.
+
+[HKVAnswer.lean](../scripts/prior/HKVAnswer.lean) applies this implication to the earlier result. The conclusion `verified_MO198423` has all the original quantifiers. The driver keeps the catalogue definitions and theorem type, replacing only the declaration header and the placeholder proof to obtain the proposition `OMA.S_mo_198423.Target`. There is no order cutoff and no assertion about equality in this proposition.
+
+## Reproduction with Lean 4.33.1
+
+Use Python 3.10 or later, Git, elan, a trusted Lean toolchain and a matching compiled Mathlib cache. The following POSIX shell example starts in this repository. It downloads two pinned public inputs into a new temporary directory. Inspect the external sources before building. For a machine without network access, prepare these inputs and the dependencies in advance.
+
+```sh
+set -eu
+tmp=$(mktemp -d)
+git -c core.autocrlf=false clone --no-checkout --filter=blob:none https://github.com/yukiiqwq245/Math.git "$tmp/Math"
+git -C "$tmp/Math" -c core.autocrlf=false checkout --detach da72eb5945121186f9d72424a25da563e4517c8f
+hkv="$tmp/Math/Conjecture28"
+curl -fLsS https://raw.githubusercontent.com/lefttosolve2/open-math-agents/7a565c6b4cad04e0ae5bdeca9ca0a252ec228be6/statements/mo-198423.lean -o "$tmp/mo-198423.lean"
+(cd "$hkv" && lake exe cache get)
+prefix=$(cd "$hkv" && lean --print-prefix)
+python -B scripts/prior/verify.py --hkv "$hkv" \
+  --statement "$tmp/mo-198423.lean" --bin "$prefix/bin" --build "$tmp/check"
+```
+
+The [input inventory](../scripts/prior/sources.json) pins the 46 external sources, Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, the original statement and its derived type, and the two local proofs. Use LF line endings. The script checks the manifest, revisions of Git checkouts and input hashes. The compiler and compiled dependencies must come from trusted installations. They are separate from the release.
+
+For a project with the same dependencies already built, add `--project PATH`. This selects that project's Lake manifest and package directory. An optional `--audit-only` checks the inputs and executable paths without building. Use a fresh directory for each full rerun.
+
+The driver builds the 46 imported files, the statement and the two translation modules from source. It checks both axiom reports and runs `leanchecker -v --fresh HKVAnswer`. The result is recorded in `report.json` under the chosen build directory. See the [release record](../verification/prior.json).
+
+These translation files import the earlier development in its original Lean environment. They are independent of the 4.35.0 project, use the older import convention and are excluded from its 30-statement comparison. Neither the external project nor a copy of its proof is distributed here.

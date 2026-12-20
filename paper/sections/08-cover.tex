@@ -1,5 +1,9 @@
 \section{Permanents of graph covers}\label{sec:cover}
 
+We now pass from a single exponent matrix in~\eqref{eq:profile}
+to a weighted sum over all exponent matrices. We first check
+that this evaluation has the stated graph-cover interpretation.
+
 In an $n$-fold permutation lift of $X$, replace each $X_{ij}$ by
 $X_{ij}\Pi_{ij}$ where the $\Pi_{ij}$ are independent uniform
 $n$-by-$n$ permutation matrices. The expectation of the permanent
@@ -10,21 +14,16 @@ $(n!)^{2k}/\prod_{ij}(d_{ij}!)^2$ choices. In block $(i,j)$ the
 probability of mapping its specified set onto the specified set at
 the other endpoint is $1/\binom n{d_{ij}}$. When this happens in
 every block, the matching is unique for those partitions. Multiplication
-gives $c(D')$. The $n$-th root of the expectation for $X\ge0$ is the
-degree-$n$ Bethe permanent~\cite{Vontobel,HKV}. The ordinary Bethe
-permanent has the variational form
-\[
- \Bper(X)=\max_Y\prod_{ij}
-   (X_{ij}/y_{ij})^{y_{ij}}(1-y_{ij})^{1-y_{ij}},
-\]
-where $Y$ is doubly stochastic and supported on the support of $X$.
-Factors with zero exponent equal 1. We use value zero if there is no
-feasible $Y$.
+gives $c(D')$ in~\eqref{eq:coeff}. Thus the expected permanent
+is $P_n(X)$, whose $n$-th root for $X\ge0$ is $\Bpern{n}(X)$.
+Theorem~\ref{thm:main} also tells us when equality survives
+evaluation.
 
 \begin{cor}\label{cor:point}
 Let $u,v$ be positive integers, and let $X$ be a nonnegative $k$-by-$k$
-matrix. If $k\le4$, or if $k\ge5$ and $\min(u,v)$ meets the threshold
-of Theorem~\ref{thm:main} for a row degree bound $D$ of $X$, then
+matrix. Suppose $k\le4$, or $k\ge5$ and each row of $X$ has
+at most $D$ positive entries for some $3\le D\le k$ with
+$\min(u,v)\ge\max\{3,k/2,T(k,D)\}$. Then
 \[
  \Bpern{u+v}(X)^{u+v}\le \Bpern{u}(X)^u\,\Bpern{v}(X)^v .
 \]
@@ -32,66 +31,102 @@ Equality holds exactly when the support of $X$ contains at most one
 perfect matching.
 \end{cor}
 \begin{proof}
-Take $M=u$, $N=u+v$. Every contributing exponent matrix is supported
-on the support of $X$. By~\eqref{eq:profile}, every coefficient
-difference there is nonnegative. If the support contains two distinct
-permutation matrices $R,S$, then $B=(N-1)R+S$ contributes a strict
-difference. Conversely, by the perfect matching decomposition every
-supported $B$ is a sum of $N$ supported permutation matrices. When the
-support has at most one such matrix, only equality terms can occur.
+Put $M=u$ and $N=u+v$. Every $B$ with $X^B>0$ is supported on
+the positive entries of $X$ and hence inherits the row bound
+when $k\ge5$. By \eqref{eq:profile} and Theorem~\ref{thm:main},
+\[
+ [X^B](P_uP_v-P_{u+v})=c(B)\big(Z(B,u)-1\big)\ge0
+\]
+for each such exponent matrix, with strict inequality unless $B$
+is a scaled permutation. If $X$ supports two distinct permutation
+matrices $R,S$, then $B=uR+vS$ contributes a strictly positive term.
+Conversely, by the decomposition in Section~\ref{sec:finite}, each
+supported $B$ is a sum of $N$ supported permutation matrices.
+If the support has at most one perfect matching, each contributing
+$B$ is therefore a scaled permutation, or there are no such $B$.
+In either case equality holds.
 \end{proof}
 
-This is the product form of the comparison in \cite[Conjecture~28]{HKV},
-also stated in \cite[Conjecture~65]{Huang}. The product form is
-meaningful even when the right side vanishes. For arbitrary order
-the comparison when $u=1$ was already obtained in
-\cite[Appendix~F]{HKV}. The conjecture implies convergence by
-subadditivity, as observed there. The eventual form of subadditivity
-suffices and also identifies a tail whose infimum is the limit.
+Corollary~\ref{cor:point} gives the product form of
+\cite[Conjecture~28]{HKV} and~\cite[Conjecture~65]{Huang}
+in the stated ranges. The product inequality remains meaningful at
+$P_{u+v}(X)=0$. For every order the case $P_{v+1}(X)\le P_1(X)P_v(X)$
+is already in~\cite[Appendix~F, Lemma~35]{HKV}, and the entire
+product inequality follows from~\cite{Prior}. Huang, Kashyap and
+Vontobel explain after Conjecture~28 how full subadditivity implies
+convergence. Here we first use only the eventual inequality in
+Corollary~\ref{cor:point}.
 
 \begin{proof}[Proof of Corollary~\ref{cor:lim}]
-If the support has no perfect matching, Hall's condition fails and all
-the terms vanish. In this case no supported doubly stochastic matrix
-exists either.
-Otherwise take a matching of weight $h>0$. The corresponding scaled
-permutation has coefficient 1, so $P_n(X)\ge h^n$ for every $n$.
-Let $a_n=\log P_n(X)$, and take $L=1$ for $k\le4$, or any integer
-$L$ meeting the threshold for $k\ge5$ (one can take $D=k$).
-By Corollary~\ref{cor:point}, $a_{u+v}\le a_u+a_v$ for $u,v\ge L$.
+If the support has no perfect matching, there are no supported
+exponent matrices of positive margin by the decomposition in
+Section~\ref{sec:finite}. A doubly stochastic $Y$ supported on $X$
+would satisfy Hall's condition by summing over any subset of rows.
+Thus both $P_n(X)$ and $\Bper(X)$ vanish in this case.
 
-For fixed $t\ge L$ write $n=jt+r$ with $L\le r<L+t$ for every
-$n\ge L$. Induction gives $a_n\le ja_t+a_r$. As $r$ ranges over a
-fixed finite set, $\limsup_n a_n/n\le a_t/t$. Taking the infimum
-over $t\ge L$ gives convergence to that infimum, which is bounded
-below by $\log h$. The formula
-$\limsup_n P_n(X)^{1/n}=\Bper(X)$ of
-\cite[Theorem~39]{Vontobel}, \cite[Proposition~13]{HKV} identifies the limit.
+Otherwise let $h>0$ be the product of the entries on a perfect
+matching. The corresponding scaled permutation has coefficient 1
+by~\eqref{eq:coeff}, so $P_n(X)\ge h^n$ for every $n\ge1$.
+Let $a_n=\log P_n(X)$. Take $L=1$ for $k\le4$ and an integer
+$L\ge\max\{3,k/2,T(k,k)\}$ for $k\ge5$. By Corollary~\ref{cor:point},
+$a_{u+v}\le a_u+a_v$ whenever $u,v\ge L$.
 
-For the infimum over all indices, an argument using only known bounds
-also proves convergence independently. Lift a maximizing $Y$ using
-the same permutation blocks as $X$. The lifted $Y$ is doubly
-stochastic and each factor of the product above is repeated $n$ times,
-apart from extra factors 1. Each lift of $X$ has a perfect matching
-obtained by lifting the fixed positive matching. By Gurvits's lower
-bound~\cite[Theorem~2.2]{Gurvits}, its permanent is at least
-$\Bper(X)^n$. Hence $P_n(X)^{1/n}\ge\Bper(X)$ for every $n$. Together
-with the limsup formula this proves the full assertion.
+Fix $t\ge L$. For $n\ge L$, write $n=jt+r$ with $L\le r<L+t$.
+By induction on $j$ we have $a_n\le ja_t+a_r$. Since $r$ ranges
+over a fixed finite set, $\limsup_n a_n/n\le a_t/t$. Hence
+\[
+ \log h\le\inf_{t\ge L}\frac{a_t}{t}
+ \le\liminf_n\frac{a_n}{n}\le\limsup_n\frac{a_n}{n}
+ \le\inf_{t\ge L}\frac{a_t}{t}.
+\]
+After exponentiation, the limit is the infimum of that tail.
+To identify it we use~\cite[Theorem~39]{Vontobel}
+and~\cite[Proposition~13]{HKV}, which give
+\begin{equation}\label{eq:limsup}
+ \limsup_{n\to\infty}P_n(X)^{1/n}=\Bper(X).
+\end{equation}
+
+For the infimum over all indices, the following argument from
+known bounds also proves convergence independently. Fix a maximizer
+$Y$ in~\eqref{eq:objective} and any lift $\widetilde X$.
+Using the same permutation blocks we obtain a doubly stochastic
+$\widetilde Y$ supported on $\widetilde X$. At $\widetilde Y$,
+each factor of~\eqref{eq:objective} for $Y$ occurs $n$ times,
+with the additional zero positions contributing 1.
+The positive matching of $X$ lifts to a positive matching, so
+$\per(\widetilde X)>0$. Applying~\cite[Theorem~2.2]{Gurvits}
+to $\widetilde X$ and then evaluating the maximum at $\widetilde Y$
+gives
+\[
+ \per(\widetilde X)\ge\Bper(\widetilde X)\ge\Bper(X)^n .
+\]
+Averaging over the lifts gives $P_n(X)^{1/n}\ge\Bper(X)$ for
+every $n\ge1$. By~\eqref{eq:limsup} the sequence converges to
+this lower bound, which is therefore the infimum of every tail.
 \end{proof}
 
-\subsection*{Why dilation alone does not settle the question}
+\subsection*{An obstruction to comparing grouped summands under doubling}
 For fixed $B,M$, Theorem~\ref{thm:main} applies to $(tB,tM)$ for
-all large integers $t$. A bound $Z(2B,2M)\le Z(B,M)^2$ would then
-imply the original inequality. The following obstruction concerns
-only the attempt to compare the summands after grouping them by their
-sum. Denote a normalized summand of~\eqref{eq:Z} by $W_B(A)$.
+every sufficiently large integer $t$. To deduce~\eqref{eq:Z}
+at the original margins by doubling, it would suffice to have
+\[
+ Z(2^{j+1}B,2^{j+1}M)\le Z(2^jB,2^jM)^2
+ \qquad(j\ge0).
+\]
+Indeed, iteration would give $1\le Z(2^jB,2^jM)\le Z(B,M)^{2^j}$
+for large $j$. A comparison for each group of summands with the same
+sum of exponent matrices fails, as the following example shows.
+
+Denote a normalized summand of~\eqref{eq:Z} by $W_B(A)$.
 Let $R$ be a cyclic permutation of length 12, written as a matrix.
 Take
 \[
  N=7,\quad M=3,\quad B=I+3R+3R^2,\quad A'=I+5R\le2B.
 \]
 Any splitting $A'=A_1+A_2$ with $A_i\le B$ of margins 3 is supported
-on $I,R$. The column conditions force the diagonal entries of $A_1$
-to be constant around the cycle. Thus the two summands in either
+on $I,R$. Write $a_i$ for the diagonal entries of $A_1$. Its entries on
+$R$ are $3-a_i$, so column sums give $a_i=a_{i-1}$ cyclically.
+Since $A_1\le A'$, the $a_i$ are all 0 or all 1. Thus the two summands in either
 order are $3R$ and $I+2R$. Each has weight $(7/16)^{12}$, whereas
 $W_{2B}(A')=(13/64)^{12}$. Consequently
 \[
@@ -102,20 +137,29 @@ A bound on the full sum would have to allow compensation across
 different exponent matrices.
 
 \subsection*{Attribution and verification}
-The question is due to Navin K.~\cite{MO}. The public discussion
-\cite{board} includes the normalization by \texttt{mariebks} and the
-binary contraction discussed by \texttt{yuka30240}, who also gave a
-comparison for omissions incident to one vertex. The same discussion
-includes arguments for two selections and the balanced split, and
-a high-girth estimate. The author's earlier
-notes on the forest argument and the low orders are listed in
-\cite{steps}. No priority claim is made for the underlying problem,
-the binary contraction or those earlier comparisons.
+Navin K.~\cite{MO} posed the problem. The general coefficient
+inequality in~\cite{Prior} predates the present proof. We make no
+claim of priority for the inequality or its equality cases.
+
+On the Left to Solve board~\cite{board}, \texttt{mariebks} gives
+the normalization in note 2653743 and discusses $2M=N$ in notes
+2653743 and 2653756. The notes of \texttt{yuka30240} discuss
+binary contraction (2502968, citing 2386522), the case $m=2$
+(2502982 and 2504269), a bound in terms of the girth (2503600)
+and omissions at a single vertex (2762309). The author's
+notes~\cite{steps} concern matching groups on a forest (2811255),
+order three (2811937), the general threshold (2812628) and
+order four (2812649).
 
 Chen Yanxi used OpenAI Codex (model \texttt{gpt-6.3-astra}) for
-mathematical development, computation, Lean proofs and preparation of
-the manuscript. The accompanying repository contains the two programs
-used for Section~\ref{sec:finite} and Lean proofs of selected scalar
-inequalities, a coefficient identity and the tail limit argument.
-The stability, analytic and
-enumeration arguments still require review as mathematical proofs.
+mathematical development, computation, Lean proofs and preparation
+of this manuscript. The two programs in Section~\ref{sec:finite}
+check the finite inequalities and counts. The accompanying Lean
+project proves \eqref{eq:profile}, the cases $k=1,2$ of
+Theorem~\ref{thm:main}, selected scalar estimates, the deduction of
+Corollary~\ref{cor:point} from the corresponding coefficient bounds
+with equality and the limit arguments with their stated inputs.
+The stability and analytic arguments in higher orders, the finite
+enumerations and the cited variational results lie outside that
+formalization. A separate Lean calculation translates the earlier
+theorem~\cite{Prior} to the rational inequality in~\cite{MO}.

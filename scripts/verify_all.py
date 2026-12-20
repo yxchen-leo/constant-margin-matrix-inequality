@@ -1,64 +1,51 @@
-"""Recompute the finite proof and supplemental examples. Python >= 3.10."""
-
+"""Reproduce one manuscript, ancillary archive, finite tests and Lean checks."""
 import argparse
-import json
-from pathlib import Path
-import subprocess
-import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-COMPUTATIONS = ROOT / "computations"
-PROOF = ["check_four", "audit_four"]
-EXTRA = ["check_three", "check_forest", "check_recursions"]
+import build_paper
+import check_computations
+import check_lean
+import package_arxiv
+import verify_release
 
 
-def require(predicate, description):
-    if not predicate:
-        raise SystemExit("FAIL " + description)
-
-
-def rerun(name):
-    print("RUN", name, flush=True)
-    run = subprocess.run([sys.executable, "-B", "-E", str(COMPUTATIONS / (name + ".py"))],
-                         cwd=COMPUTATIONS, stdout=subprocess.PIPE, check=True)
-    value = json.loads(run.stdout)
-    saved = json.loads((COMPUTATIONS / "results" / (name + ".json")).read_bytes())
-    require(value == saved, name + " output differs from stored JSON")
-    print("PASS", name, "matched the saved data", flush=True)
-    return value
-
-
-def compare(proof, audit):
-    first = proof["totals"]
-    second = audit["totals"]
-    require(first["lattice_rows"] == second["poisson_rows"] == 109, "grid")
-    require(first["small_parameters"] == 396 and second["finite_rows"] == 357095, "rows")
-    require(first["matrix_orbits"] == second["classes"] == 221, "orbits")
-    require(first["labelled_matrices"] == second["matrices"] == 64768, "labelled matrices")
-    rows = proof["exceptions"]
-    require(len(rows) == len(audit["cases"]) == 6, "exception count")
-    for item in rows:
-        require(item["score_upper_millionths"] >= 0 and
-                item["score_upper_millionths"] + item["nondivisible_upper_millionths"] < 0,
-                "rounded exceptional scores")
-    def data(row, fields):
-        return tuple(row[key] for key in ("n", "m", "divisor", *fields))
-    a = sorted(data(x, ["labelled", "orbit_count", "least_nonpermutation_value"]) for x in rows)
-    b = sorted(data(x, ["matrices", "classes", "min_strict"]) for x in audit["cases"])
-    require(a == b, "exceptional triples, counts and least strict values")
-    print("PASS independent calculations agree on all six exceptional cases", flush=True)
-
-
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--proof-only", action="store_true", help="skip supplemental examples")
-    opts = cli.parse_args()
-    require(sys.version_info >= (3, 10) and __debug__, "use Python 3.10+ without -O")
-    compare(*(rerun(name) for name in PROOF))
-    if not opts.proof_only:
-        for name in EXTRA:
-            rerun(name)
-    print("PASS finite checks. Analytic arguments are in the paper.")
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    build_paper.arguments(parser)
+    check_lean.arguments(parser)
+    parser.add_argument("--paper-only", action="store_true",
+                        help="Build the paper, check finite examples and test the ZIP")
+    parser.add_argument("--worktree", action="store_true",
+                        help="Check edited sources without enforcing the release hashes")
+    parser.add_argument("--quick", action="store_true",
+                        help="Verify the inventory, recreate the source archive and run all five computations")
+    parser.add_argument("--proof-only", action="store_true",
+                        help="Run only the two finite calculations for Section 7")
+    opts = parser.parse_args()
+    if opts.proof_only:
+        if opts.quick or opts.paper_only or opts.lake_comparator:
+            parser.error("--proof-only is a separate computation check")
+        check_computations.verify(proof_only=True)
+        return
+    if opts.quick:
+        if opts.worktree or opts.paper_only or opts.lake_comparator:
+            parser.error("--quick requires a release checkout and does not run compilers")
+        verify_release.verify()
+        check_computations.verify()
+        package_arxiv.package(package_arxiv.DEFAULT, False, opts.engine, opts.cached)
+        print("PASS quick checks. Lean and TeX compilers were not run.")
+        return
+    if opts.paper_only and opts.lake_comparator:
+        parser.error("The Linux comparator requires the Lean checks")
+    if not opts.worktree:
+        verify_release.verify()
+    root = build_paper.ROOT
+    build_paper.build(root / "paper", root / "build" / build_paper.PDF,
+                      opts.engine, opts.cached)
+    check_computations.verify()
+    package_arxiv.package(package_arxiv.DEFAULT, True, opts.engine, opts.cached)
+    if not opts.paper_only:
+        check_lean.verify(opts)
+    print("PASS manuscript and computations" if opts.paper_only else "PASS all checks")
 
 
 if __name__ == "__main__":

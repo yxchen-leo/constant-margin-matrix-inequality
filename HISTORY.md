@@ -1,5 +1,12 @@
 # History
 
+## Version 1.1.0 · 20 December 2026
+
+* Correct the account of higher orders. The [earlier coefficient theorem](https://github.com/yukiiqwq245/Math/blob/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28/HKV28/Conjecture28.lean#L17-L20) implies the full non-strict inequality. The 18 December account did not identify this prior solution. The author recorded it in [Left to Solve](https://lefttosolve.com/p/mo-198423/) note 2846429 that day.
+* Publish a [Lean 4.33.1 reproduction](docs/lean-bridge.md) of the implication to the original rational question. The general coefficient theorem remains in its author's repository.
+* Give the normalization and its inverse, spell out the support assumptions, explain the finite bounds and separate the two convergence arguments. The revised manuscript has 18 pages.
+* Extend the independent project from seven to 30 compared statements. This includes orders one and two, the all-order conversion, supported permutations and conditional limit arguments. The 4.35.0 build checks 64 declarations and replays the proof dependencies. All five computation programs run independently of this build.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Restore the lift dimension and the higher-order threshold in GitHub math. Distinguish the row bounds for the coefficient and numerical statements, and identify the tail limit. The manuscript and proof sources are unchanged from v1.0.0.

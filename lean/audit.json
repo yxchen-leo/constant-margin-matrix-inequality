@@ -1,0 +1,156 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Analysis.Subadditive",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Combinatorics.Hall.Basic",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
+      "module": "CoverDefinitions",
+      "imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Analysis.Subadditive",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Combinatorics.Hall.Basic",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
+      "module": "TailLimit",
+      "imports": [
+        "Mathlib.Analysis.Subadditive",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "MatchingSlot",
+      "imports": [
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CoverMass",
+      "imports": [
+        "CoverDefinitions",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "ForestCharge",
+      "imports": [
+        "MatchingSlot",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "MatrixBridge",
+      "imports": [
+        "CoverMass"
+      ]
+    },
+    {
+      "module": "SmallOrders",
+      "imports": [
+        "MatrixBridge"
+      ]
+    },
+    {
+      "module": "Support",
+      "imports": [
+        "SmallOrders",
+        "Mathlib.Combinatorics.Hall.Basic"
+      ]
+    },
+    {
+      "module": "CoverLimit",
+      "imports": [
+        "Support",
+        "TailLimit",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "MatchingSlot",
+        "ForestCharge",
+        "CoverLimit",
+        "TailLimit"
+      ]
+    },
+    {
+      "module": "Audit",
+      "imports": [
+        "Solution"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "MatchingSlot.slotRayleigh",
+    "MatchingSlot.slotYoung",
+    "MatchingSlot.witness",
+    "ForestCharge.square_sum",
+    "ForestCharge.abel_bound",
+    "ForestCharge.prefix_gain",
+    "CoverMass.choose_value",
+    "CoverMass.edge",
+    "TailLimit.linear_bound",
+    "TailLimit.tail_limit",
+    "Margin.legal_iff",
+    "Margin.bound",
+    "Margin.complement",
+    "Margin.room",
+    "Margin.coeff_pos",
+    "Margin.ratio",
+    "Margin.mem_matrices",
+    "Margin.combine_mem",
+    "Margin.regroup",
+    "Margin.scaled_mem",
+    "Margin.scaled_only",
+    "Margin.one_scaled",
+    "Margin.one_eq",
+    "Margin.entries_two",
+    "Margin.weightTwo",
+    "Margin.twoCount",
+    "Margin.hall",
+    "Margin.has_match",
+    "Margin.mono_ne",
+    "Margin.mono_scaled",
+    "Margin.scaled_of_unique",
+    "Margin.coef_equal",
+    "Margin.tail_inf",
+    "Margin.degree_exp"
+  ]
+}

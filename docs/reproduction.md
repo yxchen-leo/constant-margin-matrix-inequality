@@ -1,52 +1,48 @@
-# Reproducing repository release v1.0.1
+# Reproducing v1.1.0
 
-Start at the repository root. Use Python 3.10 or later, with assertions enabled. On systems with separate Python commands, use `python3` for `python`. The calculation scripts require only the standard library. The Git checkout should use LF line endings as in [.gitattributes](../.gitattributes).
+Use a clean checkout with LF line endings, Git and Python 3.10 or later. Python scripts use the standard library. Run commands at the repository root unless they change directory. A short checkout path helps on Windows.
 
-## File checks and finite proof
+## Fast checks
 
 ```sh
-python -B scripts/verify_release.py
-python -B scripts/verify_all.py
+python -B scripts/verify_all.py --quick
 ```
 
-The first command checks the SHA-256 manifest, TeX inputs, PDF envelope, and the source inventory. The second launches each of the five programs afresh and compares its JSON output with the recorded data. With `--proof-only` it runs just the two programs needed to cross-check Section 7.
+Run with Python assertions enabled. This checks the committed [file inventory](../verification/SHA256SUMS), compares the finite calculations with their expected output and creates a ZIP with the TeX and ancillary files. It runs neither Lean nor TeX. The checksums establish file identity relative to a trusted copy of this release.
 
-| File in `computations` | Method |
-| --- | --- |
-| [check_four.py](../computations/check_four.py) | Bounds logarithms by a rational series with a rigorous tail estimate. Maximizes row scores by dynamic programming. Enumerates regular matrices by rows, groups them by row and column permutations and clears row denominators. |
-| [audit_four.py](../computations/audit_four.py) | Uses a different logarithm series, enumerates sorted rows, forms sums of permutation matrices and evaluates factorial weights directly. Imports no other proof program. |
-| [check_three.py](../computations/check_three.py) | Tests single-edge bounds through margin 80 and the graph argument through margin 15. Also computes selected sums exactly. The paper argument for order three is independent of these tests. |
-| [check_forest.py](../computations/check_forest.py) | Cross-checks coefficient ratios and matchings for small orders, with additional cases of constraints incident to a common vertex. |
-| [check_recursions.py](../computations/check_recursions.py) | Checks the example in Section 8 and two auxiliary tests on distributions of ordered permutation decompositions. |
+## Proofs and replay in the self-contained project
 
-Each program writes its JSON to standard output. The comparison driver checks the six exceptional parameter pairs, divisors, matrix counts, orbit counts, least strict values and signs of the rounded bounds in Table 2. The proof in Section 7 explains why these finite tests cover the outstanding cases.
-
-## Lean
-
-The toolchain is Lean 4.33.1. The [Lake manifest](../lean/lake-manifest.json) fixes nine dependency revisions, including Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. With Git and elan installed, the initial setup may require downloading dependencies and their compiled caches.
+Install [elan](https://github.com/leanprover/elan) and a C toolchain. This edition pins Lean 4.35.0 and [Mathlib 56a005855ea1](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). Use the committed [lock file](../lean/lake-manifest.json).
 
 ```sh
 cd lean
 lake exe cache get
+lake build
 cd ..
 python -B scripts/check_lean.py
 ```
 
-The checker verifies the compiler version, the local source hashes and the Git revisions of the dependencies. It compiles the local modules in a fresh temporary directory, checks the list of axioms, compares seven theorem types in distinct environments and executes `leanchecker -v --fresh Audit`. The default Lake build excludes the independent comparison file.
+The Lake build covers the default proof and audit targets. The Python driver checks the pinned toolchain and Git revisions, then rebuilds the 12 local modules independently in temporary storage. For a prebuilt Mathlib checkout with its own matching packages, pass `--mathlib PATH` to the Python driver. Pass `--temp-dir PATH` to select an existing temporary parent. Allow space for the exports and the kernel replay.
 
-With a prebuilt installation, `--lean-bin` selects a directory containing `lean` and `leanchecker`, `--mathlib` selects the Mathlib checkout and `--packages` selects the parent of the other package checkouts. The local verification used this configuration. The temporary directory can be placed under a shorter path with `--tmp`. A fresh replay can take several minutes and several gigabytes of memory. See [Lean coverage](lean-bridge.md) for the precise claims.
+1. [audit.json](../lean/audit.json) gives the import order. The proof modules may not import the independent specification. Only [Challenge](../lean/Challenge.lean) contains 30 deliberate placeholders.
+2. [Audit](../lean/Audit.lean) and [check_axioms.py](../scripts/check_axioms.py) report the dependencies of all 64 audited declarations. The allowed axioms are `Classical.choice`, `Quot.sound` and `propext`.
+3. [check_comparator.py](../scripts/check_comparator.py) exports the two environments separately. [CheckTypes](../scripts/CheckTypes.lean) calls Lake.Check to compare the 30 statements and their referenced definitions and check proof dependencies. The standalone checker imports neither set of answers. The [theorem map](theorem-map.md) explains the mathematical interpretation.
+4. The driver runs `leanchecker --from-export` in a fresh kernel environment. On Linux with bubblewrap and user namespaces, add `--lake-comparator` for the additional Lake CLI check. The portable comparison and kernel replay run in both modes.
 
-## Paper
+## Computations and paper
 
 ```sh
-python -B scripts/build_paper.py --engine tectonic
-python -B scripts/package_arxiv.py
+python -B scripts/check_computations.py
+python -B scripts/verify_all.py --paper-only
+python -B scripts/check_pdf.py
 ```
 
-Tectonic can use a previously populated bundle with `--cached`. Alternatively use `--engine xelatex` with a TeX distribution supporting `amsart`, AMS mathematics, mathtools, geometry, microtype, TikZ, booktabs and hyperref. The script checks the last log and writes `build/ConstantMarginInequality.pdf`. The verified release used Tectonic and `SOURCE_DATE_EPOCH=1797552000`. A different engine or bundle can produce different bytes.
+The [computations](../computations/README.md) cover the finite proof and three supplemental tests. For only the two order-four programs use `python -B scripts/verify_all.py --proof-only`. The paper build needs Tectonic or XeLaTeX with the packages in [macros.tex](../paper/macros.tex). Select `--engine xelatex` or use `--engine tectonic --cached` with an existing bundle cache. The margin test requires Poppler's `pdfinfo` and `pdftoppm`.
 
-The packaging script writes `build/paper-source.zip` with `main.tex` at the archive root. It only builds and checks a local archive. No external submission is performed. The paper and archive remain subject to [NOTICE](../NOTICE).
+The combined paper check writes `build/ConstantMarginInequality.pdf` and `build/ConstantMarginInequality-arXiv.zip`, then recompiles from a fresh extraction. The archive has a top-level TeX article and an `anc/` directory of supporting software. The release attachment `paper-source.zip` contains just the TeX inputs. No script uploads files. The [distributed PDF](../output/pdf/ConstantMarginInequality.pdf) remains in place. Fonts, engine versions and timestamps may change PDF bytes.
 
-## Public checks
+With a TeX engine and Lean 4.35.0 installed, `python -B scripts/verify_all.py` performs the inventory, paper, examples, archive and proof checks. For edited sources use `--worktree` to skip the release inventory. The [GitHub workflow](../.github/workflows/verify.yml) separates the manuscript and Lean jobs.
 
-The [workflow](../.github/workflows/verify.yml) checks hashes, reruns the finite proof and supplemental tests, and constructs the TeX archive. The Lean replay and PDF build are recorded separately in [verification](../verification/README.md).
+## Reproducing the prior implication
+
+The [other verification](lean-bridge.md) takes the earlier coefficient theorem as an external source. Its Lean 4.33.1 build runs separately from all checks above. The *scripts/prior* directory in the ancillary archive contains the two local translation files, their input hashes and a Python driver. The external proof and the catalogue statement are fetched separately by the reader. Only the self-contained project is part of the GitHub proof workflow.

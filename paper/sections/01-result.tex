@@ -1,27 +1,35 @@
-\section{The inequality}\label{sec:main}
+\section{The coefficient inequality and its equality cases}\label{sec:main}
 
-For $k,n\ge1$ let $\cD_{k,n}$ consist of the nonnegative integer
-$k$-by-$k$ matrices whose row and column sums all equal $n$. Fix
-$N>M>0$, let $B=(b_{ij})\in\cD_{k,N}$ and write $C=\binom NM$.
-The question of Navin K.~\cite{MO} asks whether
+For positive integers $k,n$, let $\cD_{k,n}$ be the set of
+nonnegative integer $k$-by-$k$ matrices whose row and column sums
+all equal $n$. We call $n$ the margin. Fix integers $0<M<N$,
+let $B=(b_{ij})\in\cD_{k,N}$ and put $C=\binom NM$.
+Navin K.~\cite{MO} asked whether the sum below, before multiplication
+by $C^{k^2-2k}$, is at least $C^{2k-k^2}$. Equivalently, is
 \begin{equation}\label{eq:Z}
  Z(B,M)\defeq C^{k^2-2k}
  \sum_{\substack{A\in\cD_{k,M}\\A\le B}}
  \ \prod_{i,j=1}^k
  \frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}
- \ \ge\ 1 .
+ \ \ge\ 1 \,?
 \end{equation}
-Here $A\le B$ is entrywise. The other entries in a row give
-$0\le M-a_{ij}\le N-b_{ij}$, so the denominators are positive.
-Complementing $A$ within $B$ exchanges $M$ and $N-M$.
-Put $m=\min(M,N-M)$.
+Here $A\le B$ means $a_{ij}\le b_{ij}$ for every $i,j$. Summing
+over the other entries of row $i$ gives $0\le M-a_{ij}\le N-b_{ij}$,
+so every denominator is positive. The bijection $A\mapsto B-A$
+exchanges $M$ and $N-M$ and preserves each quotient by symmetry of
+the binomial coefficients. Put $m=\min(M,N-M)$.
+
+An earlier Lean proof by \texttt{yukiiqwq245}~\cite{Prior} implies
+\eqref{eq:Z} in every order. We give a different argument in the
+following ranges and determine when equality holds there.
 
 \begin{thm}\label{thm:main}
 Inequality~\eqref{eq:Z} holds in each of the following ranges.
 \begin{enumerate}
 \item $1\le k\le4$, for all $M,N$.
 \item $k\ge4$ and $m\ge\max\{3,k/2,T(k,D)\}$, where $3\le D\le k$
-is any upper bound on the number of positive entries in a row and
+is a real number such that each row of $B$ has at most $D$
+positive entries, and
 \begin{equation}\label{eq:threshold}
  T(k,D)=\frac{k^2}{\pi(k-1)}
    \left(\frac{D}{D-1}\right)^{(k-1)(D-1)^2/D}.
@@ -36,22 +44,55 @@ at orders $4,5,6$, respectively. When at most three entries in each
 row are positive these become $9,18,35$. The first part removes the
 threshold for order four. No cutoff on $N$ is imposed in either part.
 
-Here is the connection to graph covers. For $D'=(d_{ij})\in\cD_{k,n}$ set
+To compare \eqref{eq:Z} with the result in~\cite{Prior}, let
+$X=(X_{ij})$ be a $k$-by-$k$ matrix of indeterminates. Write
+$X^{D'}=\prod_{i,j}X_{ij}^{d_{ij}}$ for $D'=(d_{ij})\in\cD_{k,n}$.
+The two quantities we need are
 \begin{equation}\label{eq:coeff}
  c(D')=(n!)^{2k-k^2}\prod_{i,j=1}^k\frac{(n-d_{ij})!}{d_{ij}!},
  \qquad
- P_n(X)=\sum_{D'\in\cD_{k,n}}c(D')X^{D'},
- \quad X^{D'}=\prod_{i,j}X_{ij}^{d_{ij}} .
+ P_n(X)=\sum_{D'\in\cD_{k,n}}c(D')X^{D'}.
 \end{equation}
-Factorial cancellation in~\eqref{eq:Z} gives
+Each decomposition $B=A+D'$ with margins $M,N-M$ corresponds
+to one $A\in\cD_{k,M}$ with $A\le B$. In the quotient
+$c(A)c(B-A)/c(B)$ the factors involving the margins give
+$C^{k^2-2k}$. At each position the remaining factor is
+\[
+ \frac{(M-a_{ij})!(N-M-b_{ij}+a_{ij})!}{(N-b_{ij})!}
+ \frac{b_{ij}!}{a_{ij}!(b_{ij}-a_{ij})!}
+ =\frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}.
+\]
+Since $c(B)>0$, summing gives
 \begin{equation}\label{eq:profile}
  Z(B,M)=\frac{\sum_{A\le B}c(A)c(B-A)}{c(B)}
        =\frac{[X^B]P_M(X)P_{N-M}(X)}{[X^B]P_N(X)} ,
 \end{equation}
-where $A$ has margins $M$. Section~\ref{sec:cover} derives the
-interpretation of $P_n$ as a permanent averaged over graph covers.
-Thus Theorem~\ref{thm:main} proves a coefficientwise form of the
-inequality in \cite[Conjecture~28]{HKV} in the stated ranges.
+where $A$ has margin $M$. The theorem
+\texttt{HKV.coefficientwise} in~\cite{Prior} states that
+$c(B)\le\sum_{A\le B}c(A)c(B-A)$ for arbitrary margins and order.
+Thus \eqref{eq:profile} gives the answer to~\cite{MO} directly.
+An inequality between evaluations at nonnegative $X$ alone would
+not imply the coefficient comparison.
+
+For a nonnegative real matrix $X$, $P_n(X)$ is the expected
+permanent of an $n$-fold permutation lift, as we verify in
+Section~\ref{sec:cover}. Its $n$-th root $\Bpern{n}(X)$ is the
+degree-$n$ Bethe permanent~\cite[Definition~38]{Vontobel},
+\cite[Definition~12]{HKV}. The ordinary Bethe permanent is
+given by~\cite[Definition~11 and (16)]{HKV}
+\begin{equation}\label{eq:objective}
+ \Bper(X)=\max_Y \prod_{i,j}
+ (X_{ij}/y_{ij})^{y_{ij}}(1-y_{ij})^{1-y_{ij}} .
+\end{equation}
+The maximum is over doubly stochastic $Y=(y_{ij})$ with
+$y_{ij}=0$ whenever $X_{ij}=0$. A factor with zero exponent
+is 1, including at $X_{ij}=y_{ij}=0$. We set $\Bper(X)=0$ if
+there is no such $Y$.
+
+By \eqref{eq:profile}, Theorem~\ref{thm:main} implies the product
+inequality $P_N(X)\le P_M(X)P_{N-M}(X)$ in its stated ranges.
+This is the comparison in~\cite[Conjecture~28]{HKV} when $P_N(X)>0$.
+Even the eventual comparison has a consequence for the limit.
 
 \begin{cor}\label{cor:lim}
 For every nonnegative square matrix $X$, the sequence
@@ -64,24 +105,39 @@ subadditivity and the short argument from known bounds that yields
 this corollary independently.
 
 \subsection*{Method and context}
-Each row and column will carry a uniform sample of $m$ out of $N$
-labelled positions. A matrix entry of size $b$ specifies a group of
-$b$ positions at each of its endpoints. The normalized sum is a tensor
-contraction that matches the two counts in each group.
-The principal observation is that matching an entire group along a
-forest preserves real stability. The operation consists of setting
-several variables equal, shifting an exponent and polarizing.
-An edge that closes a cycle does not have a fresh endpoint.
-We handle such edges by matching individual positions and controlling
-the resulting change of weight.
+We sample $m$ of $N$ labelled positions at each row and column.
+An entry of size $b$ corresponds to a group of $b$ positions at
+each endpoint of an edge. We express $Z(B,m)$ as the expected
+weight of configurations in which the two counts agree on each edge.
+On a forest we can match whole groups at a time while preserving
+real stability. At each new vertex we identify variables, shift an
+exponent and polarize. An edge that closes a cycle has no new
+endpoint. We then match individual positions and bound the change
+in weight. If we set aside one edge or one row, conservation of
+the total count gives a better bound on its contribution.
 
-The real-stable approach to lower bounds for binary graphical models
-has a precedent in Straszak and Vishnoi~\cite[Theorem~3.2]{SV}.
-The normalization used here and the binary contraction were recorded
-on the public Left to Solve boards~\cite{board,steps}. We give the
-details to make the argument self-contained apart from standard
-stability results. The new estimates used below keep one edge or one
-row to the end. A fractional bound for forests then reduces order four
-to inequalities on single rows. Section~\ref{sec:finite} specifies the
-finite part of the proof. The general case of~\eqref{eq:Z} outside
-the stated ranges remains open in this work.
+Straszak and Vishnoi~\cite[Theorem~3.2]{SV} use real stability
+to bound partition functions of binary graphical models.
+The normalization and the contraction of a pair of positions
+also appear in the Left to Solve discussion~\cite{board}.
+We give the attributions by case in Section~\ref{sec:cover}.
+
+\noindent\textbf{Organization.}
+Sections~\ref{sec:stable} and~\ref{sec:costs} give the two matching
+operations and the estimates for a reserved edge or row.
+In Section~\ref{sec:large} we prove Theorem~\ref{thm:main}(2)
+by choosing a forest with a bound on the total cost outside it.
+Section~\ref{sec:three} treats orders one to three.
+For order four, Section~\ref{sec:four} reduces the comparison to
+bounds on individual rows. In Section~\ref{sec:finite} we verify
+the finite bounds and enumerate the remaining matrices for six
+exceptional pairs. Section~\ref{sec:cover} returns to lifts, proves
+the two corollaries and examines a proposed comparison under doubling.
+
+\noindent\textbf{Conventions and notation.}
+In Sections~\ref{sec:stable} to~\ref{sec:finite} we take
+$M=m\le N/2$, $p=m/N$, $q=1-p$, $C=\binom Nm$ and $g=Cp^mq^{N-m}$.
+The support graph has one vertex for each row and each column and an
+edge $e=ij$ of size $b_e=b_{ij}$ for each positive entry.
+We also allow edges of size zero when specified. Write
+$x_e=x_{ij}=b_{ij}/N$. All logarithms are natural.

@@ -1,8 +1,11 @@
-import CoverDefinitions
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.NormNum
+module
 
+public import CoverDefinitions
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 /-!
 # Factorial coefficient identity
 

@@ -31,7 +31,19 @@
     "Margin.positive_iff",
     "Margin.from_coefficients",
     "Margin.limit_small",
-    "Margin.from_limsup"
+    "Margin.from_limsup",
+    "Margin.Tilt.product_ceiling",
+    "Margin.Tilt.complement_product",
+    "Margin.Tilt.one_exception",
+    "Margin.Tilt.one_column",
+    "Margin.Tilt.numerical",
+    "Margin.Tilt.limit",
+    "Margin.Cross.cell_values",
+    "Margin.Cross.loss_exact",
+    "Margin.Cross.normalized_gap",
+    "Margin.Cross.gap_of_double",
+    "Margin.Cross.equality_of_double",
+    "Margin.Cross.evaluation_of_double"
   ],
   "definition_names": [],
   "permitted_axioms": [

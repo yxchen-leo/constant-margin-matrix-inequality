@@ -22,7 +22,7 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its 30 placeholders
+The self-contained interface is in lean/Challenge.lean. Its 42 placeholders
 belong to the question only. The proof modules are imported by lean/Solution.lean. Each
 interface is compiled separately. The scripts need Python 3.10+, Git, and
 the Lean installation selected by lean/lean-toolchain.
@@ -39,10 +39,11 @@ The first check rebuilds the Lean files, reports axioms, compares the
 statements and replays the exported proof dependencies. The second checks
 both order-four calculations and the examples described in computations/README.md.
 
-The separate application of the prior theorem uses Lean 4.33.1.
+The proof of the gap in all orders uses an earlier theorem and Lean 4.33.1.
+The two builds share local proof sources. The driver adapts three names.
 It needs external files, which are not distributed in this archive.
 See scripts/prior/verify.py and the reproduction instructions at
-https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.1.0/docs/lean-bridge.md
+https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.2.0/docs/lean-bridge.md
 
 Further documentation and a theorem index are available at
 https://github.com/yxchen-leo/constant-margin-matrix-inequality
@@ -71,7 +72,8 @@ def gather() -> dict[str, bytes]:
              "lean/audit.json", "scripts/CheckTypes.lean", "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
              "scripts/check_computations.py", "scripts/prior/HKVAnswer.lean",
-             "scripts/prior/HKVBridge.lean", "scripts/prior/sources.json", "scripts/prior/verify.py"]
+             "scripts/prior/HKVBridge.lean", "scripts/prior/ApplyDouble.lean",
+             "scripts/prior/ExpectedLift.lean", "scripts/prior/sources.json", "scripts/prior/verify.py"]
     files.extend(
         "computations/" + name + ".py" for name in PROGRAMS
     )
@@ -93,7 +95,7 @@ def package(out: Path, test: bool, engine: str, cached: bool) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_STORED) as archive:
         for name in sorted(parts):
-            info = ZipInfo(name, (2026, 12, 18, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 22, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, parts[name])

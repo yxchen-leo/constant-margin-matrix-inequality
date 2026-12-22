@@ -1,4 +1,4 @@
-# Reproducing v1.1.0
+# Reproducing v1.2.0
 
 Use a clean checkout with LF line endings, Git and Python 3.10 or later. Python scripts use the standard library. Run commands at the repository root unless they change directory. A short checkout path helps on Windows.
 
@@ -22,11 +22,11 @@ cd ..
 python -B scripts/check_lean.py
 ```
 
-The Lake build covers the default proof and audit targets. The Python driver checks the pinned toolchain and Git revisions, then rebuilds the 12 local modules independently in temporary storage. For a prebuilt Mathlib checkout with its own matching packages, pass `--mathlib PATH` to the Python driver. Pass `--temp-dir PATH` to select an existing temporary parent. Allow space for the exports and the kernel replay.
+The Lake build covers the default proof and audit targets. The Python driver checks the pinned toolchain and Git revisions, then rebuilds the 35 local modules independently in temporary storage. For a prebuilt Mathlib checkout with its own matching packages, pass `--mathlib PATH` to the Python driver. Pass `--temp-dir PATH` to select an existing temporary parent. Allow space for the exports and the kernel replay.
 
-1. [audit.json](../lean/audit.json) gives the import order. The proof modules may not import the independent specification. Only [Challenge](../lean/Challenge.lean) contains 30 deliberate placeholders.
-2. [Audit](../lean/Audit.lean) and [check_axioms.py](../scripts/check_axioms.py) report the dependencies of all 64 audited declarations. The allowed axioms are `Classical.choice`, `Quot.sound` and `propext`.
-3. [check_comparator.py](../scripts/check_comparator.py) exports the two environments separately. [CheckTypes](../scripts/CheckTypes.lean) calls Lake.Check to compare the 30 statements and their referenced definitions and check proof dependencies. The standalone checker imports neither set of answers. The [theorem map](theorem-map.md) explains the mathematical interpretation.
+1. [audit.json](../lean/audit.json) gives the import order. The proof modules may not import the independent specification. Only [Challenge](../lean/Challenge.lean) contains 42 deliberate placeholders.
+2. [Audit](../lean/Audit.lean) and [check_axioms.py](../scripts/check_axioms.py) report the dependencies of all 185 audited declarations. The allowed axioms are `Classical.choice`, `Quot.sound` and `propext`.
+3. [check_comparator.py](../scripts/check_comparator.py) exports the two environments separately. [CheckTypes](../scripts/CheckTypes.lean) calls Lake.Check to compare the 42 statements and their referenced definitions and check proof dependencies. The standalone checker imports neither set of answers. The [theorem map](theorem-map.md) explains the mathematical interpretation.
 4. The driver runs `leanchecker --from-export` in a fresh kernel environment. On Linux with bubblewrap and user namespaces, add `--lake-comparator` for the additional Lake CLI check. The portable comparison and kernel replay run in both modes.
 
 ## Computations and paper
@@ -45,4 +45,4 @@ With a TeX engine and Lean 4.35.0 installed, `python -B scripts/verify_all.py` p
 
 ## Reproducing the prior implication
 
-The [other verification](lean-bridge.md) takes the earlier coefficient theorem as an external source. Its Lean 4.33.1 build runs separately from all checks above. The *scripts/prior* directory in the ancillary archive contains the two local translation files, their input hashes and a Python driver. The external proof and the catalogue statement are fetched separately by the reader. Only the self-contained project is part of the GitHub proof workflow.
+The [other verification](lean-bridge.md) takes the earlier coefficient theorem as an external source. Its Lean 4.33.1 build runs separately from all checks above. The *scripts/prior* directory in the ancillary archive contains four application and translation files, the input hashes and a Python driver. Keep the sibling *lean* directory in the archive. The driver reuses 29 files there with three API name changes. The external proof and the catalogue statement are fetched separately by the reader. Only the self-contained project is part of the GitHub proof workflow.

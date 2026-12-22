@@ -1,5 +1,11 @@
 # History
 
+## Version 1.2.0 · 22 December 2026
+
+* Sections 9 and 10 add the one-sided binomial product bound, the support theorem with one unrestricted row or column and the quantitative switch identity. Theorem 1.3 uses the earlier non-strict comparison in doubled order. The independent proof by real stability retains its original range.
+* Record the contributions of `mariebks` and `yuka30240` to the switch and row comparisons in the [attribution notes](docs/contributions.md).
+* Expand the self-contained Lean comparison from 30 to 42 statements and the axiom audit from 64 to 185 declarations. The separate [application](docs/lean-bridge.md) now checks the all-order gap, equality criteria, expected lift formula and root limit. The identification with the variational Bethe permanent remains on paper.
+
 ## Version 1.1.0 · 20 December 2026
 
 * Correct the account of higher orders. The [earlier coefficient theorem](https://github.com/yukiiqwq245/Math/blob/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28/HKV28/Conjecture28.lean#L17-L20) implies the full non-strict inequality. The 18 December account did not identify this prior solution. The author recorded it in [Left to Solve](https://lefttosolve.com/p/mo-198423/) note 2846429 that day.

@@ -17,6 +17,14 @@ The [earlier formalization by yukiiqwq245](https://github.com/yukiiqwq245/Math/t
 
 [HKVAnswer.lean](../scripts/prior/HKVAnswer.lean) applies this implication to the earlier result. The conclusion `verified_MO198423` has all the original quantifiers. The driver keeps the catalogue definitions and theorem type, replacing only the declaration header and the placeholder proof to obtain the proposition `OMA.S_mo_198423.Target`. There is no order cutoff and no assertion about equality in this proposition.
 
+## What the switch adds
+
+Theorem 1.3 concerns any order and any margins in the question. If a cell has value strictly between zero and N, the set of splits realizes at least two different counts there. Switching this cell between two copies removes exactly the ordered pairs of splits with different counts. The two omitted pairs in opposite orders already give the loss in (10.2).
+
+* [CrossLoss](../lean/CrossLoss.lean) and [CrossDouble](../lean/CrossDouble.lean) establish the estimates without the prior result. [CrossEquality](../lean/CrossEquality.lean) uses a non-strict doubled-order hypothesis. These files belong to the 4.35.0 project.
+* [ApplyDouble](../scripts/prior/ApplyDouble.lean) supplies that hypothesis with `verified_MO198423` at order $2k$. In the namespace `Margin.Cross`, see `rational_all_orders`, `quantitative_all_orders`, `coefficients_all_orders`, `evaluations_all_orders` and `root_limit_all_orders`. In particular the gap holds without a support restriction.
+* [ExpectedLift](../scripts/prior/ExpectedLift.lean) uses the earlier expansion of the expected permanent. The checks of `coefficient_matches`, `expectation`, `expectation_equality` and `permutation_lift_limit` refer to the actual expectation for permutation lifts. The root limit is the infimum of every positive tail. The identification with the variational Bethe permanent uses the literature in Section 8 of the paper.
+
 ## Reproduction with Lean 4.33.1
 
 Use Python 3.10 or later, Git, elan, a trusted Lean toolchain and a matching compiled Mathlib cache. The following POSIX shell example starts in this repository. It downloads two pinned public inputs into a new temporary directory. Inspect the external sources before building. For a machine without network access, prepare these inputs and the dependencies in advance.
@@ -34,10 +42,10 @@ python -B scripts/prior/verify.py --hkv "$hkv" \
   --statement "$tmp/mo-198423.lean" --bin "$prefix/bin" --build "$tmp/check"
 ```
 
-The [input inventory](../scripts/prior/sources.json) pins the 46 external sources, Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, the original statement and its derived type, and the two local proofs. Use LF line endings. The script checks the manifest, revisions of Git checkouts and input hashes. The compiler and compiled dependencies must come from trusted installations. They are separate from the release.
+The [input inventory](../scripts/prior/sources.json) pins the 46 external sources, Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, the original statement and its derived type, the local proofs and the hashes of their compiler-specific versions. Use LF line endings. The script checks the manifest, revisions of Git checkouts and input hashes. The compiler and compiled dependencies must come from trusted installations. They are separate from the release.
 
 For a project with the same dependencies already built, add `--project PATH`. This selects that project's Lake manifest and package directory. An optional `--audit-only` checks the inputs and executable paths without building. Use a fresh directory for each full rerun.
 
-The driver builds the 46 imported files, the statement and the two translation modules from source. It checks both axiom reports and runs `leanchecker -v --fresh HKVAnswer`. The result is recorded in `report.json` under the chosen build directory. See the [release record](../verification/prior.json).
+The driver compiles 80 modules. There are 46 upstream modules, the extracted statement, two translation files, 29 files from the local Lean project and two applications. When compiling the shared files it substitutes the older API names for `ite_eq_left`, `ite_eq_right` and `prod_le_prod₀`. Both input and output hashes are checked. The driver checks 11 axiom reports and runs `leanchecker -v --fresh ExpectedLift`. The report goes to `report.json` under the chosen build directory. See the [release record](../verification/prior.json).
 
-These translation files import the earlier development in its original Lean environment. They are independent of the 4.35.0 project, use the older import convention and are excluded from its 30-statement comparison. Neither the external project nor a copy of its proof is distributed here.
+The 4.33.1 application and translation files use the older import convention. They are outside the self-contained 42-statement comparison. The external development and the original statement are separate inputs and are not redistributed here.

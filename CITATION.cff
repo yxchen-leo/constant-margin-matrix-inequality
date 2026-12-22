@@ -7,12 +7,13 @@ type: software
 authors:
 - family-names: Chen
   given-names: Yanxi
-version: 1.1.0
-date-released: '2026-12-20'
-abstract: An alternative proof of the coefficient inequality for finite-cover Bethe permanents gives the
-  equality cases through order four and above an explicit threshold in higher orders. The paper uses real
-  stability and two independent finite calculations. An earlier theorem by yukiiqwq245 implies the non-strict
-  inequality in all orders.
+version: 1.2.0
+date-released: '2026-12-22'
+abstract: For finite-cover Bethe permanents we quantify the loss from exchanging one cell between two
+  copies of a matrix. An earlier coefficient inequality by yukiiqwq245 then gives a strict gap in every
+  order, with equality precisely at scaled permutations. A separate argument by counting proves the sharp
+  comparison when all but one row or all but one column have at most two positive entries. The paper also
+  gives a proof by real stability through order four and above an explicit threshold.
 keywords:
 - Bethe permanent
 - graph covers
@@ -28,5 +29,5 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.1.0/output/pdf/ConstantMarginInequality.pdf
+  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.2.0/output/pdf/ConstantMarginInequality.pdf

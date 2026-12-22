@@ -19,6 +19,29 @@ BUILD MatrixBridge
 BUILD SmallOrders
 BUILD Support
 BUILD CoverLimit
+BUILD CrossSheets
+BUILD CrossBoundary
+BUILD CrossPairs
+BUILD CrossMass
+BUILD TiltKernel
+BUILD TiltBlock
+BUILD TiltWindow
+BUILD TiltPeak
+BUILD TiltPlane
+BUILD TiltProduct
+BUILD TiltComplement
+BUILD TiltLayers
+BUILD TiltCount
+BUILD TiltRow
+BUILD TiltSparse
+BUILD TiltPure
+BUILD TiltOne
+BUILD CrossRange
+BUILD CrossLoss
+BUILD CrossDouble
+BUILD CrossEquality
+BUILD TiltNumerical
+BUILD TiltTranspose
 BUILD Solution
 BUILD Audit
 AXIOMS MatchingSlot.contract [Classical.choice, Quot.sound, propext]
@@ -51,6 +74,18 @@ AXIOMS Margin.positive_iff [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.from_coefficients [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.limit_small [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.from_limsup [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.product_ceiling [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.complement_product [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.one_exception [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.one_column [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.numerical [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.limit [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.cell_values [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.loss_exact [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.normalized_gap [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.gap_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.equality_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.evaluation_of_double [Classical.choice, Quot.sound, propext]
 AXIOMS MatchingSlot.slotRayleigh [Classical.choice, Quot.sound, propext]
 AXIOMS MatchingSlot.slotYoung [Classical.choice, Quot.sound, propext]
 AXIOMS MatchingSlot.witness [Classical.choice, Quot.sound, propext]
@@ -85,9 +120,118 @@ AXIOMS Margin.scaled_of_unique [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.coef_equal [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.tail_inf [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.degree_exp [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.proj_stitch [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.stitch_proj [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.stitch_rows [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.stitch_cols [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.restore_column [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.conserve [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.ref_pos [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.ref_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.ratio_total [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.Z_perm [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.strict_at_cell [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.mixed [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.coefficient_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.mass_floor [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.two_terms [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.switch_gap [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.blank [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.mass_eq [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.W_eq [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.mass_pos [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.W_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.single_column [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.mass_join [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.crossed_sum [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.W_square [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.domains [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.paired [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.stitch_inj [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.stitch_onto [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.sample [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.prescribed [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.two_values [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.wire_twice [propext]
+AXIOMS Margin.Cross.wire_eq [propext]
+AXIOMS Margin.Cross.stitch_at [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.sum_labels [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.prod_labels [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.lift_margins [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.node_pos [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.interlace [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.block_estimate [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.block_tail [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.improve [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.block_order [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.first_strict [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.remainder_sum [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.draws_card [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.draw_size [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.legal_nonempty [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.multiplicity [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.total_choices [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.gradient [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.convex [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.strict_kernel [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.decreasing [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.strict_clip [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.kernel_at [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.piece_size [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.layers [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.pick_val [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.pick_margins [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.piece_le [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.pick_legal [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.recover [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.support_mono [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.impure_strict [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.W_strict [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.one_coefficient [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.tilt_pos [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.tilt_lt [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.before [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.after [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.at_mode [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.saturate [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.unique_mode [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.strong_average [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.strict_middle [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.strict_boundary [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.strict_zero [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.slack_strict [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.slack_plane [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.log_difference [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.pure_unique [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.pure_scaled [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.pure_support [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.mass_one_row [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.ref_value [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.W_perm [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.row_pos [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.cancel_row [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.row_comparison [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.off_zero [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.active_margin [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.active_split [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.active_row [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.reciprocal [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.sparse_row [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.transpose_split [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.transpose_total [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.transpose_scaled [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.choose_ratio [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.step [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.value_eq [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.window_mono [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.value_le [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.window_blocks [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.average_order [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.average_strict [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Tilt.average_mono [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 30 statements and checked 64 theorem dependencies.
+Lake.Check matched 42 statements and checked 185 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 12 fresh builds, 64 axiom reports, 30 statement comparisons and kernel replay.
+PASS 35 fresh builds, 185 axiom reports, 42 statement comparisons and kernel replay.

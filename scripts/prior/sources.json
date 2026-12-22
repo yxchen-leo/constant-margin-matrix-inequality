@@ -60,5 +60,146 @@
     "HKV28.Grouped": "37869620cf0d979c76868ee073306926d2daac008a1df883f04bca329aba60ea",
     "HKV28.Conjecture28": "4c10e4bd576c6d8cec04ed704ac7aa60d9265622f4003028d454521df378fdac",
     "HKV28": "0cc62958bdcacec1d5c194a3cd0f8e0bb29fe43e33e2af661cc81f8530f3212a"
+  },
+  "extensions": {
+    "CoverDefinitions": {
+      "source": "f59b79fa0e01f931470b12c9d347462a29b3e37cc1d8f896786848ab6ee40a29",
+      "legacy": "f59b79fa0e01f931470b12c9d347462a29b3e37cc1d8f896786848ab6ee40a29"
+    },
+    "CoverMass": {
+      "source": "653137cb1d190a3f3bfceb4b065902d98e9bb0c84374a900fda125b8e229296d",
+      "legacy": "653137cb1d190a3f3bfceb4b065902d98e9bb0c84374a900fda125b8e229296d"
+    },
+    "MatrixBridge": {
+      "source": "3bd7e723cf19cdc17e4f2868ac8b20b3a58b85dfe731c9796dd5d22636fc0cd4",
+      "legacy": "3bd7e723cf19cdc17e4f2868ac8b20b3a58b85dfe731c9796dd5d22636fc0cd4"
+    },
+    "SmallOrders": {
+      "source": "3cad1b8c3688c2b8d85d107cfe936dd4b88cbda8a69704a94b380155abaf79e9",
+      "legacy": "fdc71530fa24735a2ae7fcf5367afdb4acf6314c364223b1954e065a326d464c"
+    },
+    "Support": {
+      "source": "5d4125f47cf2e635d344f4c7a4afec98b863e389847097325c4974ee61a6d83b",
+      "legacy": "5d4125f47cf2e635d344f4c7a4afec98b863e389847097325c4974ee61a6d83b"
+    },
+    "CrossSheets": {
+      "source": "82924b3f7bfa42c958db7ed4775e51b70636d67dc3745434951d6871d70d5322",
+      "legacy": "82924b3f7bfa42c958db7ed4775e51b70636d67dc3745434951d6871d70d5322"
+    },
+    "CrossBoundary": {
+      "source": "b191936f21df26ba5941e7c895b2095b400465b4b04fc7a70e9be53acc796bba",
+      "legacy": "ea69633c8e57399b1954ecba439bc41c106492a9dfc5474b547f8c2607d25b15"
+    },
+    "CrossPairs": {
+      "source": "fd908b5147ca9e62e91c20468461bfee7060a8318fbfb5a5ea7f0df2c931ff5c",
+      "legacy": "a1b9acb9e0a7d6980fa0fb18e407e92883ce49ab6c054e702c1de10a17161e71"
+    },
+    "CrossMass": {
+      "source": "475eb01b2fa2c2dab7d736edfe2bcb6733ccd7843e468a2af1e20472c9eacd4a",
+      "legacy": "d2323f530ac767e7364ec0c84eb552b8d2ab761eb72b919779e2c495993fe9ea"
+    },
+    "TiltKernel": {
+      "source": "65d5457ad640415e010a996acdde1023221ffff775f96a8c068b7bd3bdafd81b",
+      "legacy": "65d5457ad640415e010a996acdde1023221ffff775f96a8c068b7bd3bdafd81b"
+    },
+    "TiltBlock": {
+      "source": "9552d3a6652e4d2c6aa86ade8b011984d6617d4246d6f84e96c459588aca80a0",
+      "legacy": "9552d3a6652e4d2c6aa86ade8b011984d6617d4246d6f84e96c459588aca80a0"
+    },
+    "TiltWindow": {
+      "source": "8ae5cdd889c475c78b93c3b6448a1fc8a9b4690fd1fe1d5931a039bfa1a67df4",
+      "legacy": "8ae5cdd889c475c78b93c3b6448a1fc8a9b4690fd1fe1d5931a039bfa1a67df4"
+    },
+    "TiltPeak": {
+      "source": "a136d1355b78a078fa3cb17c02d3e2f882b1b45a08bf79dd6daa02926f3fe4d8",
+      "legacy": "a136d1355b78a078fa3cb17c02d3e2f882b1b45a08bf79dd6daa02926f3fe4d8"
+    },
+    "TiltPlane": {
+      "source": "1dcf5142546ca3d2ba78a07f49dd48ec5f5620e6a3d295240b8843276f50e3f8",
+      "legacy": "1dcf5142546ca3d2ba78a07f49dd48ec5f5620e6a3d295240b8843276f50e3f8"
+    },
+    "TiltProduct": {
+      "source": "c1c249a110e75bc952c9f43f142d0f1f2d474c79c44bc2c4311b6bf5d5969691",
+      "legacy": "c1c249a110e75bc952c9f43f142d0f1f2d474c79c44bc2c4311b6bf5d5969691"
+    },
+    "TiltComplement": {
+      "source": "46d8341de1ac697bd9d8d434b6a4c66217565f9613ed07ace64318917dcc4486",
+      "legacy": "46d8341de1ac697bd9d8d434b6a4c66217565f9613ed07ace64318917dcc4486"
+    },
+    "TiltLayers": {
+      "source": "4f0b4597cd4bb14313d8190a1b5b3346587593aab9fa9c9d999a69d5888b8873",
+      "legacy": "4f0b4597cd4bb14313d8190a1b5b3346587593aab9fa9c9d999a69d5888b8873"
+    },
+    "TiltCount": {
+      "source": "309d58da8f17299f3cac5f151fc81b377963de5273ece9d144ec83c0f05b9012",
+      "legacy": "309d58da8f17299f3cac5f151fc81b377963de5273ece9d144ec83c0f05b9012"
+    },
+    "TiltRow": {
+      "source": "f42a909256767924d0b05d42e1d8088f90e2718b5d6da854e22234eb10bb75f3",
+      "legacy": "f42a909256767924d0b05d42e1d8088f90e2718b5d6da854e22234eb10bb75f3"
+    },
+    "TiltSparse": {
+      "source": "8602eb0cd609f9a30eb8a800de047ae5ffaec5951c4e05db41b15fba69d52612",
+      "legacy": "8602eb0cd609f9a30eb8a800de047ae5ffaec5951c4e05db41b15fba69d52612"
+    },
+    "TiltPure": {
+      "source": "8cdbe251ca54327363abe715bca15492e45863ddabdfd85d8eaef5c37a067bb1",
+      "legacy": "8cdbe251ca54327363abe715bca15492e45863ddabdfd85d8eaef5c37a067bb1"
+    },
+    "TiltOne": {
+      "source": "d5d12fd0d6b78e15de2eb032d39efb2881f8b75dc1ff705e5d647766c34558ae",
+      "legacy": "d5d12fd0d6b78e15de2eb032d39efb2881f8b75dc1ff705e5d647766c34558ae"
+    },
+    "CrossRange": {
+      "source": "58b7e6f8e27a6450e1700f314fdbcf3b83eeda2c38ff5ddfb7011da2b1962fbe",
+      "legacy": "58b7e6f8e27a6450e1700f314fdbcf3b83eeda2c38ff5ddfb7011da2b1962fbe"
+    },
+    "CrossLoss": {
+      "source": "fc4a22dc0f7899fe48094f90c8847d999d470ac772b50168c41ab36351cc91a1",
+      "legacy": "cbf62b023f5e23ef777913538d2bafa91f68a69686795f8fc5319bb34ddf56b6"
+    },
+    "CrossDouble": {
+      "source": "f77328271756efb72ea9b413c263386bd5a31691fa7353fd05bded0a2484a91d",
+      "legacy": "f77328271756efb72ea9b413c263386bd5a31691fa7353fd05bded0a2484a91d"
+    },
+    "CrossEquality": {
+      "source": "0d137fe308fc5a6e4df1bd8d49b39dbdaef0b8a1283206922a6cb69d82418e11",
+      "legacy": "0d137fe308fc5a6e4df1bd8d49b39dbdaef0b8a1283206922a6cb69d82418e11"
+    },
+    "TailLimit": {
+      "source": "70e3ebc464c7cfdede27d4a6620a2321d2b12a083e869b5f69e07145352989ed",
+      "legacy": "70e3ebc464c7cfdede27d4a6620a2321d2b12a083e869b5f69e07145352989ed"
+    },
+    "CoverLimit": {
+      "source": "110b300d3e88b673cfa45a2ff0f1542fb762c051a0011621817d1e7d0461b771",
+      "legacy": "110b300d3e88b673cfa45a2ff0f1542fb762c051a0011621817d1e7d0461b771"
+    },
+    "TiltNumerical": {
+      "source": "fc09a869f9791503273efd1e95e6de0afd1a249b972ce1835558f4d3780e435a",
+      "legacy": "fc09a869f9791503273efd1e95e6de0afd1a249b972ce1835558f4d3780e435a"
+    },
+    "ApplyDouble": {
+      "source": "c44d3c2be6b6e2ec3ae22f173fb060f161de73de69c26b7b281d3cc5620be19f",
+      "legacy": "c44d3c2be6b6e2ec3ae22f173fb060f161de73de69c26b7b281d3cc5620be19f"
+    },
+    "ExpectedLift": {
+      "source": "1dcb048ef9f949cb0bdb451163148817c70ac94241c93014feb2b95f173b915f",
+      "legacy": "1dcb048ef9f949cb0bdb451163148817c70ac94241c93014feb2b95f173b915f"
+    }
+  },
+  "exports": {
+    "ApplyDouble": [
+      "Margin.Cross.rational_all_orders",
+      "Margin.Cross.quantitative_all_orders",
+      "Margin.Cross.coefficients_all_orders",
+      "Margin.Cross.evaluations_all_orders",
+      "Margin.Cross.root_limit_all_orders"
+    ],
+    "ExpectedLift": [
+      "Margin.Cross.coefficient_matches",
+      "Margin.Cross.expectation",
+      "Margin.Cross.expectation_equality",
+      "Margin.Cross.permutation_lift_limit"
+    ]
   }
 }

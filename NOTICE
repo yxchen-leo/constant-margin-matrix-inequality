@@ -41,5 +41,5 @@ the HKV28 proof by yukiiqwq245, commit
 da72eb5945121186f9d72424a25da563e4517c8f.
 https://github.com/yukiiqwq245/Math/tree/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28
 It also takes the statement by @caprest identified above as external
-input. The two local translation files and verification script are
+input. The four local translation and application files and the driver are
 original software. See docs/lean-bridge.md for the exact input versions.

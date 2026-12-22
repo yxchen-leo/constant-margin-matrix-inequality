@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Subadditive
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Combinatorics.Hall.Basic
@@ -296,3 +297,157 @@ theorem from_limsup (X : Fin k → Fin k → ℝ) (b : ℝ)
   sorry
 
 end Margin
+
+/- Statements in Sections 9 and 10. -/
+namespace Margin.Cross
+open Finset
+set_option autoImplicit false
+noncomputable section
+
+variable {k m n : ℕ} {B : Fin k → Fin k → ℕ}
+
+abbrev Cell (k : ℕ) := Fin k × Fin k
+abbrev Table (k : ℕ) := Fin k → Fin k → ℕ
+abbrev Box (k m : ℕ) := Fin k → Fin k → Fin (m+1)
+
+def label (k : ℕ) : Bool × Fin k ≃ Fin (2*k) :=
+  Fintype.equivOfCardEq (by simp)
+
+def wire (e : Cell k) (b : Bool) (i j : Fin k) : Bool :=
+  if (i,j) = e then !b else b
+
+def stitch {V : Type} [Zero V] (e : Cell k) (A : Bool → Fin k → Fin k → V)
+    (u v : Fin (2*k)) : V :=
+  let p := (label k).symm u
+  let q := (label k).symm v
+  if q.1 = wire e p.1 p.2 q.2 then A p.1 p.2 q.2 else 0
+
+def lift (e : Cell k) (B : Table k) : Table (2*k) := stitch e (fun _ => B)
+
+def localMass (m n b a : ℕ) : ℚ :=
+  (n.choose m : ℚ) * ((b.choose a : ℚ) / ((n-b).choose (m-a) : ℚ))
+
+def mass (n : ℕ) (B : Table k) (A : Box k m) : ℚ :=
+  ∏ i, ∏ j, localMass m n (B i j) (A i j).val
+
+def W (m n : ℕ) (B : Table k) : ℚ := ∑ A ∈ lowerMatrices m B, mass n B A
+
+def reference (k m n : ℕ) : ℚ := (n.choose m : ℚ) ^ (2*k)
+
+def rejected (m : ℕ) (B : Table k) (e : Cell k) :=
+  ((lowerMatrices m B) ×ˢ (lowerMatrices m B)).filter
+    (fun p => ¬p.1 e.1 e.2 = p.2 e.1 e.2)
+
+def Z (m n : ℕ) (B : Table k) : ℚ := W m n B / reference k m n
+
+def baseline (k m n : ℕ) :=
+  (n.choose m : ℚ) ^ (2*(k:ℤ)-(k:ℤ)^2)
+
+def doubledBound (k m n : ℕ) : Prop :=
+  ∀ D : Table (2*k), hasMargins n D → baseline (2*k) m n ≤ total m n D
+
+end
+end Margin.Cross
+
+namespace Margin.Tilt
+open Cross Finset Filter Topology
+set_option autoImplicit false
+
+section
+variable {m r : ℕ} {I : Type*} {u : Finset I} {a b : I → ℕ} {d : ℕ}
+
+theorem product_ceiling (hm : 0 < m) (hr : 0 < r) (ha : ∑ i ∈ u, a i = d*m)
+    (hb : ∑ i ∈ u, b i = d*r) (bound : ∀ i ∈ u, a i ≤ m) :
+    (∏ i ∈ u, (a i + b i).choose (a i)) ≤ (m+r).choose m ^ d ∧
+    ((∏ i ∈ u, (a i + b i).choose (a i)) = (m+r).choose m ^ d ↔
+      ∀ i ∈ u, a i = 0 ∧ b i = 0 ∨ a i = m ∧ b i = r) := by
+  sorry
+
+end
+
+section
+variable {m n k : ℕ} {B : Fin k → Fin k → ℕ}
+variable {A : Box k m}
+
+theorem complement_product (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (ha : A ∈ lowerMatrices m B) (i : Fin k) :
+    (∏ j, (n-B i j).choose (m-(A i j).val)) ≤ n.choose m ^ (k-1) ∧
+    ((∏ j, (n-B i j).choose (m-(A i j).val)) = n.choose m ^ (k-1) ↔
+      ∀ j, B i j = 0 ∨ B i j = n) := by
+  sorry
+
+end
+
+section
+variable {k m n : ℕ} {B : Table k} {X : Fin k → Fin k → ℝ}
+
+theorem one_exception (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (hs : ∃ r, ∀ i, i ≠ r → (univ.filter fun j => 0 < B i j).card ≤ 2) :
+    (n.choose m:ℚ)^(2*(k:ℤ)-(k:ℤ)^2) ≤ total m n B ∧
+      (total m n B = (n.choose m:ℚ)^(2*(k:ℤ)-(k:ℤ)^2) ↔ ∃ p, B = scaled p n) := by
+  sorry
+
+theorem one_column (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (hs : ∃ c, ∀ j, j ≠ c → (univ.filter fun i => 0 < B i j).card ≤ 2) :
+    (n.choose m:ℚ)^(2*(k:ℤ)-(k:ℤ)^2) ≤ total m n B ∧
+      (total m n B = (n.choose m:ℚ)^(2*(k:ℤ)-(k:ℤ)^2) ↔ ∃ p, B = scaled p n) := by
+  sorry
+
+def thinExceptOne (X : Fin k → Fin k → ℝ) : Prop :=
+  ∃ r, ∀ i, i ≠ r → (univ.filter fun j => X i j ≠ 0).card ≤ 2
+
+theorem numerical {l : ℕ} (hm : 0 < m) (hl : 0 < l) (hx : ∀ i j, 0 ≤ X i j)
+    (hs : thinExceptOne X) :
+    evaluate (m+l) X ≤ evaluate m X * evaluate l X ∧
+    (evaluate (m+l) X = evaluate m X * evaluate l X ↔
+      ∀ p q, supports X p → supports X q → p = q) := by
+  sorry
+
+theorem limit {L : ℕ} (hL : 0 < L) (hx : ∀ i j, 0 ≤ X i j) (hs : thinExceptOne X) :
+    Tendsto (degreeRoot X) atTop (𝓝 (sInf (degreeRoot X '' Set.Ici L))) := by
+  sorry
+
+end
+end Margin.Tilt
+
+namespace Margin.Cross
+open Finset
+set_option autoImplicit false
+
+variable {k m n : ℕ} {B : Fin k → Fin k → ℕ}
+
+theorem cell_values (hm : m ≤ n) (hb : hasMargins n B) (e : Cell k) (t : ℕ) :
+    (∃ A ∈ lowerMatrices m B, (A e.1 e.2).val = t) ↔
+      m-(n-B e.1 e.2) ≤ t ∧ t ≤ min m (B e.1 e.2) := by
+  sorry
+
+theorem loss_exact (hm : m ≤ n) (B : Table k) (e : Cell k) :
+    W m n B ^ 2 = W m n (lift e B) +
+      ∑ p ∈ rejected m B e, mass n B p.1 * mass n B p.2 := by
+  sorry
+
+theorem normalized_gap (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (e : Cell k) (hp : 0 < B e.1 e.2) (hu : B e.1 e.2 < n) :
+    Z m n (lift e B) + 2 / reference k m n ≤ Z m n B ^ 2 := by
+  sorry
+
+theorem gap_of_double (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (h : doubledBound k m n) (np : ¬∃ p, B = scaled p n) :
+    baseline k m n < total m n B ∧
+    1 + 2 / reference k m n ≤ Z m n B ^ 2 := by
+  sorry
+
+theorem equality_of_double (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (h : doubledBound k m n) :
+    baseline k m n ≤ total m n B ∧
+    (total m n B = baseline k m n ↔ ∃ p, B = scaled p n) := by
+  sorry
+
+theorem evaluation_of_double {l : ℕ} (hm : 0 < m) (hl : 0 < l)
+    {X : Fin k → Fin k → ℝ} (hx : ∀ i j, 0 ≤ X i j) (h : doubledBound k m (m+l)) :
+    evaluate (m+l) X ≤ evaluate m X * evaluate l X ∧
+    (evaluate (m+l) X = evaluate m X * evaluate l X ↔
+      ∀ p q, supports X p → supports X q → p = q) := by
+  sorry
+
+end Margin.Cross

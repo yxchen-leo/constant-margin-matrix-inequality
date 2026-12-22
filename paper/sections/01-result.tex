@@ -20,9 +20,11 @@ exchanges $M$ and $N-M$ and preserves each quotient by symmetry of
 the binomial coefficients. Put $m=\min(M,N-M)$.
 
 An earlier Lean proof by \texttt{yukiiqwq245}~\cite{Prior} implies
-\eqref{eq:Z} in every order. We give a different argument in the
-following ranges and determine when equality holds there.
+\eqref{eq:Z} in every order. We use it to obtain an explicit strict
+gap in Theorem~\ref{thm:gap}. We first state what follows from our
+independent argument by real stability.
 
+\begin{samepage}
 \begin{thm}\label{thm:main}
 Inequality~\eqref{eq:Z} holds in each of the following ranges.
 \begin{enumerate}
@@ -38,6 +40,7 @@ positive entries, and
 In these ranges, $Z(B,M)=1$ if and only if $B$ is $N$ times a
 permutation matrix.
 \end{thm}
+\end{samepage}
 
 For example, the second part with $D=k$ gives thresholds $12,35,103$
 at orders $4,5,6$, respectively. When at most three entries in each
@@ -94,15 +97,39 @@ inequality $P_N(X)\le P_M(X)P_{N-M}(X)$ in its stated ranges.
 This is the comparison in~\cite[Conjecture~28]{HKV} when $P_N(X)>0$.
 Even the eventual comparison has a consequence for the limit.
 
+\begin{samepage}
 \begin{cor}\label{cor:lim}
 For every nonnegative square matrix $X$, the sequence
 $P_n(X)^{1/n}=\Bpern{n}(X)$ converges to $\Bper(X)$. Its limit is
 the infimum of every tail, including the entire sequence.
 \end{cor}
+\end{samepage}
 
 Section~\ref{sec:cover} explains both the consequence of eventual
 subadditivity and the short argument from known bounds that yields
 this corollary independently.
+
+\begin{samepage}
+\begin{thm}\label{thm:gap}
+Let $k\ge1$ and $0<M<N$ be integers and $B\in\cD_{k,N}$.
+If $B$ is $N$ times a permutation matrix, then $Z(B,M)=1$.
+In every other case,
+\begin{equation}\label{eq:gap}
+ Z(B,M)^2\ge 1+\frac{2}{\binom{N}{M}^{2k}}.
+\end{equation}
+\end{thm}
+\end{samepage}
+
+The proof of Theorem~\ref{thm:gap} uses the non-strict inequality
+of~\cite{Prior} at a single matrix of order $2k$. Its main step
+is the unconditional comparison~\eqref{eq:switch}, which bounds
+the weight lost when we exchange one entry between two copies.
+Together with the argument for Corollary~\ref{cor:point}, this
+shows that equality in $P_{u+v}(X)\le P_u(X)P_v(X)$ holds for
+a nonnegative $X$ exactly when the support has at most one perfect
+matching, in any order. Section~\ref{sec:row} gives an independent
+proof of the strict comparison for a class defined by the support
+alone. No threshold on either margin is needed for that class.
 
 \subsection*{Method and context}
 We sample $m$ of $N$ labelled positions at each row and column.
@@ -133,6 +160,9 @@ bounds on individual rows. In Section~\ref{sec:finite} we verify
 the finite bounds and enumerate the remaining matrices for six
 exceptional pairs. Section~\ref{sec:cover} returns to lifts, proves
 the two corollaries and examines a proposed comparison under doubling.
+Section~\ref{sec:row} proves a sharp binomial product bound
+and treats an unrestricted row. Section~\ref{sec:switch}
+uses the row estimate to prove Theorem~\ref{thm:gap}.
 
 \noindent\textbf{Conventions and notation.}
 In Sections~\ref{sec:stable} to~\ref{sec:finite} we take

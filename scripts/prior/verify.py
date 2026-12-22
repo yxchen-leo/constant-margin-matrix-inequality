@@ -1,7 +1,8 @@
 """Check the rational formulation against a pinned, external coefficient theorem.
 
 The 4.33.1 reproduction is independent of the self-contained project in lean/.
-Only our translation is distributed here. See docs/lean-bridge.md for sources.
+The source files under lean/ are reused after three compatibility renamings.
+The upstream proofs remain in their original project. See docs/lean-bridge.md.
 Use a trusted installation of the pinned Lean toolchain and Mathlib packages.
 """
 import argparse
@@ -14,7 +15,7 @@ import subprocess
 import time
 
 HERE = Path(__file__).resolve().parent
-BASE = "edeebd03ab763b5aa51c4defdd060c8ab54c7891e79d959abd2ca864d71e540c"
+BASE = "37c405046eea9610d5f3db76b0e7e86f9cfcc26833ff70d35365f7b980ce73dd"
 MANIFEST = "3aef78c69673745040887cb5334c1036f2ae8c753d693bc982e5c8dc90fb24ef"
 ORDER = ["HKVBridge", "HKVAnswer"]
 
@@ -74,6 +75,18 @@ def prepare(external, statement, project):
     for mod in ORDER:
         data = checked(HERE / location(mod), local[mod + ".lean"])
         require(not re.search(rb"\b(axiom|sorry|admit|native_decide|unsafe)\b", data), "Proof gap")
+        sources[mod] = data
+    # The input and the generated source for the older compiler are both pinned.
+    # Only the names of the mathlib lemmas differ.
+    for mod, pins in meta["extensions"].items():
+        require(re.fullmatch("[A-Za-z0-9]+", mod) and mod not in sources, "Bad extension")
+        base = HERE if mod in meta["exports"] else HERE.parents[1] / "lean"
+        code = checked(base / location(mod), pins["source"]).decode("utf8")
+        code = (code.replace("ite_eq_left", "if_pos").replace("ite_eq_right", "if_neg")
+                    .replace("prod_le_prod₀", "prod_le_prod"))
+        data = code.encode("utf8")
+        require(hashlib.sha256(data).hexdigest() == pins["legacy"], "Bad adaptation in " + mod)
+        require(not re.search(r"\b(axiom|sorry|admit|native_decide|unsafe)\b", code), "Proof gap")
         sources[mod] = data
     return sources, libs, meta
 
@@ -143,10 +156,16 @@ def main():
             expected = f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
             require(text == expected, "The axiom report differs. Check " + mod + ".log")
             report.setdefault("axioms", []).append(expected)
-    text = run("kernel", [checker, "-v", "--fresh", "HKVAnswer"])
-    require("replaying HKVAnswer with --fresh" in text, "Check the kernel output")
+        if mod in meta["exports"]:
+            expected = [f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                        for t in meta["exports"][mod]]
+            require(text.splitlines() == expected, "Unexpected axiom report in " + mod)
+            report.setdefault("axioms", []).extend(expected)
+    require(len(report["axioms"]) == 11, "Incomplete axiom audit")
+    text = run("kernel", [checker, "-v", "--fresh", "ExpectedLift"])
+    require("replaying ExpectedLift with --fresh" in text, "Check the kernel output")
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    print("Replayed HKVAnswer and its imports with --fresh.", flush=True)
+    print("Replayed ExpectedLift and its imports with --fresh.", flush=True)
 
 
 if __name__ == "__main__":

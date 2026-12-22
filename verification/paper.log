@@ -1,28 +1,32 @@
-PASS tectonic ConstantMarginInequality.pdf (177872 bytes)
+PASS tectonic ConstantMarginInequality.pdf (201652 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic ConstantMarginInequality.pdf (177872 bytes)
+PASS tectonic ConstantMarginInequality.pdf (201652 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP ConstantMarginInequality-arXiv.zip 53 files SHA256 5f17a36008724b07fe4beda6d34023238c3b046a9613909ddfe45062b35c5f22
+ZIP ConstantMarginInequality-arXiv.zip 80 files SHA256 fce7ad1bf5853be29d5e39033dc7199c0f2574450e64a4c3442244f99eef9c67
 
 Layout check using Poppler
-US Letter, 18 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+US Letter, 22 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  28.75  28.75  48.15  25.40
-02  28.58  28.40  27.52  38.81
-03  28.58  28.40  27.52  46.21
-04  28.58  28.40  27.52  33.34
-05  28.58  28.22  27.52  38.63
-06  28.58  28.40  27.52  31.75
-07  28.58  28.40  27.52  52.39
-08  28.58  28.40  27.52  32.10
-09  28.58  28.40  27.52  35.10
-10  28.58  28.40  27.52  33.69
-11  28.58  28.40  27.52  35.45
-12  28.58  28.58  27.52  32.63
-13  28.58  28.40  27.52  36.34
-14  28.58  28.40  27.52  35.10
-15  28.58  28.40  27.52  35.98
-16  28.75  28.58  27.52  37.92
-17  28.58  28.40  27.52  127.88
-18  29.10  28.75  27.52  148.17
+02  28.58  28.40  27.52  40.57
+03  28.58  28.40  27.52  37.92
+04  28.58  28.40  27.52  32.28
+05  28.58  28.22  27.52  32.46
+06  28.58  28.40  27.52  32.10
+07  28.58  28.40  27.52  32.63
+08  28.58  28.40  27.52  35.45
+09  28.58  28.40  27.52  38.28
+10  28.58  28.40  27.52  33.16
+11  28.58  28.40  27.52  37.04
+12  28.58  28.58  27.52  42.33
+13  28.58  28.40  27.52  41.45
+14  28.58  28.40  27.52  52.74
+15  28.58  28.40  27.52  36.51
+16  28.75  28.75  27.52  43.74
+17  28.75  28.40  27.52  64.03
+18  28.58  28.40  27.52  49.92
+19  28.58  28.40  27.52  49.57
+20  28.58  28.40  27.52  55.39
+21  28.58  28.40  27.52  129.12
+22  29.10  28.75  27.52  148.17
 All page margins passed, including the running heads and page numbers.

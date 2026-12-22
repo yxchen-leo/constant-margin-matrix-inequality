@@ -16,7 +16,7 @@ the other endpoint is $1/\binom n{d_{ij}}$. When this happens in
 every block, the matching is unique for those partitions. Multiplication
 gives $c(D')$ in~\eqref{eq:coeff}. Thus the expected permanent
 is $P_n(X)$, whose $n$-th root for $X\ge0$ is $\Bpern{n}(X)$.
-Theorem~\ref{thm:main} also tells us when equality survives
+Theorem~\ref{thm:main} tells us when equality survives
 evaluation.
 
 \begin{cor}\label{cor:point}
@@ -135,31 +135,3 @@ $W_{2B}(A')=(13/64)^{12}$. Consequently
 \]
 A bound on the full sum would have to allow compensation across
 different exponent matrices.
-
-\subsection*{Attribution and verification}
-Navin K.~\cite{MO} posed the problem. The general coefficient
-inequality in~\cite{Prior} predates the present proof. We make no
-claim of priority for the inequality or its equality cases.
-
-On the Left to Solve board~\cite{board}, \texttt{mariebks} gives
-the normalization in note 2653743 and discusses $2M=N$ in notes
-2653743 and 2653756. The notes of \texttt{yuka30240} discuss
-binary contraction (2502968, citing 2386522), the case $m=2$
-(2502982 and 2504269), a bound in terms of the girth (2503600)
-and omissions at a single vertex (2762309). The author's
-notes~\cite{steps} concern matching groups on a forest (2811255),
-order three (2811937), the general threshold (2812628) and
-order four (2812649).
-
-Chen Yanxi used OpenAI Codex (model \texttt{gpt-6.3-astra}) for
-mathematical development, computation, Lean proofs and preparation
-of this manuscript. The two programs in Section~\ref{sec:finite}
-check the finite inequalities and counts. The accompanying Lean
-project proves \eqref{eq:profile}, the cases $k=1,2$ of
-Theorem~\ref{thm:main}, selected scalar estimates, the deduction of
-Corollary~\ref{cor:point} from the corresponding coefficient bounds
-with equality and the limit arguments with their stated inputs.
-The stability and analytic arguments in higher orders, the finite
-enumerations and the cited variational results lie outside that
-formalization. A separate Lean calculation translates the earlier
-theorem~\cite{Prior} to the rational inequality in~\cite{MO}.

@@ -10,6 +10,7 @@
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Data.Fintype.Pi",
         "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sum",
         "Mathlib.Algebra.BigOperators.Fin",
         "Mathlib.Tactic.FinCases",
         "Mathlib.Combinatorics.Hall.Basic",
@@ -102,12 +103,166 @@
       ]
     },
     {
+      "module": "CrossSheets",
+      "imports": [
+        "Support",
+        "Mathlib.Data.Fintype.Sum",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    {
+      "module": "CrossBoundary",
+      "imports": [
+        "CrossSheets"
+      ]
+    },
+    {
+      "module": "CrossPairs",
+      "imports": [
+        "CrossBoundary"
+      ]
+    },
+    {
+      "module": "CrossMass",
+      "imports": [
+        "CrossPairs"
+      ]
+    },
+    {
+      "module": "TiltKernel",
+      "imports": [
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "TiltBlock",
+      "imports": [
+        "TiltKernel"
+      ]
+    },
+    {
+      "module": "TiltWindow",
+      "imports": [
+        "TiltBlock"
+      ]
+    },
+    {
+      "module": "TiltPeak",
+      "imports": [
+        "TiltWindow"
+      ]
+    },
+    {
+      "module": "TiltPlane",
+      "imports": [
+        "TiltPeak"
+      ]
+    },
+    {
+      "module": "TiltProduct",
+      "imports": [
+        "TiltPlane"
+      ]
+    },
+    {
+      "module": "TiltComplement",
+      "imports": [
+        "TiltProduct",
+        "CrossMass"
+      ]
+    },
+    {
+      "module": "TiltLayers",
+      "imports": [
+        "TiltComplement",
+        "Mathlib.Data.Finset.Powerset"
+      ]
+    },
+    {
+      "module": "TiltCount",
+      "imports": [
+        "TiltLayers"
+      ]
+    },
+    {
+      "module": "TiltRow",
+      "imports": [
+        "TiltCount"
+      ]
+    },
+    {
+      "module": "TiltSparse",
+      "imports": [
+        "TiltRow",
+        "Mathlib.Tactic.IntervalCases"
+      ]
+    },
+    {
+      "module": "TiltPure",
+      "imports": [
+        "TiltSparse"
+      ]
+    },
+    {
+      "module": "TiltOne",
+      "imports": [
+        "TiltPure"
+      ]
+    },
+    {
+      "module": "CrossRange",
+      "imports": [
+        "TiltCount"
+      ]
+    },
+    {
+      "module": "CrossLoss",
+      "imports": [
+        "CrossRange",
+        "TiltOne"
+      ]
+    },
+    {
+      "module": "CrossDouble",
+      "imports": [
+        "CrossLoss"
+      ]
+    },
+    {
+      "module": "CrossEquality",
+      "imports": [
+        "CrossDouble"
+      ]
+    },
+    {
+      "module": "TiltNumerical",
+      "imports": [
+        "TiltOne",
+        "CoverLimit"
+      ]
+    },
+    {
+      "module": "TiltTranspose",
+      "imports": [
+        "TiltOne"
+      ]
+    },
+    {
       "module": "Solution",
       "imports": [
         "MatchingSlot",
         "ForestCharge",
         "CoverLimit",
-        "TailLimit"
+        "TailLimit",
+        "CrossEquality",
+        "TiltNumerical",
+        "TiltTranspose"
       ]
     },
     {
@@ -118,6 +273,43 @@
     }
   ],
   "additional_theorems": [
+    "MatchingSlot.contract",
+    "ForestCharge.component",
+    "ForestCharge.residual",
+    "ForestCharge.four_rows",
+    "ForestCharge.curvature",
+    "CoverMass.profile",
+    "TailLimit.log_limit",
+    "Margin.positiveDenom",
+    "Margin.symmetric",
+    "Margin.profileSum",
+    "Margin.comparison",
+    "Margin.unique_matrix",
+    "Margin.expansion",
+    "Margin.pointwise",
+    "Margin.perm_equality",
+    "Margin.totalTwo",
+    "Margin.orderTwo",
+    "Margin.smallOrders",
+    "Margin.numericalSmall",
+    "Margin.decompose",
+    "Margin.zero_eval",
+    "Margin.evaluated_sharp",
+    "Margin.sharpSmall",
+    "Margin.evaluated_small",
+    "Margin.scaled_coeff",
+    "Margin.matching_bound",
+    "Margin.positive_iff",
+    "Margin.from_coefficients",
+    "Margin.limit_small",
+    "Margin.from_limsup",
+    "Margin.Tilt.complement_product",
+    "Margin.Tilt.one_column",
+    "Margin.Tilt.limit",
+    "Margin.Cross.cell_values",
+    "Margin.Cross.gap_of_double",
+    "Margin.Cross.equality_of_double",
+    "Margin.Cross.evaluation_of_double",
     "MatchingSlot.slotRayleigh",
     "MatchingSlot.slotYoung",
     "MatchingSlot.witness",
@@ -151,6 +343,115 @@
     "Margin.scaled_of_unique",
     "Margin.coef_equal",
     "Margin.tail_inf",
-    "Margin.degree_exp"
+    "Margin.degree_exp",
+    "Margin.Cross.proj_stitch",
+    "Margin.Cross.stitch_proj",
+    "Margin.Cross.stitch_rows",
+    "Margin.Cross.stitch_cols",
+    "Margin.Cross.restore_column",
+    "Margin.Cross.conserve",
+    "Margin.Cross.ref_pos",
+    "Margin.Cross.ref_double",
+    "Margin.Cross.ratio_total",
+    "Margin.Cross.Z_perm",
+    "Margin.Cross.strict_at_cell",
+    "Margin.Cross.mixed",
+    "Margin.Cross.coefficient_of_double",
+    "Margin.Cross.mass_floor",
+    "Margin.Cross.two_terms",
+    "Margin.Cross.switch_gap",
+    "Margin.Cross.blank",
+    "Margin.Cross.mass_eq",
+    "Margin.Cross.W_eq",
+    "Margin.Cross.mass_pos",
+    "Margin.Cross.W_nonneg",
+    "Margin.Cross.single_column",
+    "Margin.Cross.mass_join",
+    "Margin.Cross.crossed_sum",
+    "Margin.Cross.W_square",
+    "Margin.Cross.domains",
+    "Margin.Cross.paired",
+    "Margin.Cross.stitch_inj",
+    "Margin.Cross.stitch_onto",
+    "Margin.Cross.sample",
+    "Margin.Cross.prescribed",
+    "Margin.Cross.two_values",
+    "Margin.Cross.wire_twice",
+    "Margin.Cross.wire_eq",
+    "Margin.Cross.stitch_at",
+    "Margin.Cross.sum_labels",
+    "Margin.Cross.prod_labels",
+    "Margin.Cross.lift_margins",
+    "Margin.Tilt.node_pos",
+    "Margin.Tilt.interlace",
+    "Margin.Tilt.block_estimate",
+    "Margin.Tilt.block_tail",
+    "Margin.Tilt.improve",
+    "Margin.Tilt.block_order",
+    "Margin.Tilt.first_strict",
+    "Margin.Tilt.remainder_sum",
+    "Margin.Tilt.draws_card",
+    "Margin.Tilt.draw_size",
+    "Margin.Tilt.legal_nonempty",
+    "Margin.Tilt.multiplicity",
+    "Margin.Tilt.total_choices",
+    "Margin.Tilt.gradient",
+    "Margin.Tilt.convex",
+    "Margin.Tilt.strict_kernel",
+    "Margin.Tilt.decreasing",
+    "Margin.Tilt.strict_clip",
+    "Margin.Tilt.kernel_at",
+    "Margin.Tilt.piece_size",
+    "Margin.Tilt.layers",
+    "Margin.Tilt.pick_val",
+    "Margin.Tilt.pick_margins",
+    "Margin.Tilt.piece_le",
+    "Margin.Tilt.pick_legal",
+    "Margin.Tilt.recover",
+    "Margin.Tilt.support_mono",
+    "Margin.Tilt.impure_strict",
+    "Margin.Tilt.W_strict",
+    "Margin.Tilt.one_coefficient",
+    "Margin.Tilt.tilt_pos",
+    "Margin.Tilt.tilt_lt",
+    "Margin.Tilt.before",
+    "Margin.Tilt.after",
+    "Margin.Tilt.at_mode",
+    "Margin.Tilt.saturate",
+    "Margin.Tilt.unique_mode",
+    "Margin.Tilt.strong_average",
+    "Margin.Tilt.strict_middle",
+    "Margin.Tilt.strict_boundary",
+    "Margin.Tilt.strict_zero",
+    "Margin.Tilt.slack_strict",
+    "Margin.Tilt.slack_plane",
+    "Margin.Tilt.log_difference",
+    "Margin.Tilt.pure_unique",
+    "Margin.Tilt.pure_scaled",
+    "Margin.Tilt.pure_support",
+    "Margin.Tilt.mass_one_row",
+    "Margin.Tilt.ref_value",
+    "Margin.Tilt.W_perm",
+    "Margin.Tilt.row_pos",
+    "Margin.Tilt.cancel_row",
+    "Margin.Tilt.row_comparison",
+    "Margin.Tilt.off_zero",
+    "Margin.Tilt.active_margin",
+    "Margin.Tilt.active_split",
+    "Margin.Tilt.active_row",
+    "Margin.Tilt.reciprocal",
+    "Margin.Tilt.sparse_row",
+    "Margin.Tilt.transpose_split",
+    "Margin.Tilt.transpose_total",
+    "Margin.Tilt.transpose_scaled",
+    "Margin.Tilt.choose_ratio",
+    "Margin.Tilt.step",
+    "Margin.Tilt.value_eq",
+    "Margin.Tilt.window_mono",
+    "Margin.Tilt.value_le",
+    "Margin.Tilt.window_blocks",
+    "Margin.Tilt.average_order",
+    "Margin.Tilt.average_strict",
+    "Margin.Tilt.average_mono"
   ]
 }

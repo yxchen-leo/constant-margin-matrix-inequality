@@ -1,5 +1,5 @@
 A coefficient inequality for finite-cover Bethe permanents
-Lean sources of repository release v1.1.0
+Lean sources of repository release v1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -10,9 +10,9 @@ The public discussion at Left to Solve provided the overlap formulation,
 the binary contraction and related approaches.
 https://lefttosolve.com/p/mo-198423
 https://lefttosolve.com/p/mo-198423.R1.H2
-The definitions of hasMargins and lowerMatrices and the restricted
-statement smallOrders in lean/CoverDefinitions.lean, lean/SmallOrders.lean
-and lean/Challenge.lean adapt the formalization by @caprest.
+The definitions of hasMargins and lowerMatrices in lean/CoverDefinitions.lean
+and lean/Challenge.lean and the restricted statement smallOrders in
+lean/SmallOrders.lean adapt the formalization by @caprest.
 https://github.com/lefttosolve2/open-math-agents/pull/70889
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 Apache-2.0. See lean/UPSTREAM-NOTICE.txt. Changes include the namespace,
@@ -20,4 +20,4 @@ the use of Classical, the documentation and the additional order bound.
 The earlier theorem by yukiiqwq245 is cited but its proof is not distributed here.
 
 Full source and development history
-https://github.com/yxchen-leo/constant-margin-matrix-inequality/tree/0b0878534c36618a730a396617ab3b16559bcd0f
+https://github.com/yxchen-leo/constant-margin-matrix-inequality/tree/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5

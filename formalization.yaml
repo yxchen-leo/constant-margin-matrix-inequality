@@ -21,6 +21,36 @@ sources:
   location: Sections 9 and 10. See https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5/docs/theorem-map.md
   note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
     the formalization and supporting documentation.
+- title: One twisted edge in a cover (Left to Solve, MO 198423, note 2512019)
+  authors:
+  - mariebks
+  id: https://lefttosolve.com/api/desk/board?problem=mo-198423&since=2512018
+  type: web discussion
+  relationship: adapts
+  location: MO 198423, note 2512019, 2026-12-13 UTC. The first note in the linked board response has this
+    ID.
+  note: The sum of squares for a single twist motivates the exact loss identity. The ordered-pair decomposition
+    and the quantitative lower bound are developed here.
+- title: Conservation for a lift twisted at a single vertex (Left to Solve, MO 198423, note 2512496)
+  authors:
+  - mariebks
+  id: https://lefttosolve.com/api/desk/board?problem=mo-198423&since=2512495
+  type: web discussion
+  relationship: background
+  location: MO 198423, note 2512496, 2026-12-13 UTC. The first note in the linked board response has this
+    ID.
+  note: The sheetwise conservation argument explains why a single switch works. This submission makes
+    no claim about iterating star lifts.
+- title: A product bound for complementary binomial coefficients (Left to Solve, MO 198423, note 2762309)
+  authors:
+  - yuka30240
+  id: https://lefttosolve.com/api/desk/board?problem=mo-198423&since=2762308
+  type: web discussion
+  relationship: adapts
+  location: MO 198423, note 2762309, 2026-12-17 UTC. The first note in the linked board response has this
+    ID.
+  note: The note proves the non-strict row-complement bound for feasible group counts. The product theorem
+    removes a separate upper bound on the second coordinate and determines equality.
 classification:
   arxiv:
   - math.CO
@@ -38,7 +68,8 @@ automation:
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check and leanchecker.
   notes: Extensive AI assistance in derivation, implementation, checks and exposition. See https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5/docs/contributions.md.
     OpenAI Codex (gpt-6.3-astra) assisted with the 20 and 22 December revisions, formal proofs and verification.
-    Earlier credits refer to the corresponding editions.
+    Earlier credits refer to the corresponding editions. OpenAI Codex (gpt-6.3-astra) helped verify source
+    attribution and clarify the domain of the weights in this revision.
 status:
   scope: For constant-margin matrices, we prove the sharp rational comparison in every order with one
     row of unrestricted support and at most two positive entries in every other row. We also characterize
@@ -95,7 +126,11 @@ fidelity:
     every support needs a non-strict coefficient comparison at twice the order. The separate Lean 4.33.1
     build in the source release supplies it via HKV.coefficientwise by yukiiqwq245. The all-order application,
     the higher-order argument by real stability and the Section 7 calculations are outside the five selected
-    statements.
+    statements. The identity before normalization assumes only m ≤ n. For a cell with entry b and split
+    count a, the denominator is choose(n − b, m − a), with natural subtraction truncated at zero. In Lean
+    a rational quotient with denominator zero is zero. If every margin of B is n, every admissible split
+    satisfies m − a ≤ n − b. Thus all these denominators are positive by Margin.positiveDenom, also after
+    switching since Margin.Cross.lift_margins preserves the margins.
 review:
   status: agent-reviewed
   notes: Codex checked these statements and their supporting sources, their correspondence to Sections
@@ -125,8 +160,10 @@ alignment:
     lean: Margin.Tilt.numerical
     module: lean/TiltNumerical.lean
     status: proved
-  - source: Equation (10.1). For natural numbers m ≤ n, the loss before normalization from switching one
-      cell between two copies equals the total mass of ordered pairs of splits with different counts there.
+  - source: Equation (10.1) before normalization. For any square nonnegative integer table and m ≤ n,
+      the loss from switching one cell between two copies is the total mass of ordered pairs of admissible
+      splits with different counts at that cell. Division by zero gives zero. All denominators are positive
+      when the common margin is n.
     lean: Margin.Cross.loss_exact
     module: lean/CrossLoss.lean
     status: proved
@@ -166,7 +203,8 @@ alignment:
     lean: TailLimit.log_limit
     module: lean/TailLimit.lean
     status: proved
-  - source: Equation (1.1). Every denominator in an admissible summand is positive
+  - source: Equation (1.1). If m ≤ n and the table has every margin equal to n, all cell denominators
+      of each admissible split are positive.
     lean: Margin.positiveDenom
     module: lean/MatrixBridge.lean
     status: proved

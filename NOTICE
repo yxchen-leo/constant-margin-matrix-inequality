@@ -24,6 +24,9 @@ https://github.com/lefttosolve2/open-math-agents/pull/70889
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 Apache-2.0. See lean/UPSTREAM-NOTICE.txt. Changes include the namespace,
 the use of Classical, the documentation and the additional order bound.
+lean/MatrixStatement.lean retains the catalogue definitions by @caprest.
+The theorem is restated as a proposition, with module and export syntax
+added. Its type is checked against the SHA-256 in scripts/prior/sources.json.
 No board transcript is distributed here.
 
 The build scripts, release checks and compiled-type comparator include
@@ -36,10 +39,14 @@ The Lean replay script is adapted for this project's module graph and
 the release verifier checks the local coverage and paper. Mathlib, Lean
 and the other external tools retain their respective licenses.
 
-The independent check in scripts/prior/ uses, but does not distribute,
+The unified Lean project and the historical check in scripts/prior/ use
 the HKV28 proof by yukiiqwq245, commit
 da72eb5945121186f9d72424a25da563e4517c8f.
 https://github.com/yukiiqwq245/Math/tree/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28
-It also takes the statement by @caprest identified above as external
-input. The four local translation and application files and the driver are
-original software. See docs/lean-bridge.md for the exact input versions.
+The 46 external source files are obtained separately. They are not
+included in the repository or source archives. scripts/prepare_hkv.py
+checks the pinned inputs and generates local Lean 4.35.0 adaptations.
+The upstream source remains credited to its author. The new translation
+and application are based on our older files in scripts/prior/.
+That historical driver takes the original statement by @caprest as an
+additional external input. See docs/lean-bridge.md.

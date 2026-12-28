@@ -29,21 +29,21 @@ the Lean installation selected by lean/lean-toolchain.
 
 Run from this directory in a shell with Lean available through elan.
 
+    python scripts/prepare_hkv.py /path/to/Math-COMMIT.zip
     cd lean
     lake exe cache get
     cd ..
     python scripts/check_lean.py
     python scripts/check_computations.py
 
-The first check rebuilds the Lean files, reports axioms, compares the
-statements and replays the exported proof dependencies. The second checks
-both order-four calculations and the examples described in computations/README.md.
-
-The proof of the gap in all orders uses an earlier theorem and Lean 4.33.1.
-The two builds share local proof sources. The driver adapts three names.
-It needs external files, which are not distributed in this archive.
-See scripts/prior/verify.py and the reproduction instructions at
-https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/v1.2.0/docs/lean-bridge.md
+The main build checks the all-order gap, the formula and equality cases
+of the lift expectations, and the positive-tail limit in Lean 4.35.0.
+Obtain the earlier coefficient proof by yukiiqwq245 from
+https://github.com/yukiiqwq245/Math/archive/da72eb5945121186f9d72424a25da563e4517c8f.zip
+Pass the downloaded ZIP or the Conjecture28 directory to prepare_hkv.py.
+The driver checks 46 input and output hashes. The archive excludes those
+external Lean sources. The older Lean 4.33.1 driver in scripts/prior is
+optional. See docs/lean-bridge.md for both sets of instructions.
 
 Further documentation and a theorem index are available at
 https://github.com/yxchen-leo/constant-margin-matrix-inequality
@@ -71,6 +71,7 @@ def gather() -> dict[str, bytes]:
              "lean/lakefile.toml", "lean/lake-manifest.json", "lean/comparator.json",
              "lean/audit.json", "scripts/CheckTypes.lean", "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
+             "scripts/prepare_hkv.py", "scripts/prior/ported.json", "docs/lean-bridge.md",
              "scripts/check_computations.py", "scripts/prior/HKVAnswer.lean",
              "scripts/prior/HKVBridge.lean", "scripts/prior/ApplyDouble.lean",
              "scripts/prior/ExpectedLift.lean", "scripts/prior/sources.json", "scripts/prior/verify.py"]
@@ -80,7 +81,10 @@ def gather() -> dict[str, bytes]:
     files.extend(
         "computations/results/" + name + ".json" for name in PROGRAMS
     )
-    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean"))
+    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean")
+                 if p.name != "HKV28.lean")
+    if any(name.startswith("lean/HKV28") for name in files):
+        raise SystemExit("Unexpected external Lean source in archive")
     for name in files:
         file = ROOT / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(ROOT):
@@ -95,7 +99,7 @@ def package(out: Path, test: bool, engine: str, cached: bool) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_STORED) as archive:
         for name in sorted(parts):
-            info = ZipInfo(name, (2026, 12, 22, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 29, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, parts[name])

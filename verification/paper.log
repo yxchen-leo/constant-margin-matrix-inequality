@@ -1,11 +1,11 @@
-PASS tectonic ConstantMarginInequality.pdf (201652 bytes)
+PASS tectonic ConstantMarginInequality.pdf (202716 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic ConstantMarginInequality.pdf (201652 bytes)
+PASS tectonic ConstantMarginInequality.pdf (202716 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP ConstantMarginInequality-arXiv.zip 80 files SHA256 fce7ad1bf5853be29d5e39033dc7199c0f2574450e64a4c3442244f99eef9c67
-
-Layout check using Poppler
+ZIP ConstantMarginInequality-arXiv.zip 93 files SHA256 46c95a1dae6c44f864d22caf58ea3e6b0d402ca5911f884b5ba69abd1e0180d2
+PASS manuscript and computations
+Checked a second isolated build with the same PDF digest and a clean final TeX log.
 US Letter, 22 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  28.75  28.75  48.15  25.40
 02  28.58  28.40  27.52  40.57
@@ -15,18 +15,18 @@ US Letter, 22 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 06  28.58  28.40  27.52  32.10
 07  28.58  28.40  27.52  32.63
 08  28.58  28.40  27.52  35.45
-09  28.58  28.40  27.52  38.28
-10  28.58  28.40  27.52  33.16
-11  28.58  28.40  27.52  37.04
-12  28.58  28.58  27.52  42.33
-13  28.58  28.40  27.52  41.45
-14  28.58  28.40  27.52  52.74
-15  28.58  28.40  27.52  36.51
-16  28.75  28.75  27.52  43.74
-17  28.75  28.40  27.52  64.03
-18  28.58  28.40  27.52  49.92
-19  28.58  28.40  27.52  49.57
-20  28.58  28.40  27.52  55.39
-21  28.58  28.40  27.52  129.12
+09  28.58  28.40  27.52  47.45
+10  28.58  28.40  27.52  39.51
+11  28.58  28.40  27.52  38.10
+12  28.58  28.58  27.52  48.15
+13  28.58  28.40  27.52  36.16
+14  28.58  28.40  27.52  32.81
+15  28.58  28.40  27.52  44.80
+16  28.58  28.40  27.52  45.68
+17  28.75  28.40  27.52  67.03
+18  28.58  28.40  27.52  42.16
+19  28.58  28.58  27.52  35.28
+20  28.58  28.40  27.52  35.81
+21  28.75  28.40  27.52  113.07
 22  29.10  28.75  27.52  148.17
 All page margins passed, including the running heads and page numbers.

@@ -98,24 +98,22 @@ The author's notes~\cite{steps} concern matching groups on a
 forest (2811255), order three (2811937), the general threshold
 (2812628) and order four (2812649).
 
-Chen Yanxi used OpenAI Codex (model \texttt{gpt-6.3-astra}) for
-mathematical development, computation, Lean proofs and preparation
-of this manuscript. The two programs in Section~\ref{sec:finite}
-check the finite inequalities and counts. The accompanying
-Lean~4.35.0 project proves~\eqref{eq:profile}, the cases $k=1,2$
-of Theorem~\ref{thm:main}, selected scalar estimates and
-the results of Section~\ref{sec:row}. It also proves
-Lemma~\ref{lem:counts}, the switching identity and the loss
-bound~\eqref{eq:switch}. The general equality criterion in that
-project takes the doubled-order comparison as a hypothesis.
+Chen Yanxi used OpenAI Codex for mathematical development,
+computation, Lean proofs and preparation of this manuscript.
+The accompanying Lean~4.35.0 project builds the earlier proof
+of~\cite{Prior} from its pinned sources. It translates the coefficient
+inequality to the rational sum in~\eqref{eq:Z} and applies the result
+at order $2k$ to the switched table. Thus the proof of
+Theorem~\ref{thm:gap} in this project requires no additional
+comparison hypothesis. It also proves the equality criterion for
+expected lift permanents and convergence of the roots to the infimum
+of every positive tail. Identification with~\eqref{eq:objective}
+uses the literature cited in Section~\ref{sec:cover}.
 
-A separate Lean~4.33.1 check applies the earlier
-theorem~\cite{Prior} to discharge that hypothesis. It verifies
-Theorem~\ref{thm:gap} in all orders, the equality criterion for
-expected lift permanents and convergence of the roots to the
-infimum of every positive tail. The identification of this limit
-with the variational expression~\eqref{eq:objective} uses the
-literature cited in Section~\ref{sec:cover}. That identification,
-the independent higher-order stability argument and the finite
-enumerations in Section~\ref{sec:finite} remain outside the
-Lean proofs.
+The project also verifies Section~\ref{sec:row}, the binary
+contraction in Lemma~\ref{lem:binary}, parts of the forest and
+threshold arguments, the grid inequality~\eqref{eq:grid} and the
+divisibility reduction given the row bounds. The independent proof
+in Sections~\ref{sec:stable}--\ref{sec:finite} is only partly
+formalized. The two programs of Section~\ref{sec:finite} check the
+finite bounds and matrix counts separately.

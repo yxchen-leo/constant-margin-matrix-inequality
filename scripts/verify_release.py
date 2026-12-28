@@ -35,11 +35,30 @@ def verify() -> None:
     data = json.loads((ROOT / MANIFEST).read_text("utf-8"))
     need(data["sha256"] == {k: v for k, v in inventory.items() if k != MANIFEST},
          "Manifest and checksum file disagree")
-    needed = {"lean/Challenge.lean", "lean/Solution.lean", "lean/lean-toolchain",
+    needed = {"scripts/prepare_hkv.py", "scripts/prior/ported.json", "scripts/prior/sources.json",
+              "lean/MatrixStatement.lean", "lean/ApplyDouble.lean", "lean/ExpectedLift.lean",
+              "lean/Challenge.lean", "lean/Solution.lean", "lean/lean-toolchain",
               "lean/lake-manifest.json", "lean/comparator.json", "lean/audit.json",
               "verification/lean.log", "verification/paper.log", "verification/computations.log",
               "formalization.yaml", "paper/main.tex", "output/pdf/ConstantMarginInequality.pdf", "LICENSE", "NOTICE"}
     need(needed <= set(inventory), "Incomplete release")
+    need(not any(p.startswith("lean/HKV28") for p in inventory),
+         "The external HKV28 sources must be supplied separately")
+    checks = data["checks"]
+    audit = json.loads((ROOT / "lean/audit.json").read_bytes())
+    comparison = json.loads((ROOT / "lean/comparator.json").read_bytes())
+    targets = comparison["theorem_names"]
+    names = targets + audit["additional_theorems"]
+    need(checks["comparison"] == targets and checks["question_placeholders"] == len(targets)
+         and checks["axiom_reports"] == len(names) and checks["lean_modules"] == len(audit["modules"]),
+         "The manifest and the proof scope disagree")
+    log = (ROOT / "verification/lean.log").read_text("utf-8")
+    need(re.findall(r"(?m)^AXIOMS ([^ ]+) ", log) == names and
+         sorted(re.findall(r"(?m)^BUILD (\S+)$", log)) ==
+         sorted(row["module"] for row in audit["modules"]) and
+         "Lean default kernel accepts the solution" in log and
+         f"Lake.Check matched {len(targets)} statements and checked {len(names)} theorem dependencies." in log,
+         "The recorded comparison, audit or kernel replay does not cover this revision")
     if (ROOT / ".git").exists():
         result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True,
                                 check=True)

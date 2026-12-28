@@ -343,9 +343,6 @@ def Z (m n : ℕ) (B : Table k) : ℚ := W m n B / reference k m n
 def baseline (k m n : ℕ) :=
   (n.choose m : ℚ) ^ (2*(k:ℤ)-(k:ℤ)^2)
 
-def doubledBound (k m n : ℕ) : Prop :=
-  ∀ D : Table (2*k), hasMargins n D → baseline (2*k) m n ≤ total m n D
-
 end
 end Margin.Cross
 
@@ -431,20 +428,19 @@ theorem normalized_gap (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
     Z m n (lift e B) + 2 / reference k m n ≤ Z m n B ^ 2 := by
   sorry
 
-theorem gap_of_double (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
-    (h : doubledBound k m n) (np : ¬∃ p, B = scaled p n) :
+theorem gap_all_orders (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
+    (np : ¬∃ p, B = scaled p n) :
     baseline k m n < total m n B ∧
     1 + 2 / reference k m n ≤ Z m n B ^ 2 := by
   sorry
 
-theorem equality_of_double (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
-    (h : doubledBound k m n) :
-    baseline k m n ≤ total m n B ∧
-    (total m n B = baseline k m n ↔ ∃ p, B = scaled p n) := by
+theorem rational_all_orders (hm : 0 < m) (hn : m < n) (hb : hasMargins n B) :
+    (n.choose m:ℚ)^(2*(k:ℤ)-(k:ℤ)^2) ≤ total m n B ∧
+    (total m n B = (n.choose m:ℚ)^(2*(k:ℤ)-(k:ℤ)^2) ↔ ∃ p, B = scaled p n) := by
   sorry
 
-theorem evaluation_of_double {l : ℕ} (hm : 0 < m) (hl : 0 < l)
-    {X : Fin k → Fin k → ℝ} (hx : ∀ i j, 0 ≤ X i j) (h : doubledBound k m (m+l)) :
+theorem evaluations_all_orders {l : ℕ} (hm : 0 < m) (hl : 0 < l)
+    {X : Fin k → Fin k → ℝ} (hx : ∀ i j, 0 ≤ X i j) :
     evaluate (m+l) X ≤ evaluate m X * evaluate l X ∧
     (evaluate (m+l) X = evaluate m X * evaluate l X ↔
       ∀ p q, supports X p → supports X q → p = q) := by

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ import tempfile
 
 import check_axioms
 import check_comparator
+import prepare_hkv
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +36,15 @@ def command(args: list, directory: Path = PACKAGE) -> str:
 
 
 def inputs() -> dict[str, str]:
-    files = list(PACKAGE.glob("*.lean"))
+    upstream = prepare_hkv.check()
+    files = list(PACKAGE.glob("*.lean")) + list((PACKAGE / "HKV28").rglob("*.lean"))
+    need({f.relative_to(PACKAGE).as_posix() for f in files if f.parts[-2] == "HKV28"
+          or f.name == "HKV28.lean"} == set(upstream), "Unexpected upstream file")
+    statement = (PACKAGE / "MatrixStatement.lean").read_text(encoding="utf-8")
+    raw = (statement.removeprefix("module\n\n").replace("public import ", "import ")
+           .replace("\n\n@[expose] public section", ""))
+    need(hashlib.sha256(raw.encode()).hexdigest() == prepare_hkv.sources()["target"],
+         "Catalogue proposition differs from the pinned extraction")
     for path in ("lakefile.toml", "lean-toolchain", "lake-manifest.json",
                  "audit.json", "comparator.json"):
         files.append(PACKAGE / path)
@@ -86,13 +96,19 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 42 and len(names) == 185 and len(set(names)) == len(names)
+    need(len(targets) == 42 and len(names) == 248 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
          and set(config["permitted_axioms"]) == check_axioms.STANDARD,
          "Unexpected comparator policy")
+    need(targets[-3:] == ["Margin.Cross.gap_all_orders", "Margin.Cross.rational_all_orders",
+                          "Margin.Cross.evaluations_all_orders"] and
+         "doubledBound" not in (PACKAGE / "Challenge.lean").read_text("utf-8"),
+         "Expected the unconditional all-order statements")
+    report = (PACKAGE / "Audit.lean").read_text("utf-8")
+    need(re.findall(r"(?m)^#print axioms (.+)$", report) == names, "Stale Audit.lean")
     done = {"Mathlib"}
     sources = set()
     for row in audit["modules"]:
@@ -100,6 +116,7 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         rel = name.replace(".", "/") + ".lean"
         need(name not in done and rel in files, f"Bad module {name}")
         text = (PACKAGE / rel).read_text("utf-8")
+        need(text.startswith("module\n"), f"Missing module header in {name}")
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
         need(imports == row["imports"] and "Challenge" not in imports
              and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
@@ -118,13 +135,11 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     return names
 
 
-def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
-    for row in audit["modules"]:
-        module = row["module"]
+def compile_modules(audit: dict, work: Path, lean: Path, env: dict, jobs: int) -> None:
+    def compile_file(module: str) -> None:
         rel = Path(*module.split("."))
         obj = (work / rel).with_suffix(".olean")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        print("BUILD", module, flush=True)
         result = subprocess.run([lean, "-j1", "-DElab.async=false", "-o", obj,
                                  rel.with_suffix(".lean")], cwd=PACKAGE, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -138,8 +153,30 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         else:
             need(not warnings, result.stdout)
 
+    # Every import of a local module must resolve to a fresh, completed object.
+    # Overlap only independent jobs. A failed process never releases its dependents.
+    need(jobs > 0, "The number of build jobs must be positive")
+    local = {r["module"] for r in audit["modules"]}
+    pending = {r["module"]: local.intersection(r["imports"]) for r in audit["modules"]}
+    completed, active = set(), {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while pending or active:
+            for name in list(pending):
+                if len(active) >= jobs:
+                    break
+                if pending[name] <= completed:
+                    print(f"BUILD {name}", flush=True)
+                    active[pool.submit(compile_file, name)] = name
+                    del pending[name]
+            need(active, "Cyclic proof imports")
+            for job in wait(active, return_when=FIRST_COMPLETED).done:
+                job.result()
+                completed.add(active.pop(job))
+
 
 def arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--jobs", type=int, default=1, help="Concurrent isolated Lean processes")
+    parser.add_argument("--hkv", type=Path, help="Prepare upstream sources from ZIP or directory")
     parser.add_argument("--mathlib", type=Path, help="An already cached, pinned Mathlib checkout")
     parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
     parser.add_argument("--lake-comparator", action="store_true",
@@ -147,14 +184,17 @@ def arguments(parser: argparse.ArgumentParser) -> None:
 
 
 def verify(opts: argparse.Namespace) -> None:
+    if opts.hkv:
+        prepare_hkv.prepare(opts.hkv)
     snapshot = inputs()
     audit = load("audit.json")
     config = load("comparator.json")
     names = inspect(audit, config, snapshot)
+    print("Verified catalogue type, 46 pinned port files and local module inventory.", flush=True)
     with tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir) as tmp:
         work = Path(tmp).resolve()
         tools, env = environment(work, opts.mathlib.resolve() if opts.mathlib else None)
-        compile_modules(audit, work, tools["lean"], env)
+        compile_modules(audit, work, tools["lean"], env, opts.jobs)
         check_axioms.check(names, tools["lean"], work, env)
         check_comparator.verify(PACKAGE, work, env, tools, audit["additional_theorems"],
                                 opts.lake_comparator)

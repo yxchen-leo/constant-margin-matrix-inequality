@@ -41,9 +41,9 @@
     "Margin.Cross.cell_values",
     "Margin.Cross.loss_exact",
     "Margin.Cross.normalized_gap",
-    "Margin.Cross.gap_of_double",
-    "Margin.Cross.equality_of_double",
-    "Margin.Cross.evaluation_of_double"
+    "Margin.Cross.gap_all_orders",
+    "Margin.Cross.rational_all_orders",
+    "Margin.Cross.evaluations_all_orders"
   ],
   "definition_names": [],
   "permitted_axioms": [

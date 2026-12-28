@@ -34,6 +34,19 @@ Gap $\times 1000$ &232&172&160&290&369&422&460&525&575&615\\\bottomrule
 \end{tabular}
 \end{table}
 
+The Lean proof of~\eqref{eq:grid} uses a second, shorter calculation.
+Put $d_0=0$, $d_1=1000$ and choose integers $d_j$ for $2\le j\le11$
+so that, with $v=1000j-d_j$,
+\[
+ (2.7182819)^{v-1}\le (j^j/j!)^{1000}\le (2.7182818)^v.
+\]
+After clearing denominators the kernel checks these integer inequalities.
+Since the two decimal bases bound $\exp(1)$ from above and below,
+$d_j\le1000L_j\le d_j+1$. Substituting upper bounds in each
+difference on the left of~\eqref{eq:grid} and a lower bound on the right
+proves the strict inequality for every ordered row. This calculation
+does not use the rounded gap column of Table~\ref{tab:grid}.
+
 \subsection*{Rows for small margins}
 The pairs in the range $1\le m\le11$, $2m\le N<8m$ number
 $\sum_{m=1}^{11}6m=396$. Write $bm=Ni+r$ with $0\le r<N$.

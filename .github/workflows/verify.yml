@@ -37,6 +37,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Prepare the pinned external HKV28 proof
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/yukiiqwq245/Math/archive/da72eb5945121186f9d72424a25da563e4517c8f.zip \
+            --output "$RUNNER_TEMP/Math.zip"
+          python3 scripts/prepare_hkv.py "$RUNNER_TEMP/Math.zip"
       - name: Set up the pinned Lean project and build with Lake
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:

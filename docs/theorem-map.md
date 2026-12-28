@@ -2,9 +2,9 @@
 
 [Manuscript](../output/pdf/ConstantMarginInequality.pdf) · [Lean project](../lean/README.md) · [Machine-readable map](../formalization.yaml)
 
-In Lean 4.35.0 the proof covers a sharp product inequality, the full equality criterion with one unrestricted row or column and all other rows or columns of support size at most two, and an exact loss identity and quantitative lower bound for switching a mixed cell in any order. The resulting general gap theorem in this project takes the weak comparison in doubled order as input. The project also checks the normalization, orders one and two, the transfer to numerical matrices, convergence under explicit hypotheses and several scalar estimates.
+Lean 4.35.0 checks the rational inequality in every order, strictness and the explicit squared gap off scaled permutations, the coefficient and support equality tests, the expected permutation-lift formula and convergence to every positive-tail infimum. The earlier coefficient theorem by yukiiqwq245 is built from pinned source and supplies the comparison in doubled order. No such premise remains in the three final targets. The proof for one unrestricted row or column is separate. Parts of the stability proof, the high-margin estimates and the real grid inequality are also checked.
 
-The [second build](lean-bridge.md) uses Lean 4.33.1 to check Theorem 1.3 unconditionally. It imports the earlier result to supply the doubled-order comparison. It also proves the equality criterion and tail limit for expected permutation-lift permanents. Its 11 axiom checks are outside the counts below.
+The [source guide](lean-bridge.md) identifies the upstream theorem and the optional historical 4.33.1 build. The 248 local declarations below include 42 independently stated results. The other 206 are audited for axioms and exported for kernel replay.
 
 ## Independently stated results
 
@@ -51,13 +51,11 @@ The [second build](lean-bridge.md) uses Lean 4.33.1 to check Theorem 1.3 uncondi
 | Lemma 10.1. Exact range of the split at a single prescribed entry. | [CrossRange](../lean/CrossRange.lean) | `Margin.Cross.cell_values` |
 | Equation (10.1). All mass lost by the switch comes from disagreeing pairs. | [CrossLoss](../lean/CrossLoss.lean) | `Margin.Cross.loss_exact` |
 | Equation (10.2). Quantified loss under a switch at any mixed entry. | [CrossDouble](../lean/CrossDouble.lean) | `Margin.Cross.normalized_gap` |
-| Theorem 1.3. A doubled-order input implies a uniform positive gap in the squared ratio. | [CrossEquality](../lean/CrossEquality.lean) | `Margin.Cross.gap_of_double` |
-| Theorem 1.3. All equality cases assuming the weak inequality in doubled order. | [CrossEquality](../lean/CrossEquality.lean) | `Margin.Cross.equality_of_double` |
-| Section 10 and Corollary 8.1. Evaluation equality cases from the doubled-order bound, including zero support. | [CrossEquality](../lean/CrossEquality.lean) | `Margin.Cross.evaluation_of_double` |
+| Theorem 1.3. Strictness and the explicit squared gap at every nonpermutation table. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.gap_all_orders` |
+| Theorem 1.3. All-order rational lower bound and equality exactly at scaled permutations. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.rational_all_orders` |
+| Section 10 and Corollary 8.1. For nonnegative matrices, equality holds precisely for at most one supported permutation. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.evaluations_all_orders` |
 
 ## Further declarations
-
-The [audit](../lean/audit.json) checks the axioms and replays the dependencies of 143 further declarations. They have no independent comparison target.
 
 | Statement or proof step | Lean module | Declaration |
 | --- | --- | --- |
@@ -204,24 +202,90 @@ The [audit](../lean/audit.json) checks the axioms and replays the dependencies o
 | Section 9. Normalized clipped sums at consecutive resolutions. | [TiltWindow](../lean/TiltWindow.lean) | `Margin.Tilt.average_order` |
 | Section 9. Strict comparison of averages at the last refinement. | [TiltWindow](../lean/TiltWindow.lean) | `Margin.Tilt.average_strict` |
 | Section 9. Normalized clipped sums at arbitrary ordered resolutions. | [TiltWindow](../lean/TiltWindow.lean) | `Margin.Tilt.average_mono` |
+| Theorem 1.3. A doubled-order input implies a uniform positive gap in the squared ratio. | [CrossEquality](../lean/CrossEquality.lean) | `Margin.Cross.gap_of_double` |
+| Theorem 1.3. All equality cases assuming the weak inequality in doubled order. | [CrossEquality](../lean/CrossEquality.lean) | `Margin.Cross.equality_of_double` |
+| Section 10 and Corollary 8.1. Evaluation equality cases from the doubled-order bound, including zero support. | [CrossEquality](../lean/CrossEquality.lean) | `Margin.Cross.evaluation_of_double` |
+| Equations (1.1) and (1.4). At each cell the two entries of a split add to the prescribed entry. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.add` |
+| Equations (1.1) and (1.4). The first table of a split has the required margin and entry bounds. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.mem` |
+| Equations (1.1) and (1.4). A split is determined by its first table. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.inj` |
+| Equations (1.1) and (1.4). Subtracting an admissible first table gives the complementary table. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.onto` |
+| Equation (1.4). The quotient of cell factors in the earlier real formulation. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.cell` |
+| Equation (1.4). The quotient of complete table weights with the signed exponent. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.factor` |
+| Equation (1.4). Reindexing the real convolution over admissible matrices. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.identity` |
+| Section 1. Recover the original rational proposition from a real coefficient comparison. | [HKVBridge](../lean/HKVBridge.lean) | `TableTranslation.of_coeff` |
+| Section 1. The catalogue inequality for arbitrary positive order and 0 < M < N from the earlier proof. | [HKVAnswer](../lean/HKVAnswer.lean) | `verified_MO198423` |
+| Theorem 1.3. Supply the weak comparison at twice the order, treating the empty table separately. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.doubled_checked` |
+| Theorem 1.3. Explicit squared gap in the original rational quotient. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.quantitative_all_orders` |
+| Theorem 1.3. Coefficient inequality and equality criterion for all splits of the margin. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.coefficients_all_orders` |
+| Corollary 1.2. The root limit of numerical evaluations equals the infimum of every positive tail. | [ApplyDouble](../lean/ApplyDouble.lean) | `Margin.Cross.root_limit_all_orders` |
+| Section 8. Cell weights in the two normalizations differ by one factorial. | [ExpectedLift](../lean/ExpectedLift.lean) | `Margin.Cross.cell_factor` |
+| Section 8. Equality of the real lift coefficient and the cast of the rational coefficient. | [ExpectedLift](../lean/ExpectedLift.lean) | `Margin.Cross.coefficient_matches` |
+| Section 8. The actual permutation-lift expectation equals the finite polynomial evaluation. | [ExpectedLift](../lean/ExpectedLift.lean) | `Margin.Cross.expectation` |
+| Corollary 8.1. Sharp inequality and equality cases for the expected permanent in all orders. | [ExpectedLift](../lean/ExpectedLift.lean) | `Margin.Cross.expectation_equality` |
+| Corollary 1.2. Limits of degree-n Bethe permanents as positive-tail infima, including vanishing cases. | [ExpectedLift](../lean/ExpectedLift.lean) | `Margin.Cross.permutation_lift_limit` |
+| Lemma 2.1. A sample of positive weight has a positive count marginal. | [Attachment](../lean/Attachment.lean) | `ForestSample.fibre_pos` |
+| Lemma 2.1. Matching two samples with equal count marginals preserves the old distribution. | [Attachment](../lean/Attachment.lean) | `ForestSample.left` |
+| Lemma 2.1. Matching also preserves the new vertex distribution. | [Attachment](../lean/Attachment.lean) | `ForestSample.right` |
+| Lemma 2.1. Matching preserves unit total weight. | [Attachment](../lean/Attachment.lean) | `ForestSample.normalized` |
+| Lemma 2.1. A signed shift of feasible exponents followed by polarization preserves upper-half-plane nonvanishing. | [Attachment](../lean/Attachment.lean) | `ForestSample.shift_polar` |
+| Section 2. Weighted arithmetic and geometric means bound the potential at the expected exponents. | [Attachment](../lean/Attachment.lean) | `ForestSample.lower` |
+| Section 2. The capacity at the expected exponents of a probability law is one, attained at all ones. | [Attachment](../lean/Attachment.lean) | `ForestSample.capacity` |
+| Lemma 2.2. Two-point polarization of a quadratic with no zero in the upper half-plane. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.quadratic_mix` |
+| Lemma 2.2. A nonvanishing approximation to the linear coefficient, also for lower-degree slices. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.approx_ne` |
+| Lemma 2.2. Stability of the linear coefficient when nonzero at all ones. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.stable_linear` |
+| Lemma 2.2. Real polynomial evaluation agrees with the corresponding complex evaluation. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.val_cast` |
+| Lemma 2.2. Specialize remaining variables to real values with nonvanishing at the unit pair. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.specialize` |
+| Lemma 2.2. Stability implies the determinant inequality, including vanishing coefficients. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.determinant` |
+| Lemma 2.2. Real evaluation of the contracted weights. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.val_contract` |
+| Lemma 2.2. Complex evaluation of the contracted weights. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.val_contract_C` |
+| Lemma 2.2. The binary contraction preserves real stability when nonzero at all ones. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.contracted_stable` |
+| Lemma 2.2. Every positive capacity lower bound passes to the stable contraction for p,q positive and p+q=1. | [StableSlots](../lean/StableSlots.lean) | `MatchingSlot.binary_pair` |
+| Section 4. Weighted logarithm inequality valid at the endpoint u=0. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.log_gap` |
+| Section 4. Supporting tangent for the forest cost including full entries. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.tangent` |
+| Section 4. Bound the total cost of a row by a real upper bound on its support size. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.row_charge` |
+| Section 4. Product of complements at least one minus the sum. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.product_lower` |
+| Section 4. Product bound for the reserved row through a cell at least 1/k from both endpoints. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.reserve` |
+| Section 4. Sum the row estimates outside the reserved row. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.total_charge` |
+| Theorem 1.1(2). Exact equivalence between the stated threshold and the exponential cost bound. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.threshold_iff` |
+| Theorem 1.1(2). Strictness in the large-row branch given the forest cost and contraction estimates. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.large_row` |
+| Section 4. Logarithmic chord inequality on the small entries. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.chord` |
+| Section 4. The strict 9/16 bound for the small-edge comparison when K is at least four. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.small_floor` |
+| Section 4. Sum the logarithmic chord inequalities under a residual mass bound. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.small_charge` |
+| Theorem 1.1(2). Strictness in the small-edge branch given the peak and reserved-edge estimates. | [LargeMargin](../lean/LargeMargin.lean) | `LargeMargin.small_row` |
+| Sections 6–7. Exact integer power comparisons for the Poisson costs at indices two through eleven. | [Grid](../lean/Grid.lean) | `OrderFour.integer_bounds` |
+| Sections 6–7. Exhaustive integer check of the ordered rows of the grid. | [Grid](../lean/Grid.lean) | `OrderFour.rows_checked` |
+| Sections 6–7. Transport a positive integer power comparison through the real logarithm. | [Grid](../lean/Grid.lean) | `OrderFour.log_power_bound` |
+| Sections 6–7. Bounds on the logarithms of two terminating decimals around exp(1). | [Grid](../lean/Grid.lean) | `OrderFour.log_e_bounds` |
+| Sections 6–7. An integer power comparison implies the corresponding enclosure of the real cost. | [Grid](../lean/Grid.lean) | `OrderFour.convert_bounds` |
+| Sections 6–7. The Poisson costs at indices zero through eleven lie in the stated thousandth intervals. | [Grid](../lean/Grid.lean) | `OrderFour.L_bounds` |
+| Sections 6–7. The integer row test applies to every admissible ordered quadruple. | [Grid](../lean/Grid.lean) | `OrderFour.checked_row` |
+| Sections 6–7. Bound a single real grid term from above by its scaled integer estimate. | [Grid](../lean/Grid.lean) | `OrderFour.gridTerm_bound` |
+| Sections 6–7. The real grid inequality with strict margin 1/7 for every ordered nonpure row. | [Grid](../lean/Grid.lean) | `OrderFour.grid` |
+| Section 7. The 396 parameters and six distinct exceptional pairs, divisors, reduced orders and signs of the tabulated sums. | [ExceptionRows](../lean/ExceptionRows.lean) | `OrderFour.table` |
+| Section 7. Exact coverage of 1 ≤ m ≤ 11 and 2m ≤ N < 8m by the parameter list. | [ExceptionRows](../lean/ExceptionRows.lean) | `OrderFour.parameter_iff` |
+| Section 7. A nondivisible entry forces one in another row of the same column. | [ExceptionRows](../lean/ExceptionRows.lean) | `OrderFour.another` |
+| Section 7. Strict negativity for the six exceptional pairs with an indivisible entry, given both row bounds. | [ExceptionRows](../lean/ExceptionRows.lean) | `OrderFour.indivisible` |
 
-## Manuscript arguments outside the comparison
+## Why the grid check is independent of the Python calculations
+
+[Grid.lean](../lean/Grid.lean) proves the strict 1/7 gap in (6.3) for every ordered nonpure quadruple, including all permutations. The proof bounds exp(1) by rational numbers, verifies integer powers with the kernel and takes real logarithms. It uses no data files.
+
+[ExceptionRows.lean](../lean/ExceptionRows.lean) checks the range of the 396 parameter pairs, the six distinct exceptional pairs and the divisor and sign tests. It proves the negative sum of row scores whenever one entry is indivisible, given the two stated row bounds. The Python programs compute those bounds and the 221 orbit values. The Lean proof of the general inequality does not depend on either program.
+
+## Remaining limits of the formalization
 
 | Passage | Evidence and limits |
 | --- | --- |
-| Theorem 1.1, independent higher-order proof | Sections 2–7 prove the conclusion by stability and exact calculations. The all-order derivation of the same conclusion uses a different argument in Lean 4.33.1. |
-| Section 1, variational expression (1.5) | The coefficient formula and expected permutation-lift interpretation are checked in the separate build. Identification with the variational formula uses the literature discussed in Section 8. |
-| Lemma 2.1 and (2.1), (2.2) | The sampling identity, the polarization argument on a forest and the capacity of the resulting polynomial are on paper. |
-| Lemma 2.2 beyond the scalar implication | Preservation of real stability and the implication from stability to the determinant condition are on paper. The scalar proof allows zero coefficients by perturbation. |
-| Lemma 3.1 and Propositions 3.2 and 3.3 | The conditional expectation, rescaling, the two ways of matching positions and the bounds after reserving an edge or row are on paper. |
-| Lemma 3.4 | Binet’s formula, the estimate for the interpolated mass and the upper bound on g are used on paper. |
-| Lemma 4.1 beyond the scalar estimates | The greedy forest, its prefix ranks and the removal of negative weights are on paper. The Lean summation lemma takes prefix dominance as a hypothesis. |
-| Lemma 4.2 and Theorem 1.1(2) | The probability bounds, the two cases according to the largest distance from 0 or 1, the tangent argument for real D and the explicit cutoffs are on paper. |
-| Section 5 in order three | The graph choice, the four cases and strictness are on paper. Figure 1 illustrates the graph. The small tests in check_three.py are supplemental. |
-| Lemma 6.1 and the reduction in Section 6 | The Poisson and binomial comparison, the derivatives, and the grid and truncation argument are on paper. The audited scalar inequalities are listed separately. |
-| Section 7 and Tables 1 and 2 | Two separate Python implementations check the finite bounds and exceptional matrices with exact arithmetic. The decomposition into permutations is proved in Lean. Enumeration and logarithm estimates are outside Lean. |
-| Corollary 8.1, independent higher-order proof | The deduction from a sharp coefficient comparison is formalized. The separate all-order proof uses the switch and the earlier theorem. |
-| Corollary 1.2 and (8.1), variational interpretation | The separate build proves convergence to the infimum of each positive tail. The alternative argument using the Gurvits lower bound and the limsup formula and the identification with the Bethe permanent are on paper. |
-| Section 8 on doubling | The grouped-summand counterexample is on paper and checked by check_recursions.py. Section 10 compares whole sums by switching one entry. It does not require a termwise comparison. |
-
-[Applications of the earlier theorem](lean-bridge.md) · [Finite calculations](../computations/README.md) · [Attribution](contributions.md) · [Reproduction guide](reproducibility.md)
+| Theorem 1.1, complete independent proof | The all-order proof uses the earlier theorem. The independent stability argument still needs the connections between the estimates below. |
+| Section 1, variational expression (1.5) | The exact expectation and coefficient formulas are checked. The variational interpretation uses the cited literature. |
+| Lemma 2.1 and (2.1), (2.2), full forest construction | The two marginals, normalization, signed shift with polarization and capacity are checked. Constructing the joint sample space on each forest and its identification with the normalized table sum are outstanding. |
+| Lemma 3.1 and Propositions 3.2 and 3.3 | The conditional rescaling and the matching estimates for a reserved row or edge remain on paper. |
+| Lemma 3.4 | Binet’s formula and the bounds on the interpolated mass and g are used on paper. |
+| Lemma 4.1, graphic construction | The component estimates and prefix summation are checked. The greedy construction, prefix ranks and treatment of negative weights are outstanding. |
+| Lemma 4.2 and the remaining inputs to Theorem 1.1(2) | The high-margin calculation takes a forest cost and reserved-row lower bound as inputs. The small-edge branch requires the residual mass bound, a peak estimate and the reserved-edge lower bound. Their derivation for the sampled matrix remains on paper. |
+| Section 5 in order three | The four-case argument and graph choice are on paper. The tests of small orders are supplemental. |
+| Lemma 6.1 and the reduction in Section 6 | The Poisson comparison, convexity reduction and truncated vertices remain on paper. The strict grid inequality is checked with real logarithms. |
+| Section 7 and Tables 1 and 2, remaining computations | Lean checks the grid inequality, parameter range, exceptional list arithmetic and indivisibility implication given the two score bounds. Rounded table values, the row optimization and the enumeration and evaluation of the 221 orbits are checked separately by two Python programs. |
+| Corollary 8.1, independent higher-order proof | Transfer to nonnegative evaluations is checked. The independent higher-order input has the gaps above. |
+| Corollary 1.2 and (8.1), variational interpretation | Convergence to each positive-tail infimum is proved. Identification with the ordinary variational Bethe permanent uses the cited results. |
+| Section 8 on doubling | The grouped-summand counterexample is checked by check_recursions.py and discussed on paper. The switch proof compares whole sums. |

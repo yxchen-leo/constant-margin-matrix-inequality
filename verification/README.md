@@ -1,27 +1,24 @@
 # Verification record
 
-Version 1.2.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
+Local candidate 1.3.0-rc1 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [Reproduction](../docs/reproduction.md)
 
 | Check | Result |
 | --- | --- |
-| [Fresh build](lean.log) | 35 modules built from the pinned Lean and Mathlib sources with cached dependencies |
-| Axiom audit | 185 declarations, 183 using all three allowed axioms and two using only `propext`. The allowed axioms are `Classical.choice`, `Quot.sound` and `propext` |
-| Independent comparison | `Lake.Check` matched the 42 selected statements and their referenced definitions |
-| Kernel replay | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
-| [Finite computations](computations.log) | The recorded output agrees with the new run |
-| [Manuscript](paper.log) | Tectonic compiled the manuscript from source and again from a fresh extraction |
-| [Margins](../scripts/check_pdf.py) | All 22 pages passed the one-inch check, including running heads and page numbers |
+| [Clean Lean 4.35.0 build](lean.log) | 45 local modules and 46 prepared upstream modules. Pinned Mathlib and dependencies used cached objects. |
+| Axioms | 248 declarations. 242 use all three permitted axioms, four use only `propext` and two use `propext` and `Quot.sound`. The third permitted axiom is `Classical.choice`. |
+| Independent comparison | `Lake.Check` matched 42 statements and the referenced definitions. The last three targets no longer require a doubled-order comparison. |
+| Kernel replay | `leanchecker --from-export` accepted all audited declarations and their dependencies in a fresh kernel. |
+| [Finite checks](computations.log) | Five programs matched the stored data, including the two independent order-four implementations. |
+| [Paper and archive](paper.log) | Tectonic rebuilt the manuscript from source and after extraction. All 22 pages meet the one-inch margin check including headers and footers. |
 
-The separate `Challenge.lean` file contains 42 deliberate placeholders. The solution imports none of them. The comparison used the public Lake libraries and Lean kernel on Windows. The optional Linux comparator has its own CI output. The [theorem map](../docs/theorem-map.md) describes the relation of the formal statements to the mathematics in the paper.
+The Windows checks used Lean's public Lake libraries. The optional Linux Lake CLI comparison requires bubblewrap and user namespaces. `Challenge.lean` has 42 deliberate placeholders in an isolated environment. The proof graph contains none. See the [theorem map](../docs/theorem-map.md) for the exact coverage.
 
-Run `python scripts/verify_release.py` to check the file inventory. The manifest covers the source files, PDF and logs. The checksum list also covers the manifest and excludes itself. Checksums establish file identity. They make no claim about mathematical novelty or peer review.
+## Provenance and scope
 
-## Separate application of the earlier theorem
+The [unified build](../docs/lean-bridge.md) reproduces the coefficient theorem of yukiiqwq245 and applies it to the switch. The bound in doubled order is an intermediate theorem. The separate [4.33.1 record](prior.json) is historical. Its 80 modules and 11 axiom reports are not added to the current counts.
 
-The [separate check](prior.json) compiles 80 modules in Lean 4.33.1. These are 46 pinned upstream files, the extracted catalogue statement, two translation files, 29 local modules adapted by three name changes and two applications. All 11 axiom reports list the three standard axioms. `leanchecker -v --fresh ExpectedLift` replayed the conclusion and its dependencies. The [reproduction guide](../docs/lean-bridge.md) explains how the earlier theorem by yukiiqwq245 supplies the non-strict comparison in doubled order. The application proves the all-order gap, the equality criterion for expected lift permanents and the root limit as the infimum of any positive tail.
+The independent stability route remains partially formalized. The real grid inequality is proved directly in Lean. The score estimates and enumeration of the exceptional matrices are checked by Python. Identifying the root limit with the variational Bethe permanent uses cited results.
 
-## Two source archives
+## Source integrity
 
-The release attachment `paper-source.zip` contains the TeX sources for the article. Its SHA-256 is `261e70d96c04dd45c6989034d6c1bcd3f67594a282c9bad26bd5ce01db5fc203`.
-
-Running `python scripts/package_arxiv.py --test` builds the combined manuscript and software archive, including the translation driver and local application files. External proofs and the catalogue source are separate inputs. The resulting `ConstantMarginInequality-arXiv.zip` has 80 files. Its SHA-256 is `fce7ad1bf5853be29d5e39033dc7199c0f2574450e64a4c3442244f99eef9c67`.
+Run `python -B scripts/verify_release.py` to verify the repository inventory. The checksums cover the manifest and exclude the checksum file itself. [The adapter](../scripts/prepare_hkv.py) verifies both the 46 external inputs and their derived sources. Neither set of upstream files is distributed here. The combined archive contains 93 entries, with its digest recorded in [manifest.json](manifest.json). The 4.35.0 project was rebuilt from a fresh extraction with the upstream inputs supplied separately. These checks establish reproducibility within the stated environment. They do not establish novelty or peer review.

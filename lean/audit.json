@@ -19,6 +19,372 @@
       ]
     },
     {
+      "module": "HKV28.Counts",
+      "imports": [
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "HKV28.Lifts",
+      "imports": [
+        "HKV28.Counts",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.LinearAlgebra.Matrix.Permanent"
+      ]
+    },
+    {
+      "module": "HKV28.Edge",
+      "imports": [
+        "HKV28.Lifts",
+        "Mathlib.Data.Nat.Choose.Vandermonde",
+        "Mathlib.Algebra.BigOperators.Field"
+      ]
+    },
+    {
+      "module": "HKV28.Network",
+      "imports": [
+        "HKV28.Edge"
+      ]
+    },
+    {
+      "module": "HKV28.Polar",
+      "imports": [
+        "HKV28.Network",
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.Analysis.Complex.Schwarz",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "HKV28.Closure",
+      "imports": [
+        "HKV28.Polar"
+      ]
+    },
+    {
+      "module": "HKV28.Quota",
+      "imports": [
+        "HKV28.Edge"
+      ]
+    },
+    {
+      "module": "HKV28.Profiles",
+      "imports": [
+        "HKV28.Network",
+        "HKV28.Quota"
+      ]
+    },
+    {
+      "module": "HKV28.StarStable",
+      "imports": [
+        "HKV28.Closure",
+        "HKV28.Profiles"
+      ]
+    },
+    {
+      "module": "HKV28.Normalize",
+      "imports": [
+        "HKV28.Profiles"
+      ]
+    },
+    {
+      "module": "HKV28.Inputs",
+      "imports": [
+        "HKV28.StarStable",
+        "HKV28.Normalize"
+      ]
+    },
+    {
+      "module": "HKV28.Bits",
+      "imports": [
+        "HKV28.Edge",
+        "Mathlib.Data.Fin.Tuple.Basic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    {
+      "module": "HKV28.BooleanPolar",
+      "imports": [
+        "HKV28.Bits",
+        "HKV28.Polar"
+      ]
+    },
+    {
+      "module": "HKV28.Kernel",
+      "imports": [
+        "HKV28.Bits",
+        "Mathlib.Algebra.Algebra.Basic"
+      ]
+    },
+    {
+      "module": "HKV28.Apolar",
+      "imports": [
+        "HKV28.BooleanPolar",
+        "HKV28.Kernel"
+      ]
+    },
+    {
+      "module": "HKV28.ContractAll",
+      "imports": [
+        "HKV28.Apolar"
+      ]
+    },
+    {
+      "module": "HKV28.Pin",
+      "imports": [
+        "HKV28.Apolar",
+        "HKV28.Closure"
+      ]
+    },
+    {
+      "module": "HKV28.Rayleigh",
+      "imports": [
+        "HKV28.Pin"
+      ]
+    },
+    {
+      "module": "HKV28.KernelTP",
+      "imports": [
+        "HKV28.Rayleigh"
+      ]
+    },
+    {
+      "module": "HKV28.Cover",
+      "imports": [
+        "HKV28.Inputs",
+        "HKV28.ContractAll",
+        "HKV28.KernelTP"
+      ]
+    },
+    {
+      "module": "HKV28.KernelPoly",
+      "imports": [
+        "HKV28.Cover",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ]
+    },
+    {
+      "module": "HKV28.Scores",
+      "imports": [
+        "HKV28.KernelPoly"
+      ]
+    },
+    {
+      "module": "HKV28.SchwarzIter",
+      "imports": [
+        "HKV28.Scores"
+      ]
+    },
+    {
+      "module": "HKV28.Region",
+      "imports": [
+        "HKV28.Scores"
+      ]
+    },
+    {
+      "module": "HKV28.Walk",
+      "imports": [
+        "HKV28.Counts",
+        "Mathlib.Data.Finset.Union"
+      ]
+    },
+    {
+      "module": "HKV28.Balls",
+      "imports": [
+        "HKV28.Walk"
+      ]
+    },
+    {
+      "module": "HKV28.Chart",
+      "imports": [
+        "HKV28.Balls"
+      ]
+    },
+    {
+      "module": "HKV28.Local",
+      "imports": [
+        "HKV28.SchwarzIter",
+        "HKV28.Region",
+        "HKV28.Chart"
+      ]
+    },
+    {
+      "module": "HKV28.Trace",
+      "imports": [
+        "HKV28.KernelTP"
+      ]
+    },
+    {
+      "module": "HKV28.Double",
+      "imports": [
+        "HKV28.Cover",
+        "HKV28.Trace"
+      ]
+    },
+    {
+      "module": "HKV28.Switch",
+      "imports": [
+        "HKV28.Local",
+        "HKV28.Double"
+      ]
+    },
+    {
+      "module": "HKV28.Packing",
+      "imports": [
+        "HKV28.Switch"
+      ]
+    },
+    {
+      "module": "HKV28.Potential",
+      "imports": [
+        "HKV28.Packing"
+      ]
+    },
+    {
+      "module": "HKV28.Improve",
+      "imports": [
+        "HKV28.Potential"
+      ]
+    },
+    {
+      "module": "HKV28.Endpoints",
+      "imports": [
+        "HKV28.Improve"
+      ]
+    },
+    {
+      "module": "HKV28.Types",
+      "imports": [
+        "HKV28.Lifts"
+      ]
+    },
+    {
+      "module": "HKV28.Frequencies",
+      "imports": [
+        "HKV28.Endpoints",
+        "HKV28.Types"
+      ]
+    },
+    {
+      "module": "HKV28.Conditional",
+      "imports": [
+        "HKV28.Frequencies"
+      ]
+    },
+    {
+      "module": "HKV28.Exchange",
+      "imports": [
+        "HKV28.Endpoints"
+      ]
+    },
+    {
+      "module": "HKV28.Surgery",
+      "imports": [
+        "HKV28.Conditional",
+        "HKV28.Exchange"
+      ]
+    },
+    {
+      "module": "HKV28.Many",
+      "imports": [
+        "HKV28.Surgery"
+      ]
+    },
+    {
+      "module": "HKV28.MeanSlope",
+      "imports": [
+        "HKV28.Improve"
+      ]
+    },
+    {
+      "module": "HKV28.Pressure",
+      "imports": [
+        "HKV28.Endpoints",
+        "HKV28.MeanSlope"
+      ]
+    },
+    {
+      "module": "HKV28.Grouped",
+      "imports": [
+        "HKV28.Many",
+        "HKV28.Pressure"
+      ]
+    },
+    {
+      "module": "HKV28.Conjecture28",
+      "imports": [
+        "HKV28.Grouped",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
+      "module": "HKV28",
+      "imports": [
+        "HKV28.Conjecture28"
+      ]
+    },
+    {
+      "module": "MatchingSlot",
+      "imports": [
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "StableSlots",
+      "imports": [
+        "MatchingSlot",
+        "HKV28.Rayleigh"
+      ]
+    },
+    {
+      "module": "Grid",
+      "imports": [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "ForestCharge",
+      "imports": [
+        "MatchingSlot",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "LargeMargin",
+      "imports": [
+        "ForestCharge",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+      ]
+    },
+    {
+      "module": "Attachment",
+      "imports": [
+        "MatchingSlot",
+        "HKV28.BooleanPolar"
+      ]
+    },
+    {
       "module": "CoverDefinitions",
       "imports": [
         "Mathlib.Data.Nat.Choose.Basic",
@@ -36,96 +402,10 @@
       ]
     },
     {
-      "module": "TailLimit",
-      "imports": [
-        "Mathlib.Analysis.Subadditive",
-        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
-        "Mathlib.Tactic.Linarith",
-        "Mathlib.Tactic.FieldSimp",
-        "Mathlib.Tactic.Ring",
-        "Mathlib.Tactic.Positivity"
-      ]
-    },
-    {
-      "module": "MatchingSlot",
-      "imports": [
-        "Mathlib.Analysis.MeanInequalities",
-        "Mathlib.Tactic.FieldSimp",
-        "Mathlib.Tactic.Linarith",
-        "Mathlib.Tactic.LinearCombination",
-        "Mathlib.Tactic.Positivity",
-        "Mathlib.Tactic.Ring"
-      ]
-    },
-    {
-      "module": "CoverMass",
+      "module": "ExceptionRows",
       "imports": [
         "CoverDefinitions",
-        "Mathlib.Data.Nat.Choose.Basic",
-        "Mathlib.Data.Rat.Cast.Order",
-        "Mathlib.Tactic.NormNum"
-      ]
-    },
-    {
-      "module": "ForestCharge",
-      "imports": [
-        "MatchingSlot",
-        "Mathlib.Tactic.NormNum",
-        "Mathlib.Tactic.GCongr"
-      ]
-    },
-    {
-      "module": "MatrixBridge",
-      "imports": [
-        "CoverMass"
-      ]
-    },
-    {
-      "module": "SmallOrders",
-      "imports": [
-        "MatrixBridge"
-      ]
-    },
-    {
-      "module": "Support",
-      "imports": [
-        "SmallOrders",
-        "Mathlib.Combinatorics.Hall.Basic"
-      ]
-    },
-    {
-      "module": "CoverLimit",
-      "imports": [
-        "Support",
-        "TailLimit",
-        "Mathlib.Topology.Order.LiminfLimsup",
-        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
-      ]
-    },
-    {
-      "module": "CrossSheets",
-      "imports": [
-        "Support",
-        "Mathlib.Data.Fintype.Sum",
-        "Mathlib.Data.Fintype.BigOperators"
-      ]
-    },
-    {
-      "module": "CrossBoundary",
-      "imports": [
-        "CrossSheets"
-      ]
-    },
-    {
-      "module": "CrossPairs",
-      "imports": [
-        "CrossBoundary"
-      ]
-    },
-    {
-      "module": "CrossMass",
-      "imports": [
-        "CrossPairs"
+        "Mathlib.Tactic.Linarith"
       ]
     },
     {
@@ -171,6 +451,60 @@
       ]
     },
     {
+      "module": "CoverMass",
+      "imports": [
+        "CoverDefinitions",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "MatrixBridge",
+      "imports": [
+        "CoverMass"
+      ]
+    },
+    {
+      "module": "SmallOrders",
+      "imports": [
+        "MatrixBridge"
+      ]
+    },
+    {
+      "module": "Support",
+      "imports": [
+        "SmallOrders",
+        "Mathlib.Combinatorics.Hall.Basic"
+      ]
+    },
+    {
+      "module": "CrossSheets",
+      "imports": [
+        "Support",
+        "Mathlib.Data.Fintype.Sum",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    {
+      "module": "CrossBoundary",
+      "imports": [
+        "CrossSheets"
+      ]
+    },
+    {
+      "module": "CrossPairs",
+      "imports": [
+        "CrossBoundary"
+      ]
+    },
+    {
+      "module": "CrossMass",
+      "imports": [
+        "CrossPairs"
+      ]
+    },
+    {
       "module": "TiltComplement",
       "imports": [
         "TiltProduct",
@@ -188,6 +522,12 @@
       "module": "TiltCount",
       "imports": [
         "TiltLayers"
+      ]
+    },
+    {
+      "module": "CrossRange",
+      "imports": [
+        "TiltCount"
       ]
     },
     {
@@ -216,12 +556,6 @@
       ]
     },
     {
-      "module": "CrossRange",
-      "imports": [
-        "TiltCount"
-      ]
-    },
-    {
       "module": "CrossLoss",
       "imports": [
         "CrossRange",
@@ -241,10 +575,69 @@
       ]
     },
     {
+      "module": "TailLimit",
+      "imports": [
+        "Mathlib.Analysis.Subadditive",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "CoverLimit",
+      "imports": [
+        "Support",
+        "TailLimit",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
       "module": "TiltNumerical",
       "imports": [
         "TiltOne",
         "CoverLimit"
+      ]
+    },
+    {
+      "module": "MatrixStatement",
+      "imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "module": "HKVBridge",
+      "imports": [
+        "MatrixStatement",
+        "HKV28.Edge",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "HKVAnswer",
+      "imports": [
+        "HKVBridge",
+        "HKV28.Conjecture28"
+      ]
+    },
+    {
+      "module": "ApplyDouble",
+      "imports": [
+        "CrossEquality",
+        "TiltNumerical",
+        "HKVAnswer"
+      ]
+    },
+    {
+      "module": "ExpectedLift",
+      "imports": [
+        "ApplyDouble"
       ]
     },
     {
@@ -257,6 +650,12 @@
       "module": "Solution",
       "imports": [
         "MatchingSlot",
+        "StableSlots",
+        "Grid",
+        "LargeMargin",
+        "Attachment",
+        "ExceptionRows",
+        "ExpectedLift",
         "ForestCharge",
         "CoverLimit",
         "TailLimit",
@@ -415,6 +814,69 @@
     "Margin.Tilt.window_blocks",
     "Margin.Tilt.average_order",
     "Margin.Tilt.average_strict",
-    "Margin.Tilt.average_mono"
+    "Margin.Tilt.average_mono",
+    "Margin.Cross.gap_of_double",
+    "Margin.Cross.equality_of_double",
+    "Margin.Cross.evaluation_of_double",
+    "TableTranslation.add",
+    "TableTranslation.mem",
+    "TableTranslation.inj",
+    "TableTranslation.onto",
+    "TableTranslation.cell",
+    "TableTranslation.factor",
+    "TableTranslation.identity",
+    "TableTranslation.of_coeff",
+    "verified_MO198423",
+    "Margin.Cross.doubled_checked",
+    "Margin.Cross.quantitative_all_orders",
+    "Margin.Cross.coefficients_all_orders",
+    "Margin.Cross.root_limit_all_orders",
+    "Margin.Cross.cell_factor",
+    "Margin.Cross.coefficient_matches",
+    "Margin.Cross.expectation",
+    "Margin.Cross.expectation_equality",
+    "Margin.Cross.permutation_lift_limit",
+    "ForestSample.fibre_pos",
+    "ForestSample.left",
+    "ForestSample.right",
+    "ForestSample.normalized",
+    "ForestSample.shift_polar",
+    "ForestSample.lower",
+    "ForestSample.capacity",
+    "MatchingSlot.quadratic_mix",
+    "MatchingSlot.approx_ne",
+    "MatchingSlot.stable_linear",
+    "MatchingSlot.val_cast",
+    "MatchingSlot.specialize",
+    "MatchingSlot.determinant",
+    "MatchingSlot.val_contract",
+    "MatchingSlot.val_contract_C",
+    "MatchingSlot.contracted_stable",
+    "MatchingSlot.binary_pair",
+    "LargeMargin.log_gap",
+    "LargeMargin.tangent",
+    "LargeMargin.row_charge",
+    "LargeMargin.product_lower",
+    "LargeMargin.reserve",
+    "LargeMargin.total_charge",
+    "LargeMargin.threshold_iff",
+    "LargeMargin.large_row",
+    "LargeMargin.chord",
+    "LargeMargin.small_floor",
+    "LargeMargin.small_charge",
+    "LargeMargin.small_row",
+    "OrderFour.integer_bounds",
+    "OrderFour.rows_checked",
+    "OrderFour.log_power_bound",
+    "OrderFour.log_e_bounds",
+    "OrderFour.convert_bounds",
+    "OrderFour.L_bounds",
+    "OrderFour.checked_row",
+    "OrderFour.gridTerm_bound",
+    "OrderFour.grid",
+    "OrderFour.table",
+    "OrderFour.parameter_iff",
+    "OrderFour.another",
+    "OrderFour.indivisible"
   ]
 }

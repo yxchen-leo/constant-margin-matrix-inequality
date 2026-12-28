@@ -1,3 +1,5 @@
+Verified and prepared 46 modules from yukiiqwq245/Math at da72eb5945121186f9d72424a25da563e4517c8f
+Verified catalogue type, 46 pinned port files and local module inventory.
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 PIN mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
 PIN plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
@@ -9,39 +11,95 @@ PIN Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
 PIN batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
 PIN Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
 BUILD Challenge
+BUILD HKV28.Counts
+BUILD HKV28.Lifts
 Challenge contains intentional placeholders outside the proof graph.
-BUILD CoverDefinitions
-BUILD TailLimit
+BUILD HKV28.Walk
+BUILD HKV28.Edge
+BUILD HKV28.Balls
+BUILD HKV28.Chart
+BUILD HKV28.Network
+BUILD HKV28.Quota
+BUILD HKV28.Polar
+BUILD HKV28.Profiles
+BUILD HKV28.Closure
+BUILD HKV28.Normalize
+BUILD HKV28.StarStable
+BUILD HKV28.Bits
+BUILD HKV28.BooleanPolar
+BUILD HKV28.Inputs
+BUILD HKV28.Kernel
+BUILD HKV28.Types
+BUILD HKV28.Apolar
 BUILD MatchingSlot
-BUILD CoverMass
+BUILD Grid
+BUILD HKV28.ContractAll
+BUILD HKV28.Pin
 BUILD ForestCharge
+BUILD HKV28.Rayleigh
+BUILD LargeMargin
+BUILD Attachment
+BUILD HKV28.KernelTP
+BUILD StableSlots
+BUILD HKV28.Cover
+BUILD HKV28.Trace
+BUILD HKV28.KernelPoly
+BUILD HKV28.Double
+BUILD HKV28.Scores
+BUILD CoverDefinitions
+BUILD HKV28.SchwarzIter
+BUILD HKV28.Region
+BUILD ExceptionRows
+BUILD TiltKernel
+BUILD HKV28.Local
+BUILD TiltBlock
+BUILD HKV28.Switch
+BUILD TiltWindow
+BUILD HKV28.Packing
+BUILD TiltPeak
+BUILD HKV28.Potential
+BUILD TiltPlane
+BUILD HKV28.Improve
+BUILD TiltProduct
+BUILD HKV28.Endpoints
+BUILD HKV28.MeanSlope
+BUILD HKV28.Frequencies
+BUILD HKV28.Exchange
+BUILD HKV28.Conditional
+BUILD HKV28.Pressure
+BUILD HKV28.Surgery
+BUILD CoverMass
+BUILD HKV28.Many
 BUILD MatrixBridge
 BUILD SmallOrders
+BUILD HKV28.Grouped
 BUILD Support
-BUILD CoverLimit
+BUILD HKV28.Conjecture28
 BUILD CrossSheets
+BUILD HKV28
 BUILD CrossBoundary
+BUILD TailLimit
 BUILD CrossPairs
+BUILD CoverLimit
 BUILD CrossMass
-BUILD TiltKernel
-BUILD TiltBlock
-BUILD TiltWindow
-BUILD TiltPeak
-BUILD TiltPlane
-BUILD TiltProduct
+BUILD MatrixStatement
+BUILD HKVBridge
 BUILD TiltComplement
+BUILD HKVAnswer
 BUILD TiltLayers
 BUILD TiltCount
+BUILD CrossRange
 BUILD TiltRow
 BUILD TiltSparse
 BUILD TiltPure
 BUILD TiltOne
-BUILD CrossRange
 BUILD CrossLoss
-BUILD CrossDouble
-BUILD CrossEquality
 BUILD TiltNumerical
 BUILD TiltTranspose
+BUILD CrossDouble
+BUILD CrossEquality
+BUILD ApplyDouble
+BUILD ExpectedLift
 BUILD Solution
 BUILD Audit
 AXIOMS MatchingSlot.contract [Classical.choice, Quot.sound, propext]
@@ -83,9 +141,9 @@ AXIOMS Margin.Tilt.limit [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.Cross.cell_values [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.Cross.loss_exact [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.Cross.normalized_gap [Classical.choice, Quot.sound, propext]
-AXIOMS Margin.Cross.gap_of_double [Classical.choice, Quot.sound, propext]
-AXIOMS Margin.Cross.equality_of_double [Classical.choice, Quot.sound, propext]
-AXIOMS Margin.Cross.evaluation_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.gap_all_orders [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.rational_all_orders [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.evaluations_all_orders [Classical.choice, Quot.sound, propext]
 AXIOMS MatchingSlot.slotRayleigh [Classical.choice, Quot.sound, propext]
 AXIOMS MatchingSlot.slotYoung [Classical.choice, Quot.sound, propext]
 AXIOMS MatchingSlot.witness [Classical.choice, Quot.sound, propext]
@@ -229,9 +287,72 @@ AXIOMS Margin.Tilt.window_blocks [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.Tilt.average_order [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.Tilt.average_strict [Classical.choice, Quot.sound, propext]
 AXIOMS Margin.Tilt.average_mono [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.gap_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.equality_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.evaluation_of_double [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.add [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.mem [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.inj [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.onto [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.cell [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.factor [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.identity [Classical.choice, Quot.sound, propext]
+AXIOMS TableTranslation.of_coeff [Classical.choice, Quot.sound, propext]
+AXIOMS verified_MO198423 [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.doubled_checked [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.quantitative_all_orders [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.coefficients_all_orders [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.root_limit_all_orders [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.cell_factor [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.coefficient_matches [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.expectation [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.expectation_equality [Classical.choice, Quot.sound, propext]
+AXIOMS Margin.Cross.permutation_lift_limit [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.fibre_pos [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.left [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.right [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.normalized [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.shift_polar [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.lower [Classical.choice, Quot.sound, propext]
+AXIOMS ForestSample.capacity [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.quadratic_mix [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.approx_ne [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.stable_linear [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.val_cast [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.specialize [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.determinant [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.val_contract [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.val_contract_C [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.contracted_stable [Classical.choice, Quot.sound, propext]
+AXIOMS MatchingSlot.binary_pair [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.log_gap [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.tangent [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.row_charge [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.product_lower [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.reserve [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.total_charge [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.threshold_iff [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.large_row [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.chord [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.small_floor [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.small_charge [Classical.choice, Quot.sound, propext]
+AXIOMS LargeMargin.small_row [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.integer_bounds [propext]
+AXIOMS OrderFour.rows_checked [propext]
+AXIOMS OrderFour.log_power_bound [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.log_e_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.convert_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.L_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.checked_row [Quot.sound, propext]
+AXIOMS OrderFour.gridTerm_bound [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.grid [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.table [Quot.sound, propext]
+AXIOMS OrderFour.parameter_iff [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.another [Classical.choice, Quot.sound, propext]
+AXIOMS OrderFour.indivisible [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 42 statements and checked 185 theorem dependencies.
+Lake.Check matched 42 statements and checked 248 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 35 fresh builds, 185 axiom reports, 42 statement comparisons and kernel replay.
+PASS 91 fresh builds, 248 axiom reports, 42 statement comparisons and kernel replay.

@@ -1,5 +1,12 @@
 # History
 
+## Version 1.3.0-rc1 · local candidate · 29 December 2026
+
+* Build the earlier coefficient proof by yukiiqwq245 in the same Lean 4.35.0 environment as the switch argument. The [last three comparisons](lean/comparator.json) now cover the unrestricted results. The old implications are still available as intermediate lemmas.
+* Add the exact expectation formula, equality test and positive-tail limit for permutation lifts to the main audit. Preserve the [historical Lean 4.33.1 build](docs/lean-bridge.md).
+* Check the binary stability and capacity argument, the attachment lemmas, the quantitative threshold estimates, the grid inequality and the conditional reduction for indivisible entries. Replace the calculus argument for the tangent in Section 4 with the logarithm inequality used in Lean. Add an integer proof of the grid test to Section 7.
+* Expand the audit from 185 to 248 declarations while keeping 42 independent comparisons. The new modules and scope limits are in the [theorem map](docs/theorem-map.md).
+
 ## Version 1.2.0 · 22 December 2026
 
 * Sections 9 and 10 add the one-sided binomial product bound, the support theorem with one unrestricted row or column and the quantitative switch identity. Theorem 1.3 uses the earlier non-strict comparison in doubled order. The independent proof by real stability retains its original range.

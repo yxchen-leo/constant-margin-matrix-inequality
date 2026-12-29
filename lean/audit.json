@@ -15,35 +15,9 @@
         "Mathlib.Tactic.FinCases",
         "Mathlib.Combinatorics.Hall.Basic",
         "Mathlib.Topology.Order.LiminfLimsup",
-        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
-      ]
-    },
-    {
-      "module": "CoverDefinitions",
-      "imports": [
-        "Mathlib.Data.Nat.Choose.Basic",
-        "Mathlib.Data.Rat.Cast.Order",
-        "Mathlib.Analysis.MeanInequalities",
-        "Mathlib.Analysis.Subadditive",
-        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
-        "Mathlib.Data.Fintype.Pi",
-        "Mathlib.Data.Fintype.Prod",
-        "Mathlib.Algebra.BigOperators.Fin",
-        "Mathlib.Tactic.FinCases",
-        "Mathlib.Combinatorics.Hall.Basic",
-        "Mathlib.Topology.Order.LiminfLimsup",
-        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
-      ]
-    },
-    {
-      "module": "TailLimit",
-      "imports": [
-        "Mathlib.Analysis.Subadditive",
-        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
-        "Mathlib.Tactic.Linarith",
-        "Mathlib.Tactic.FieldSimp",
-        "Mathlib.Tactic.Ring",
-        "Mathlib.Tactic.Positivity"
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+        "Mathlib.LinearAlgebra.Matrix.Permanent"
       ]
     },
     {
@@ -58,74 +32,79 @@
       ]
     },
     {
-      "module": "CoverMass",
+      "module": "SlotPolar",
       "imports": [
-        "CoverDefinitions",
-        "Mathlib.Data.Nat.Choose.Basic",
-        "Mathlib.Data.Rat.Cast.Order",
-        "Mathlib.Tactic.NormNum"
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.Tactic.GCongr",
+        "MatchingSlot"
       ]
     },
     {
-      "module": "ForestCharge",
+      "module": "GroupChoose",
+      "imports": [
+        "SlotPolar",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Algebra.Polynomial.Expand"
+      ]
+    },
+    {
+      "module": "GroupPolar",
+      "imports": [
+        "GroupChoose"
+      ]
+    },
+    {
+      "module": "Attachment",
       "imports": [
         "MatchingSlot",
-        "Mathlib.Tactic.NormNum",
-        "Mathlib.Tactic.GCongr"
+        "GroupPolar"
       ]
     },
     {
-      "module": "MatrixBridge",
+      "module": "SlotLimits",
       "imports": [
-        "CoverMass"
+        "SlotPolar"
       ]
     },
     {
-      "module": "SmallOrders",
+      "module": "StableSlots",
       "imports": [
-        "MatrixBridge"
+        "MatchingSlot",
+        "SlotLimits"
       ]
     },
     {
-      "module": "Support",
+      "module": "GroupBounds",
       "imports": [
-        "SmallOrders",
-        "Mathlib.Combinatorics.Hall.Basic"
+        "StableSlots"
       ]
     },
     {
-      "module": "CoverLimit",
+      "module": "VertexLaw",
       "imports": [
-        "Support",
-        "TailLimit",
-        "Mathlib.Topology.Order.LiminfLimsup",
-        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+        "Attachment",
+        "GroupBounds",
+        "Mathlib.Data.Fintype.Sum"
       ]
     },
     {
-      "module": "CrossSheets",
+      "module": "LeafStep",
       "imports": [
-        "Support",
-        "Mathlib.Data.Fintype.Sum",
-        "Mathlib.Data.Fintype.BigOperators"
+        "VertexLaw"
       ]
     },
     {
-      "module": "CrossBoundary",
+      "module": "ForestLaw",
       "imports": [
-        "CrossSheets"
+        "LeafStep"
       ]
     },
     {
-      "module": "CrossPairs",
+      "module": "SplitGroups",
       "imports": [
-        "CrossBoundary"
-      ]
-    },
-    {
-      "module": "CrossMass",
-      "imports": [
-        "CrossPairs"
+        "ForestLaw"
       ]
     },
     {
@@ -171,6 +150,77 @@
       ]
     },
     {
+      "module": "CoverDefinitions",
+      "imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Analysis.Subadditive",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Combinatorics.Hall.Basic",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
+      "module": "CoverMass",
+      "imports": [
+        "CoverDefinitions",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "MatrixBridge",
+      "imports": [
+        "CoverMass"
+      ]
+    },
+    {
+      "module": "SmallOrders",
+      "imports": [
+        "MatrixBridge"
+      ]
+    },
+    {
+      "module": "Support",
+      "imports": [
+        "SmallOrders",
+        "Mathlib.Combinatorics.Hall.Basic"
+      ]
+    },
+    {
+      "module": "CrossSheets",
+      "imports": [
+        "Support",
+        "Mathlib.Data.Fintype.Sum",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    {
+      "module": "CrossBoundary",
+      "imports": [
+        "CrossSheets"
+      ]
+    },
+    {
+      "module": "CrossPairs",
+      "imports": [
+        "CrossBoundary"
+      ]
+    },
+    {
+      "module": "CrossMass",
+      "imports": [
+        "CrossPairs"
+      ]
+    },
+    {
       "module": "TiltComplement",
       "imports": [
         "TiltProduct",
@@ -188,6 +238,12 @@
       "module": "TiltCount",
       "imports": [
         "TiltLayers"
+      ]
+    },
+    {
+      "module": "CrossRange",
+      "imports": [
+        "TiltCount"
       ]
     },
     {
@@ -216,12 +272,6 @@
       ]
     },
     {
-      "module": "CrossRange",
-      "imports": [
-        "TiltCount"
-      ]
-    },
-    {
       "module": "CrossLoss",
       "imports": [
         "CrossRange",
@@ -235,9 +285,311 @@
       ]
     },
     {
+      "module": "SquareLaw",
+      "imports": [
+        "SplitGroups",
+        "CrossDouble"
+      ]
+    },
+    {
+      "module": "TiltLaw",
+      "imports": [
+        "SquareLaw"
+      ]
+    },
+    {
+      "module": "Reserve",
+      "imports": [
+        "TiltLaw"
+      ]
+    },
+    {
+      "module": "SparseEdges",
+      "imports": [
+        "ForestLaw"
+      ]
+    },
+    {
+      "module": "FractionalForest",
+      "imports": [
+        "SparseEdges"
+      ]
+    },
+    {
+      "module": "ForestCharge",
+      "imports": [
+        "MatchingSlot",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "LargeMargin",
+      "imports": [
+        "ForestCharge",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+      ]
+    },
+    {
+      "module": "Interpolation",
+      "imports": [
+        "TiltLaw"
+      ]
+    },
+    {
+      "module": "StirlingTerms",
+      "imports": [
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+        "Mathlib.Analysis.SpecialFunctions.Stirling",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "StirlingScale",
+      "imports": [
+        "StirlingTerms"
+      ]
+    },
+    {
+      "module": "ContinuousMass",
+      "imports": [
+        "Interpolation",
+        "StirlingScale"
+      ]
+    },
+    {
+      "module": "PoissonBend",
+      "imports": [
+        "ContinuousMass"
+      ]
+    },
+    {
+      "module": "Grid",
+      "imports": [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "PoissonCost",
+      "imports": [
+        "PoissonBend",
+        "Grid",
+        "ForestCharge",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog"
+      ]
+    },
+    {
+      "module": "RowCurve",
+      "imports": [
+        "PoissonCost"
+      ]
+    },
+    {
+      "module": "SimplexRows",
+      "imports": [
+        "RowCurve"
+      ]
+    },
+    {
+      "module": "RowScore",
+      "imports": [
+        "SimplexRows"
+      ]
+    },
+    {
+      "module": "SelectForest",
+      "imports": [
+        "Reserve",
+        "FractionalForest",
+        "LargeMargin",
+        "RowScore"
+      ]
+    },
+    {
+      "module": "CycleSix",
+      "imports": [
+        "SelectForest"
+      ]
+    },
+    {
       "module": "CrossEquality",
       "imports": [
         "CrossDouble"
+      ]
+    },
+    {
+      "module": "HyperAtoms",
+      "imports": [
+        "Interpolation",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.IntervalCases"
+      ]
+    },
+    {
+      "module": "AdjacentPeak",
+      "imports": [
+        "HyperAtoms"
+      ]
+    },
+    {
+      "module": "ThreeChoice",
+      "imports": [
+        "CycleSix",
+        "CrossEquality",
+        "AdjacentPeak"
+      ]
+    },
+    {
+      "module": "ThreePeaks",
+      "imports": [
+        "ThreeChoice"
+      ]
+    },
+    {
+      "module": "FourOrbits",
+      "imports": [
+        "CrossEquality"
+      ]
+    },
+    {
+      "module": "LowerSums",
+      "imports": [
+        "FourOrbits"
+      ]
+    },
+    {
+      "module": "SmallSide",
+      "imports": [
+        "SelectForest",
+        "AdjacentPeak"
+      ]
+    },
+    {
+      "module": "OrderThree",
+      "imports": [
+        "ThreePeaks",
+        "LowerSums",
+        "SmallSide"
+      ]
+    },
+    {
+      "module": "DyadicLogs",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "AffineRows",
+      "imports": [
+        "DyadicLogs"
+      ]
+    },
+    {
+      "module": "ExceptionRows",
+      "imports": [
+        "CoverDefinitions",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "FiniteWeights",
+      "imports": [
+        "AffineRows",
+        "RowScore",
+        "ExceptionRows"
+      ]
+    },
+    {
+      "module": "OrbitLayers",
+      "imports": [
+        "FourOrbits"
+      ]
+    },
+    {
+      "module": "OrbitSplits",
+      "imports": [
+        "OrbitLayers",
+        "LowerSums"
+      ]
+    },
+    {
+      "module": "UpperSums",
+      "imports": [
+        "LowerSums"
+      ]
+    },
+    {
+      "module": "OrderFourCases",
+      "imports": [
+        "FiniteWeights",
+        "OrbitSplits",
+        "UpperSums"
+      ]
+    },
+    {
+      "module": "HighRange",
+      "imports": [
+        "OrderFourCases",
+        "SmallSide",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ]
+    },
+    {
+      "module": "TailLimit",
+      "imports": [
+        "Mathlib.Analysis.Subadditive",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "CoverLimit",
+      "imports": [
+        "Support",
+        "TailLimit",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ]
+    },
+    {
+      "module": "Independent",
+      "imports": [
+        "OrderThree",
+        "HighRange",
+        "CoverLimit"
+      ]
+    },
+    {
+      "module": "Dilations",
+      "imports": [
+        "Independent"
+      ]
+    },
+    {
+      "module": "DoubledCycle",
+      "imports": [
+        "LowerSums"
       ]
     },
     {
@@ -245,6 +597,309 @@
       "imports": [
         "TiltOne",
         "CoverLimit"
+      ]
+    },
+    {
+      "module": "Channel",
+      "imports": [
+        "GroupBounds"
+      ]
+    },
+    {
+      "module": "PortIdentity",
+      "imports": [
+        "Channel"
+      ]
+    },
+    {
+      "module": "ChannelAction",
+      "imports": [
+        "PortIdentity"
+      ]
+    },
+    {
+      "module": "Panels",
+      "imports": [
+        "ChannelAction"
+      ]
+    },
+    {
+      "module": "Influence",
+      "imports": [
+        "Panels",
+        "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+        "Mathlib.Analysis.Complex.Schwarz"
+      ]
+    },
+    {
+      "module": "ShellBound",
+      "imports": [
+        "Influence"
+      ]
+    },
+    {
+      "module": "PortSum",
+      "imports": [
+        "Channel"
+      ]
+    },
+    {
+      "module": "PortMinors",
+      "imports": [
+        "PortSum"
+      ]
+    },
+    {
+      "module": "ExchangeSign",
+      "imports": [
+        "PortMinors"
+      ]
+    },
+    {
+      "module": "Covers",
+      "imports": [
+        "ShellBound",
+        "ExchangeSign"
+      ]
+    },
+    {
+      "module": "Patches",
+      "imports": [
+        "Covers"
+      ]
+    },
+    {
+      "module": "Tracks",
+      "imports": [
+        "Patches"
+      ]
+    },
+    {
+      "module": "SheetRadius",
+      "imports": [
+        "Tracks"
+      ]
+    },
+    {
+      "module": "Defects",
+      "imports": [
+        "SheetRadius"
+      ]
+    },
+    {
+      "module": "SparseSwitch",
+      "imports": [
+        "Defects"
+      ]
+    },
+    {
+      "module": "BreakingLoops",
+      "imports": [
+        "SparseSwitch"
+      ]
+    },
+    {
+      "module": "SparsePacking",
+      "imports": [
+        "BreakingLoops"
+      ]
+    },
+    {
+      "module": "UpperCover",
+      "imports": [
+        "SparsePacking"
+      ]
+    },
+    {
+      "module": "SheetSwitch",
+      "imports": [
+        "UpperCover"
+      ]
+    },
+    {
+      "module": "CoverWeights",
+      "imports": [
+        "SheetSwitch"
+      ]
+    },
+    {
+      "module": "PartitionCount",
+      "imports": [
+        "CoverDefinitions",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Fintype.EquivFin"
+      ]
+    },
+    {
+      "module": "CentralType",
+      "imports": [
+        "PartitionCount"
+      ]
+    },
+    {
+      "module": "PortAverage",
+      "imports": [
+        "CoverWeights",
+        "CentralType"
+      ]
+    },
+    {
+      "module": "GroupedLower",
+      "imports": [
+        "PortAverage"
+      ]
+    },
+    {
+      "module": "QuotaRate",
+      "imports": [
+        "GroupedLower",
+        "SquareLaw"
+      ]
+    },
+    {
+      "module": "QuotaWords",
+      "imports": [
+        "QuotaRate"
+      ]
+    },
+    {
+      "module": "QuotaTrim",
+      "imports": [
+        "QuotaWords"
+      ]
+    },
+    {
+      "module": "LiveStates",
+      "imports": [
+        "QuotaTrim"
+      ]
+    },
+    {
+      "module": "CountRange",
+      "imports": [
+        "LiveStates"
+      ]
+    },
+    {
+      "module": "AllMargins",
+      "imports": [
+        "CountRange"
+      ]
+    },
+    {
+      "module": "MatrixStatement",
+      "imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "module": "ApplyDouble",
+      "imports": [
+        "CrossEquality",
+        "TiltNumerical",
+        "AllMargins",
+        "MatrixStatement"
+      ]
+    },
+    {
+      "module": "CountProfiles",
+      "imports": [
+        "PartitionCount",
+        "CrossSheets"
+      ]
+    },
+    {
+      "module": "BetheSample",
+      "imports": [
+        "CountProfiles",
+        "SplitGroups"
+      ]
+    },
+    {
+      "module": "BetheGroups",
+      "imports": [
+        "BetheSample"
+      ]
+    },
+    {
+      "module": "BetheLower",
+      "imports": [
+        "BetheGroups"
+      ]
+    },
+    {
+      "module": "BinomialCentre",
+      "imports": [
+        "BetheLower"
+      ]
+    },
+    {
+      "module": "BetheMaximum",
+      "imports": [
+        "BinomialCentre",
+        "CoverLimit",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+      ]
+    },
+    {
+      "module": "LiftAverage",
+      "imports": [
+        "CountProfiles",
+        "Mathlib.LinearAlgebra.Matrix.Permanent"
+      ]
+    },
+    {
+      "module": "DegreeLifts",
+      "imports": [
+        "BetheMaximum",
+        "LiftAverage",
+        "Independent"
+      ]
+    },
+    {
+      "module": "ExpectedLift",
+      "imports": [
+        "ApplyDouble",
+        "DegreeLifts"
+      ]
+    },
+    {
+      "module": "GridPrecision",
+      "imports": [
+        "DyadicLogs",
+        "Grid",
+        "Mathlib.Data.List.Nodup"
+      ]
+    },
+    {
+      "module": "ScoreWitness",
+      "imports": [
+        "FiniteWeights"
+      ]
+    },
+    {
+      "module": "OrbitSizes",
+      "imports": [
+        "LowerSums"
+      ]
+    },
+    {
+      "module": "CanonicalTables",
+      "imports": [
+        "OrbitSizes"
+      ]
+    },
+    {
+      "module": "TableCounts",
+      "imports": [
+        "CanonicalTables",
+        "OrbitLayers"
       ]
     },
     {
@@ -256,12 +911,12 @@
     {
       "module": "Solution",
       "imports": [
-        "MatchingSlot",
-        "ForestCharge",
-        "CoverLimit",
-        "TailLimit",
-        "CrossEquality",
-        "TiltNumerical",
+        "Dilations",
+        "DoubledCycle",
+        "ExpectedLift",
+        "GridPrecision",
+        "ScoreWitness",
+        "TableCounts",
         "TiltTranspose"
       ]
     },
@@ -276,13 +931,187 @@
     "MatchingSlot.slotRayleigh",
     "MatchingSlot.slotYoung",
     "MatchingSlot.witness",
-    "ForestCharge.square_sum",
-    "ForestCharge.abel_bound",
-    "ForestCharge.prefix_gain",
+    "Margin.Polar.up_ne",
+    "Margin.Polar.disk",
+    "Margin.Polar.aggregate",
+    "Margin.Polar.open_one",
+    "Margin.Polar.release_mul",
+    "Margin.Polar.single",
+    "Margin.Polar.quadratic",
+    "Margin.Sample.series",
+    "Margin.Sample.edge_gen",
+    "Margin.Sample.expansion",
+    "Margin.Sample.diag_E",
+    "Margin.Sample.diag",
+    "Margin.Sample.ways_total",
+    "Margin.Sample.law_total",
+    "Margin.Sample.law_nonneg",
+    "Margin.Sample.law_spec",
+    "Margin.Sample.law_bound",
+    "Margin.Sample.hyper_pos",
+    "Margin.Sample.hyper_symm",
+    "Margin.Sample.law_series",
+    "Margin.Sample.joined",
+    "Margin.Sample.split_row",
+    "Margin.Sample.outside_total",
+    "Margin.Sample.restricted",
+    "Margin.Sample.marginal",
+    "Margin.Sample.choose_moment",
+    "Margin.Sample.hyper_moment",
+    "Margin.Sample.law_mean",
+    "Margin.Sample.sum_addOne",
+    "Margin.Sample.prod_addOne",
+    "Margin.Sample.E_addOne",
+    "Margin.Sample.E_zero",
+    "Margin.Sample.E_excess",
+    "Margin.Sample.down",
+    "Margin.Sample.up",
+    "Margin.Sample.step",
+    "Margin.Sample.chance_support",
+    "Margin.Sample.extract",
+    "Margin.Sample.polarize",
+    "Margin.Sample.average_ne",
+    "Margin.Sample.transfer",
+    "ForestSample.fibre_pos",
+    "ForestSample.left",
+    "ForestSample.right",
+    "ForestSample.normalized",
+    "ForestSample.shift_polar",
+    "ForestSample.lower",
+    "Margin.Polar.product_estimate",
+    "Margin.Polar.growth",
+    "Margin.Polar.degree_bound",
+    "Margin.Polar.eval_along",
+    "Margin.Polar.radius",
+    "Margin.Polar.limit",
+    "Margin.Polar.real_mul_up",
+    "Margin.Polar.bi_lim",
+    "Margin.Polar.minor",
+    "Margin.Polar.negative_cross",
+    "MatchingSlot.quadratic_mix",
+    "MatchingSlot.approx_ne",
+    "MatchingSlot.stable_linear",
+    "MatchingSlot.val_cast",
+    "MatchingSlot.specialize",
+    "MatchingSlot.determinant",
+    "MatchingSlot.val_contract",
+    "MatchingSlot.val_contract_C",
+    "MatchingSlot.contracted_stable",
+    "Margin.Binary.mean_pos",
+    "Margin.Binary.mean_eq",
+    "Margin.Binary.mean_bound",
+    "Margin.Binary.polar_two",
+    "Margin.Binary.chance_nonneg",
+    "Margin.Binary.tail_le",
+    "Margin.Binary.fee_nonneg",
+    "Margin.Binary.fee_symm",
+    "Margin.Binary.fee_step",
+    "Margin.Binary.fee_rec",
+    "Margin.Binary.paid_eq",
+    "Margin.Binary.beta_split",
+    "Margin.Binary.next_prod",
+    "Margin.Binary.lift_R",
+    "Margin.Binary.lift_C",
+    "Margin.Binary.Duo.split_stable",
+    "Margin.Binary.Duo.split_bound",
+    "Margin.Binary.two_expand",
+    "Margin.Binary.Duo.next",
+    "Margin.Binary.Duo.after",
+    "Margin.Binary.Duo.vacant",
+    "Margin.Binary.collapse",
+    "Margin.Binary.Duo.close",
+    "Margin.Sample.Setup.width_le",
+    "Margin.Sample.Setup.dist_total",
+    "Margin.Sample.Setup.dist_nonneg",
+    "Margin.Sample.Setup.base_total",
+    "Margin.Sample.Setup.base_nonneg",
+    "Margin.Sample.Setup.base_free",
+    "Margin.Sample.Setup.Free.integrate",
+    "Margin.Sample.Setup.base_marginal",
+    "Margin.Sample.Setup.raw_spec",
+    "Margin.Sample.Setup.bounds",
+    "Margin.Sample.Setup.initial",
+    "Margin.Sample.Setup.qualified",
+    "Margin.Sample.Setup.Adj.symm",
+    "Margin.Sample.Setup.K_nonneg",
+    "Margin.Sample.Setup.Adj.feasible",
+    "Margin.Sample.Setup.mass_pos",
+    "Margin.Sample.Setup.Adj.mass_eq",
+    "Margin.Sample.Setup.Adj.flip",
+    "Margin.Sample.Setup.Adj.refresh",
+    "Margin.Sample.Setup.Adj.edge_sum",
+    "Margin.Sample.Setup.Adj.row_sum",
+    "Margin.Sample.Setup.Adj.condition",
+    "Margin.Sample.Setup.Adj.integral",
+    "Margin.Sample.Setup.Adj.inherit",
+    "Margin.Sample.Setup.Adj.marginal",
+    "Margin.Sample.Setup.separate",
+    "Margin.Sample.Setup.old_factor",
+    "Margin.Sample.Setup.new_factor",
+    "Margin.Sample.Setup.Adj.old_poly",
+    "Margin.Sample.Setup.Adj.new_poly",
+    "Margin.Sample.Setup.Adj.stable",
+    "Margin.Sample.Links.mem_ports",
+    "Margin.Sample.Links.free_port",
+    "Margin.Sample.Links.isolated_freeAt",
+    "Margin.Sample.Links.ports_insert",
+    "Margin.Sample.Links.swap",
+    "Margin.Sample.Links.weight_valid",
+    "Margin.Sample.Links.weight_nonneg",
+    "Margin.Sample.Links.kernel_update",
+    "Margin.Sample.Links.independent",
+    "Margin.Sample.Links.weight_insert",
+    "Margin.Sample.Links.forest",
+    "Margin.Sample.Links.forest_good",
+    "Margin.Binary.tilt_prod",
+    "Margin.Binary.Good.scale",
+    "Margin.Binary.Good.total",
+    "Margin.Sample.Setup.prob_pos",
+    "Margin.Sample.Setup.Adj.probs",
+    "Margin.Sample.Setup.patch_all",
+    "Margin.Sample.Setup.factors",
+    "Margin.Sample.Setup.Adj.two",
+    "Margin.Sample.Links.fee_nn",
+    "Margin.Sample.Links.close",
+    "Margin.Sample.Links.contract",
+    "Margin.Tilt.gradient",
+    "Margin.Tilt.convex",
+    "Margin.Tilt.strict_kernel",
+    "Margin.Tilt.decreasing",
+    "Margin.Tilt.strict_clip",
+    "Margin.Tilt.kernel_at",
+    "Margin.Tilt.node_pos",
+    "Margin.Tilt.interlace",
+    "Margin.Tilt.block_estimate",
+    "Margin.Tilt.block_tail",
+    "Margin.Tilt.improve",
+    "Margin.Tilt.block_order",
+    "Margin.Tilt.first_strict",
+    "Margin.Tilt.choose_ratio",
+    "Margin.Tilt.step",
+    "Margin.Tilt.value_eq",
+    "Margin.Tilt.window_mono",
+    "Margin.Tilt.value_le",
+    "Margin.Tilt.window_blocks",
+    "Margin.Tilt.average_order",
+    "Margin.Tilt.average_strict",
+    "Margin.Tilt.average_mono",
+    "Margin.Tilt.tilt_pos",
+    "Margin.Tilt.tilt_lt",
+    "Margin.Tilt.before",
+    "Margin.Tilt.after",
+    "Margin.Tilt.at_mode",
+    "Margin.Tilt.saturate",
+    "Margin.Tilt.unique_mode",
+    "Margin.Tilt.strong_average",
+    "Margin.Tilt.strict_middle",
+    "Margin.Tilt.strict_boundary",
+    "Margin.Tilt.strict_zero",
+    "Margin.Tilt.slack_strict",
+    "Margin.Tilt.slack_plane",
+    "Margin.Tilt.log_difference",
     "CoverMass.choose_value",
     "CoverMass.edge",
-    "TailLimit.linear_bound",
-    "TailLimit.tail_limit",
     "Margin.legal_iff",
     "Margin.bound",
     "Margin.complement",
@@ -305,24 +1134,22 @@
     "Margin.mono_scaled",
     "Margin.scaled_of_unique",
     "Margin.coef_equal",
-    "Margin.tail_inf",
-    "Margin.degree_exp",
+    "Margin.Cross.wire_twice",
+    "Margin.Cross.wire_eq",
+    "Margin.Cross.stitch_at",
+    "Margin.Cross.sum_labels",
+    "Margin.Cross.prod_labels",
+    "Margin.Cross.lift_margins",
     "Margin.Cross.proj_stitch",
     "Margin.Cross.stitch_proj",
     "Margin.Cross.stitch_rows",
     "Margin.Cross.stitch_cols",
     "Margin.Cross.restore_column",
     "Margin.Cross.conserve",
-    "Margin.Cross.ref_pos",
-    "Margin.Cross.ref_double",
-    "Margin.Cross.ratio_total",
-    "Margin.Cross.Z_perm",
-    "Margin.Cross.strict_at_cell",
-    "Margin.Cross.mixed",
-    "Margin.Cross.coefficient_of_double",
-    "Margin.Cross.mass_floor",
-    "Margin.Cross.two_terms",
-    "Margin.Cross.switch_gap",
+    "Margin.Cross.domains",
+    "Margin.Cross.paired",
+    "Margin.Cross.stitch_inj",
+    "Margin.Cross.stitch_onto",
     "Margin.Cross.blank",
     "Margin.Cross.mass_eq",
     "Margin.Cross.W_eq",
@@ -332,38 +1159,7 @@
     "Margin.Cross.mass_join",
     "Margin.Cross.crossed_sum",
     "Margin.Cross.W_square",
-    "Margin.Cross.domains",
-    "Margin.Cross.paired",
-    "Margin.Cross.stitch_inj",
-    "Margin.Cross.stitch_onto",
-    "Margin.Cross.sample",
-    "Margin.Cross.prescribed",
-    "Margin.Cross.two_values",
-    "Margin.Cross.wire_twice",
-    "Margin.Cross.wire_eq",
-    "Margin.Cross.stitch_at",
-    "Margin.Cross.sum_labels",
-    "Margin.Cross.prod_labels",
-    "Margin.Cross.lift_margins",
-    "Margin.Tilt.node_pos",
-    "Margin.Tilt.interlace",
-    "Margin.Tilt.block_estimate",
-    "Margin.Tilt.block_tail",
-    "Margin.Tilt.improve",
-    "Margin.Tilt.block_order",
-    "Margin.Tilt.first_strict",
     "Margin.Tilt.remainder_sum",
-    "Margin.Tilt.draws_card",
-    "Margin.Tilt.draw_size",
-    "Margin.Tilt.legal_nonempty",
-    "Margin.Tilt.multiplicity",
-    "Margin.Tilt.total_choices",
-    "Margin.Tilt.gradient",
-    "Margin.Tilt.convex",
-    "Margin.Tilt.strict_kernel",
-    "Margin.Tilt.decreasing",
-    "Margin.Tilt.strict_clip",
-    "Margin.Tilt.kernel_at",
     "Margin.Tilt.piece_size",
     "Margin.Tilt.layers",
     "Margin.Tilt.pick_val",
@@ -371,30 +1167,14 @@
     "Margin.Tilt.piece_le",
     "Margin.Tilt.pick_legal",
     "Margin.Tilt.recover",
-    "Margin.Tilt.support_mono",
-    "Margin.Tilt.impure_strict",
-    "Margin.Tilt.W_strict",
-    "Margin.Tilt.one_coefficient",
-    "Margin.Tilt.tilt_pos",
-    "Margin.Tilt.tilt_lt",
-    "Margin.Tilt.before",
-    "Margin.Tilt.after",
-    "Margin.Tilt.at_mode",
-    "Margin.Tilt.saturate",
-    "Margin.Tilt.unique_mode",
-    "Margin.Tilt.strong_average",
-    "Margin.Tilt.strict_middle",
-    "Margin.Tilt.strict_boundary",
-    "Margin.Tilt.strict_zero",
-    "Margin.Tilt.slack_strict",
-    "Margin.Tilt.slack_plane",
-    "Margin.Tilt.log_difference",
-    "Margin.Tilt.pure_unique",
-    "Margin.Tilt.pure_scaled",
-    "Margin.Tilt.pure_support",
-    "Margin.Tilt.mass_one_row",
-    "Margin.Tilt.ref_value",
-    "Margin.Tilt.W_perm",
+    "Margin.Tilt.draws_card",
+    "Margin.Tilt.draw_size",
+    "Margin.Tilt.legal_nonempty",
+    "Margin.Tilt.multiplicity",
+    "Margin.Tilt.total_choices",
+    "Margin.Cross.sample",
+    "Margin.Cross.prescribed",
+    "Margin.Cross.two_values",
     "Margin.Tilt.row_pos",
     "Margin.Tilt.cancel_row",
     "Margin.Tilt.row_comparison",
@@ -404,17 +1184,811 @@
     "Margin.Tilt.active_row",
     "Margin.Tilt.reciprocal",
     "Margin.Tilt.sparse_row",
+    "Margin.Tilt.pure_unique",
+    "Margin.Tilt.pure_scaled",
+    "Margin.Tilt.pure_support",
+    "Margin.Tilt.mass_one_row",
+    "Margin.Tilt.ref_value",
+    "Margin.Tilt.W_perm",
+    "Margin.Tilt.impure_strict",
+    "Margin.Tilt.W_strict",
+    "Margin.Tilt.one_coefficient",
+    "Margin.Cross.mass_floor",
+    "Margin.Cross.two_terms",
+    "Margin.Cross.switch_gap",
+    "Margin.Cross.ref_pos",
+    "Margin.Cross.ref_double",
+    "Margin.Cross.ratio_total",
+    "Margin.Cross.Z_perm",
+    "Margin.Cross.strict_at_cell",
+    "Margin.Board.base_sum",
+    "Margin.Board.base_bounds",
+    "Margin.Board.base_bounds'",
+    "Margin.Board.injective",
+    "Margin.Board.matched",
+    "Margin.Board.covers",
+    "Margin.Board.left_dist",
+    "Margin.Board.right_dist",
+    "Margin.Board.base_formula",
+    "Margin.Board.cancel",
+    "Margin.Board.contribution",
+    "Margin.Board.full",
+    "Margin.Board.need_col",
+    "Margin.Board.reserve_row",
+    "Margin.Board.reserve_edge",
+    "Margin.Board.agree_iff",
+    "Margin.Board.p_pos",
+    "Margin.Board.q_pos",
+    "Margin.Board.pq",
+    "Margin.Board.g_pos",
+    "Margin.Board.correction_pos",
+    "Margin.Board.change_pos",
+    "Margin.Board.single_edge",
+    "Margin.Board.exact_cell",
+    "Margin.Board.stretch_pos",
+    "Margin.Board.stretch_left",
+    "Margin.Board.stretch_right",
+    "Margin.Board.stretch_all",
+    "Margin.Board.product_bound",
+    "Margin.Board.gain_pos",
+    "Margin.Board.rowChange_pos",
+    "Margin.Board.split_point",
+    "Margin.Board.split_test",
+    "Margin.Board.split",
+    "Margin.Board.partial_match",
+    "Margin.Board.edge_product",
+    "Margin.Board.edge_strict",
+    "Margin.Board.mem_away",
+    "Margin.Board.free_away",
+    "Margin.Board.all_away",
+    "Margin.Board.remaining",
+    "Margin.Board.fill_legal",
+    "Margin.Board.local_row",
+    "Margin.Board.match_row",
+    "Margin.Board.missing_average",
+    "Margin.Board.price_eq",
+    "Margin.Board.rowGain_pos",
+    "Margin.Board.price_lower",
+    "Margin.Board.row_product",
+    "Margin.Sparse.mem_nodes",
+    "Margin.Sparse.incident",
+    "Margin.Sparse.nodes_mono",
+    "Margin.Sparse.nodes_union",
+    "Margin.Sparse.down",
+    "Margin.Sparse.degree_le",
+    "Margin.Sparse.leaf",
+    "Margin.Sparse.peel",
+    "Margin.Sparse.merge",
+    "Margin.Sparse.blocked",
+    "Margin.Sparse.extend",
+    "Margin.Sparse.largest",
+    "Margin.Sparse.rank",
+    "Margin.Sparse.greedy",
+    "ForestCharge.square_sum",
+    "ForestCharge.abel_bound",
+    "ForestCharge.prefix_gain",
+    "LargeMargin.log_gap",
+    "LargeMargin.tangent",
+    "LargeMargin.product_lower",
+    "LargeMargin.reserve",
+    "LargeMargin.total_charge",
+    "LargeMargin.threshold_iff",
+    "LargeMargin.large_row",
+    "LargeMargin.chord",
+    "LargeMargin.small_floor",
+    "LargeMargin.small_charge",
+    "LargeMargin.small_row",
+    "Margin.Board.slope_eq",
+    "Margin.Board.slope_anti",
+    "Margin.Board.p_lt",
+    "Margin.Board.p_total",
+    "Margin.Board.part_lt",
+    "Margin.Board.score_support",
+    "Margin.Board.supporting",
+    "Margin.Board.log_g",
+    "Margin.Board.log_correction",
+    "Margin.Board.minorant",
+    "Margin.Board.F_at",
+    "Margin.Board.F_zero",
+    "Margin.Board.F_full",
+    "Margin.Board.cost_zero",
+    "Margin.Board.cost_full",
+    "Margin.Board.one_aux",
+    "Margin.Board.cost_one",
+    "Margin.Rem.low'",
+    "Margin.Rem.high'",
+    "Margin.Rem.low_pos",
+    "Margin.Rem.high_pos",
+    "Margin.Rem.hasD",
+    "Margin.Rem.hasD₁",
+    "Margin.Rem.D₁_neg",
+    "Margin.Rem.J_pos",
+    "Margin.Rem.J_eq",
+    "Margin.Rem.J_desc",
+    "Margin.Rem.hasU",
+    "Margin.Rem.hasV",
+    "Margin.Rem.W_lt",
+    "Margin.Rem.log_scale",
+    "Margin.Rem.D_anti",
+    "Margin.Rem.U_le",
+    "Margin.Rem.mono_V",
+    "Margin.Rem.mono_U",
+    "Margin.Rem.shift",
+    "Margin.Rem.diff",
+    "Margin.Rem.eq_U",
+    "Margin.Rem.nat_limit",
+    "Margin.Rem.log_offset",
+    "Margin.Rem.shift_limit",
+    "Margin.Rem.U_limit",
+    "Margin.Rem.R_le",
+    "Margin.Rem.R_nonneg",
+    "Margin.Board.shape_nat",
+    "Margin.Board.smooth_at",
+    "Margin.Board.smooth_eq",
+    "Margin.Board.smooth_mono",
+    "Margin.Board.interp_upper",
+    "Margin.Board.F_le",
+    "Margin.Board.cost_le",
+    "Margin.Poisson.has_link",
+    "Margin.Poisson.has_link₁",
+    "Margin.Poisson.has_path",
+    "Margin.Poisson.has_path₁",
+    "Margin.Poisson.telescope",
+    "Margin.Poisson.has_E",
+    "Margin.Poisson.has_E₁",
+    "Margin.Poisson.E₂_nonneg",
+    "Margin.Poisson.has_E₂",
+    "Margin.Poisson.E_convex",
+    "Margin.Poisson.path_succ",
+    "Margin.Poisson.path_eq",
+    "Margin.Poisson.endpoint",
+    "Margin.Poisson.E_join",
+    "Margin.Poisson.first",
+    "Margin.Poisson.endpoint_le",
+    "Margin.Poisson.E_le",
+    "OrderFour.integer_bounds",
+    "OrderFour.rows_checked",
+    "OrderFour.log_power_bound",
+    "OrderFour.log_e_bounds",
+    "OrderFour.convert_bounds",
+    "OrderFour.L_bounds",
+    "OrderFour.checked_row",
+    "OrderFour.gridTerm_bound",
+    "Margin.Poisson.P_at",
+    "Margin.Poisson.piece_end",
+    "Margin.Poisson.P_eq",
+    "Margin.Poisson.F_eq",
+    "Margin.Poisson.log_g_eq",
+    "Margin.Poisson.log_g_lt",
+    "Margin.Poisson.log_g_upper",
+    "Margin.Poisson.cost_le_P",
+    "Margin.Poisson.L_succ",
+    "Margin.Poisson.L_step",
+    "Margin.Poisson.L_mono",
+    "Margin.Poisson.L_le",
+    "Margin.Poisson.has_piece",
+    "Margin.Poisson.has_weight",
+    "Margin.Poisson.has_H",
+    "Margin.Poisson.has_H₁",
+    "Margin.Poisson.tangent",
+    "Margin.Poisson.H₂_pos",
+    "Margin.Poisson.H_convex",
+    "Margin.Poisson.G_zero",
+    "Margin.Poisson.G_grid",
+    "Margin.Poisson.G_H",
+    "Margin.Poisson.G_convex",
+    "Margin.Poisson.G_trunc",
+    "Margin.Poisson.G_small",
+    "Margin.Poisson.G_corner",
+    "Margin.Poisson.grid_point",
+    "Margin.Poisson.upper_point",
+    "Margin.Poisson.vertices",
+    "Margin.Poisson.truncated",
+    "Margin.Poisson.mem_free",
+    "Margin.Poisson.all_grid",
+    "Margin.Poisson.move",
+    "Margin.Poisson.simplex",
+    "Margin.Board.S_pure",
+    "Margin.Board.x_nonneg",
+    "Margin.Board.x_le",
+    "Margin.Board.x_rows",
+    "Margin.Board.x_cols",
+    "Margin.Board.nodes_eq",
+    "Margin.Board.inside_box",
+    "Margin.Board.fractional",
+    "Margin.Board.select",
+    "Margin.Board.away_prod",
+    "Margin.Board.V_le",
+    "Margin.Board.total_V",
+    "Margin.Board.g_pi",
+    "Margin.Board.large_row",
+    "Margin.Three.box_le",
+    "Margin.Three.four_le",
+    "Margin.Three.weak",
+    "Margin.Three.cycle",
+    "Margin.Three.reserve",
+    "Margin.Three.neighbor",
+    "Margin.Three.diag_card",
+    "Margin.Three.diag_nodes",
+    "Margin.Three.sum_nodes",
+    "Margin.Three.least_three",
+    "Margin.Three.third",
+    "Margin.Three.cut",
+    "Margin.Cross.mixed",
+    "Margin.Cross.gap_of_double",
+    "Margin.Cross.equality_of_double",
+    "Margin.Cross.coefficient_of_double",
+    "Margin.Cross.evaluation_of_double",
+    "Margin.Atom.nonneg",
+    "Margin.Atom.total",
+    "Margin.Atom.reflect",
+    "Margin.Atom.choose_swap",
+    "Margin.Atom.transpose",
+    "Margin.Atom.ratio_step",
+    "Margin.Atom.sample_le",
+    "Margin.Atom.sample_lt",
+    "Margin.Atom.h_zero",
+    "Margin.Atom.h_zero_lt",
+    "Margin.Atom.mixed_lt",
+    "Margin.Atom.two_denom",
+    "Margin.Atom.mass_one",
+    "Margin.Atom.mass_one_le",
+    "Margin.Atom.mass_two_le",
+    "Margin.Atom.one_one",
+    "Margin.Atom.one_le",
+    "Margin.Atom.one_le_half",
+    "Margin.Atom.recurrence",
+    "Margin.Atom.left",
+    "Margin.Atom.right",
+    "Margin.Atom.three",
+    "Margin.Atom.f_mono",
+    "Margin.Atom.product",
+    "Margin.Atom.via_product",
+    "Margin.Atom.via_back",
+    "Margin.Atom.via_ahead",
+    "Margin.Atom.mechanism",
+    "Margin.Atom.small_peak",
+    "Margin.Atom.by_min",
+    "Margin.Three.card_other",
+    "Margin.Three.upper",
+    "Margin.Three.other",
+    "Margin.Three.zero_choice",
+    "Margin.Three.below",
+    "Margin.Three.tied",
+    "Margin.Three.select",
+    "Margin.Three.Choice.strict",
+    "Margin.Three.cap_anti",
+    "Margin.Three.cap_pos",
+    "Margin.Three.cap_third",
+    "Margin.Three.via_sq",
+    "Margin.Three.floor",
+    "Margin.Three.ratio_cube",
+    "Margin.Three.two",
+    "Margin.Three.atom_bound",
+    "Margin.Three.free_edge",
+    "Margin.Three.strict_gain",
+    "Margin.Three.cost_one_row",
+    "Margin.Three.one_cost_lt",
+    "Margin.Three.one_gain",
+    "Margin.Three.tiny",
+    "Margin.Orbit.all4_iff",
+    "Margin.Orbit.covered_codes",
+    "Margin.Orbit.from_codes",
+    "Margin.Orbit.get",
+    "Margin.Orbit.advance",
+    "Margin.Orbit.zero",
+    "Margin.Orbit.next",
+    "Margin.Orbit.reindex",
+    "Margin.Orbit.eq_Z",
+    "Margin.Orbit.classify",
+    "Margin.Orbit.weight_frac",
+    "Margin.Orbit.rounded_le",
+    "Margin.Orbit.lower_bound",
+    "Margin.Orbit.lower_sum",
+    "Margin.Orbit.target_gt",
+    "Margin.Orbit.valid_iff",
+    "Margin.Orbit.term_eq",
+    "Margin.Orbit.sufficient_bound",
+    "Margin.Orbit.sound",
+    "Margin.Board.dist_eq",
+    "Margin.Board.one_per_row",
+    "Margin.Board.row_pick",
+    "Margin.Board.split_small",
+    "Margin.Board.gain_log",
+    "Margin.Board.small_gain",
+    "Margin.Board.small_row",
+    "Margin.Three.corners_valid",
+    "Margin.Three.constant_case",
+    "Margin.Three.sixth",
+    "Margin.LogBox.checked",
+    "Margin.LogBox.C_pos",
+    "Margin.LogBox.d_pos",
+    "Margin.LogBox.maintains",
+    "Margin.LogBox.step_bound",
+    "Margin.LogBox.bits_bound",
+    "Margin.LogBox.mantissa_eq",
+    "Margin.LogBox.coarse_bounds",
+    "Margin.LogBox.unit_pos",
+    "Margin.LogBox.lf_eq",
+    "Margin.LogBox.lg_bound",
+    "Margin.LogBox.lf_bound",
+    "Margin.LogBox.choose_bound",
+    "Margin.LogBox.sweep_1",
+    "Margin.LogBox.sweep_2",
+    "Margin.LogBox.sweep_3",
+    "Margin.LogBox.sweep_4",
+    "Margin.LogBox.sweep_5",
+    "Margin.LogBox.sweep_6",
+    "Margin.LogBox.sweep_7",
+    "Margin.LogBox.sweep_8",
+    "Margin.LogBox.sweep_9",
+    "Margin.LogBox.sweep_10",
+    "Margin.LogBox.sweep_11",
+    "Margin.LogBox.swept",
+    "Margin.LogBox.six",
+    "Margin.LogBox.getRow",
+    "OrderFour.table",
+    "OrderFour.parameter_iff",
+    "OrderFour.another",
+    "Margin.LogBox.entropy_eq",
+    "Margin.LogBox.part_eq",
+    "Margin.LogBox.F_blend",
+    "Margin.LogBox.g_entropy",
+    "Margin.LogBox.cost_blend",
+    "Margin.LogBox.blend_le",
+    "Margin.LogBox.entropy_bounds",
+    "Margin.LogBox.base_le",
+    "Margin.LogBox.rate_le",
+    "Margin.LogBox.line",
+    "Margin.LogBox.S_regular",
+    "Margin.LogBox.upper",
+    "Margin.LogBox.S_six",
+    "Margin.LogBox.identify",
+    "Margin.LogBox.pure_or_lt",
+    "Margin.LogBox.pure_dvd",
+    "Margin.LogBox.negative",
+    "Margin.Orbit.cover0",
+    "Margin.Orbit.checked0",
+    "Margin.Orbit.cover1",
+    "Margin.Orbit.checked1",
+    "Margin.Orbit.cover2",
+    "Margin.Orbit.checked2",
+    "Margin.Orbit.cover3",
+    "Margin.Orbit.checked3",
+    "Margin.Orbit.cover4",
+    "Margin.Orbit.checked4",
+    "Margin.Orbit.cover5",
+    "Margin.Orbit.sufficient4",
+    "Margin.Orbit.sufficient6",
+    "Margin.Orbit.sufficient9",
+    "Margin.Orbit.sufficient8",
+    "Margin.Orbit.sufficient12",
+    "Margin.Orbit.sufficient10",
+    "Margin.Orbit.from_layers",
+    "Margin.Orbit.covers_layers",
+    "Margin.Orbit.exact_term",
+    "Margin.Orbit.all_splits",
+    "Margin.Orbit.exact_sum",
+    "Margin.Orbit.attained",
+    "Margin.Orbit.least_of_list",
+    "Margin.Orbit.witness4",
+    "Margin.Orbit.witness6",
+    "Margin.Orbit.witness9",
+    "Margin.Orbit.witness8",
+    "Margin.Orbit.witness12",
+    "Margin.Orbit.witness10",
+    "Margin.Orbit.exceptional",
+    "Margin.Orbit.row_lt",
+    "Margin.Orbit.alternative",
+    "Margin.Board.round_bound",
+    "TailLimit.linear_bound",
+    "TailLimit.tail_limit",
+    "Margin.tail_inf",
+    "Margin.degree_exp",
+    "Margin.Independent.reflect",
+    "Margin.Independent.base_pos",
+    "Margin.Independent.half",
+    "Margin.Independent.Range.mono",
+    "Margin.Independent.root_power",
+    "Margin.Independent.dilated",
+    "Margin.Cycle.step",
+    "Margin.Cycle.legal",
+    "Margin.Cycle.row",
+    "Margin.Cycle.column",
+    "Margin.Cycle.diagonal",
+    "Margin.Cycle.choice",
+    "Margin.Cycle.possibilities",
+    "Margin.Cycle.only_two",
+    "Margin.Cycle.margins",
+    "Margin.Cycle.pair_set",
+    "Margin.Cycle.values_first",
+    "Margin.Cycle.values_last",
+    "Margin.Cycle.values_goal",
+    "Margin.Cycle.weights",
+    "Margin.Cycle.normalized_terms",
+    "Margin.Tilt.support_mono",
+    "Margin.Channel.eval_act",
+    "Margin.Channel.eval_kernel",
+    "Margin.Channel.halves",
+    "Margin.Channel.constant_link",
+    "Margin.Channel.at_zero",
+    "Margin.Channel.at_one",
+    "Margin.Channel.domination",
+    "Margin.Channel.link_eq",
+    "Margin.Channel.bounds",
+    "Margin.Channel.to_hard",
+    "Margin.Channel.positive",
+    "Margin.Channel.vert",
+    "Margin.Channel.mirror",
+    "Margin.Channel.disk_link",
+    "Margin.Channel.safe_perturb",
+    "Margin.Channel.reduce_perturb",
+    "Margin.Channel.continuous_perturb",
+    "Margin.Channel.continuous_act",
+    "Margin.Channel.rotate",
+    "Margin.Channel.release_rotate",
+    "Margin.Channel.release_pair",
+    "Margin.Channel.Safe.apply",
+    "Margin.Channel.step",
+    "Margin.Channel.contraction",
+    "Margin.Channel.Panel.close",
+    "Margin.Channel.Panel.mapped",
+    "Margin.Channel.Panel.zero_free",
+    "Margin.Channel.Panel.piece_pos",
+    "Margin.Channel.Panel.Z_pos",
+    "Margin.Channel.Panel.bi_piece",
+    "Margin.Channel.Panel.deg",
+    "Margin.Channel.Panel.section_bound",
+    "Margin.Channel.Panel.section_deriv",
+    "Margin.Channel.Panel.section_eval",
+    "Margin.Channel.Panel.ofReal",
+    "Margin.Channel.Panel.root_sum",
+    "Margin.Channel.Panel.control",
+    "Margin.Channel.Panel.slope_bound",
+    "Margin.Channel.Panel.smooth",
+    "Margin.Channel.Panel.real_rate",
+    "Margin.Channel.Panel.log_change",
+    "Margin.Channel.Panel.agree",
+    "Margin.Channel.UnitBox.put",
+    "Margin.Channel.schwarz",
+    "Margin.Channel.painted",
+    "Margin.Channel.varying",
+    "Margin.Channel.shade_bound",
+    "Margin.Channel.same_color",
+    "Margin.Channel.from_cuts",
+    "Margin.Channel.reduce_one",
+    "Margin.Channel.reduce_two",
+    "Margin.Channel.peel",
+    "Margin.Channel.expand_kernel",
+    "Margin.Channel.sound_kernel",
+    "Margin.Channel.of_sound",
+    "Margin.Channel.release_sum",
+    "Margin.Channel.pin_repr",
+    "Margin.Channel.pinned",
+    "Margin.Channel.full_sub",
+    "Margin.Channel.zero_pin",
+    "Margin.Channel.total_ne",
+    "Margin.Channel.sound_sub",
+    "Margin.Channel.offset",
+    "Margin.Channel.adjacent",
+    "Margin.Channel.chain",
+    "Margin.Channel.opposite",
+    "Margin.Channel.both",
+    "Margin.Channel.contract_pair",
+    "Margin.Channel.Mix.bin_pos",
+    "Margin.Channel.Mix.complete",
+    "Margin.Channel.Mix.by_pair",
+    "Margin.Channel.Mix.good",
+    "Margin.Channel.Mix.sign",
+    "Margin.Channel.Mix.sum_both",
+    "Margin.Channel.Mix.switching",
+    "Margin.Channel.Panel.over_open",
+    "Margin.Channel.Panel.valid_over",
+    "Margin.Channel.Panel.weight_eq",
+    "Margin.Channel.Panel.collect",
+    "Margin.Channel.Panel.total_zero",
+    "Margin.Channel.Panel.alone",
+    "Margin.Channel.Panel.regroup",
+    "Margin.Channel.Panel.paired",
+    "Margin.Channel.Panel.doubleSum",
+    "Margin.Channel.Panel.uncrossed",
+    "Margin.Channel.Panel.split_one",
+    "Margin.Channel.Panel.single",
+    "Margin.Channel.Panel.recover",
+    "Margin.Channel.Panel.outside",
+    "Margin.Channel.Panel.inside",
+    "Margin.Channel.Panel.change",
+    "Margin.Channel.Panel.interchange",
+    "Margin.Channel.Panel.other_update",
+    "Margin.Channel.Panel.Same.update",
+    "Margin.Channel.Panel.Shut.new",
+    "Margin.Channel.Panel.aligned",
+    "Margin.Channel.Panel.shut_paint",
+    "Margin.Channel.Panel.compare_local",
+    "Margin.Channel.Panel.end_append",
+    "Margin.Channel.Panel.trace_append",
+    "Margin.Channel.Panel.undo_length",
+    "Margin.Channel.Panel.trace_length",
+    "Margin.Channel.Panel.retreat",
+    "Margin.Channel.Panel.end_injective",
+    "Margin.Channel.Panel.visit",
+    "Margin.Channel.Panel.orient",
+    "Margin.Channel.Panel.cancel_step",
+    "Margin.Channel.Panel.loop_hit",
+    "Margin.Channel.Panel.transfer",
+    "Margin.Channel.Panel.transport",
+    "Margin.Channel.Panel.found",
+    "Margin.Channel.Panel.truncated",
+    "Margin.Channel.Panel.by_word",
+    "Margin.Channel.Panel.source",
+    "Margin.Channel.Panel.word_min",
+    "Margin.Channel.Panel.neighbor",
+    "Margin.Channel.Panel.shortest",
+    "Margin.Channel.Panel.transfer_distance",
+    "Margin.Channel.Panel.round_trip",
+    "Margin.Channel.Panel.models",
+    "Margin.Channel.Panel.across_root",
+    "Margin.Channel.Panel.near_slope",
+    "Margin.Channel.Panel.short",
+    "Margin.Channel.Panel.local0",
+    "Margin.Channel.Panel.flaw0",
+    "Margin.Channel.Panel.at_fault",
+    "Margin.Channel.Panel.penalty0",
+    "Margin.Channel.Panel.penalty1",
+    "Margin.Channel.Panel.penalty_sum",
+    "Margin.Channel.Panel.find_trace",
+    "Margin.Channel.Panel.norm0",
+    "Margin.Channel.Panel.ceiling0",
+    "Margin.Channel.Panel.compare_flow",
+    "Margin.Channel.Panel.means",
+    "Margin.Channel.Panel.gradient_derivative",
+    "Margin.Channel.Panel.start",
+    "Margin.Channel.Panel.gradient_gap",
+    "Margin.Channel.Panel.integrate",
+    "Margin.Channel.Panel.pressure_gap",
+    "Margin.Channel.Panel.near_twice",
+    "Margin.Channel.Panel.fits_id",
+    "Margin.Channel.Panel.tune_bound",
+    "Margin.Channel.Panel.tune_fixed",
+    "Margin.Channel.Panel.speed_gap",
+    "Margin.Channel.Panel.speed_eq",
+    "Margin.Channel.Panel.off",
+    "Margin.Channel.Panel.on",
+    "Margin.Channel.Panel.compare_steps",
+    "Margin.Channel.Panel.one_cost",
+    "Margin.Channel.Panel.sparse_cost",
+    "Margin.Channel.Panel.price",
+    "Margin.Channel.Panel.under",
+    "Margin.Channel.Panel.untouched",
+    "Margin.Channel.Panel.blocks",
+    "Margin.Channel.Panel.no_gain",
+    "Margin.Channel.Panel.lost",
+    "Margin.Channel.Panel.drop",
+    "Margin.Channel.Panel.small",
+    "Margin.Channel.Panel.start_cost",
+    "Margin.Channel.Panel.cost0",
+    "Margin.Channel.Panel.return_radius",
+    "Margin.Channel.Panel.grow",
+    "Margin.Channel.Panel.maximal_set",
+    "Margin.Channel.Panel.cost_factor",
+    "Margin.Channel.Panel.packing",
+    "Margin.Channel.Panel.descend",
+    "Margin.Channel.Panel.small_power",
+    "Margin.Channel.Panel.sparse_cover",
+    "Margin.Channel.Panel.back_switch",
+    "Margin.Channel.Panel.switch_eq",
+    "Margin.Channel.Panel.switch_move",
+    "Margin.Channel.Panel.unchanged",
+    "Margin.Channel.Panel.locate",
+    "Margin.Channel.Panel.size_other",
+    "Margin.Channel.Panel.cancellable",
+    "Margin.Channel.Panel.estimate",
+    "Margin.Channel.Panel.expected",
+    "Margin.Channel.Panel.abundant",
+    "Margin.Channel.Panel.discount_pos",
+    "Margin.Channel.Panel.bond_interval",
+    "Margin.Channel.Panel.bond_cost",
+    "Margin.Channel.Panel.toll",
+    "Margin.Channel.Panel.hard_comparison",
+    "Margin.Channel.Panel.extract",
+    "Margin.Channel.Panel.get_pressure",
+    "Margin.Channel.Panel.loss_zero",
+    "Margin.Channel.Panel.scale",
+    "Margin.Channel.Panel.from_large",
+    "Margin.Channel.Panel.soft_lower",
+    "Margin.Channel.Panel.continuousZ",
+    "Margin.Channel.Panel.hard_lower",
+    "Margin.Parts.total",
+    "Margin.Parts.count_bound",
+    "Margin.Parts.prod_count",
+    "Margin.Parts.ways",
+    "Margin.Parts.count_eq",
+    "Margin.Parts.exists_word",
+    "Margin.Parts.word_count",
+    "Margin.Parts.marked",
+    "Margin.Parts.block",
+    "Margin.Channel.Frequencies.sum_one",
+    "Margin.Channel.Frequencies.fact_pos",
+    "Margin.Channel.Frequencies.mode",
+    "Margin.Channel.Frequencies.portion_eq",
+    "Margin.Channel.Frequencies.upper",
+    "Margin.Channel.Frequencies.counts_sum",
+    "Margin.Channel.Frequencies.best",
+    "Margin.Channel.Frequencies.lower",
+    "Margin.Channel.Frequencies.counted",
+    "Margin.Channel.Panel.Law.marg",
+    "Margin.Channel.Panel.Law.marg0",
+    "Margin.Channel.Panel.Law.pay0",
+    "Margin.Channel.Panel.Law.pay_eq",
+    "Margin.Channel.Panel.Law.marg_pos",
+    "Margin.Channel.Panel.Law.matching",
+    "Margin.Channel.Panel.Law.cell0",
+    "Margin.Channel.Panel.Law.one_port",
+    "Margin.Channel.Panel.Law.decompose",
+    "Margin.Channel.Panel.Law.sum_cover",
+    "Margin.Channel.Panel.Law.nonnegative",
+    "Margin.Channel.Panel.Law.mean_bound",
+    "Margin.Channel.Panel.Law.supply",
+    "Margin.Channel.Panel.Law.lower",
+    "Margin.Channel.Panel.Law.one_state",
+    "Margin.Channel.Panel.Law.expand",
+    "Margin.Quota.rate_pos",
+    "Margin.Quota.factor_pos",
+    "Margin.Quota.fact",
+    "Margin.Quota.pair",
+    "Margin.Quota.rate_cancel",
+    "Margin.Quota.weight_mono",
+    "Margin.Quota.weight_pred",
+    "Margin.Quota.content_total",
+    "Margin.Quota.fiber",
+    "Margin.Quota.multinomial",
+    "Margin.Quota.start",
+    "Margin.Quota.cost_condition",
+    "Margin.Quota.alive",
+    "Margin.Quota.release_same",
+    "Margin.Quota.squeeze",
+    "Margin.Quota.smaller",
+    "Margin.Quota.trim",
+    "Margin.Quota.descend",
+    "Margin.Quota.rotated",
+    "Margin.Quota.weighted",
+    "Margin.Sample.Setup.inhabited",
+    "Margin.Sample.Setup.ppos",
+    "Margin.Sample.Setup.on_live",
+    "Margin.Sample.Setup.normalized",
+    "Margin.Sample.Setup.raw_law",
+    "Margin.Sample.Setup.possible",
+    "Margin.Sample.Setup.combine",
+    "Margin.Sample.Setup.rational",
+    "Margin.Sample.Setup.open_all",
+    "Margin.Calibration.row_add",
+    "Margin.Calibration.col_add",
+    "Margin.Calibration.row_le",
+    "Margin.Calibration.col_le",
+    "Margin.Calibration.balance",
+    "Margin.Calibration.support",
+    "Margin.Calibration.density_row",
+    "Margin.Calibration.density_col",
+    "Margin.Calibration.initial",
+    "Margin.Calibration.opened",
+    "Margin.Calibration.convert",
+    "Margin.Calibration.lower",
+    "Margin.Cross.doubled_checked",
+    "Margin.Parts.hist_total",
+    "Margin.Parts.aligned_margins",
+    "Margin.Parts.plan_count",
+    "Margin.Parts.box_iff",
+    "Margin.Parts.pair_count",
+    "Margin.Parts.group",
+    "Margin.Parts.binomial",
+    "Margin.Parts.factorization",
+    "Margin.Parts.sum_profiles",
+    "Margin.Parts.all_blocks",
+    "Margin.Parts.ones",
+    "Margin.Parts.plan_sum",
+    "Margin.Parts.total_one",
+    "Margin.Bethe.DS.le",
+    "Margin.Bethe.DS.flip",
+    "Margin.Bethe.raw_nn",
+    "Margin.Bethe.hist_le",
+    "Margin.Bethe.sub_pow",
+    "Margin.Bethe.row_form",
+    "Margin.Bethe.joint",
+    "Margin.Bethe.combo",
+    "Margin.Bethe.raw_stable",
+    "Margin.Bethe.amgm",
+    "Margin.Bethe.raw_good",
+    "Margin.Bethe.used_insert",
+    "Margin.Bethe.join",
+    "Margin.Bethe.bind_cell",
+    "Margin.Bethe.bind_all",
+    "Margin.Bethe.lower",
+    "Margin.Bethe.certain",
+    "Margin.Bethe.inactive",
+    "Margin.Bethe.agree",
+    "Margin.Bethe.ypos",
+    "Margin.Bethe.stretch_pos",
+    "Margin.Bethe.factor_eq",
+    "Margin.Bethe.inside",
+    "Margin.Bethe.cell",
+    "Margin.Bethe.scale_value",
+    "Margin.Bethe.both",
+    "Margin.Bethe.paid_product",
+    "Margin.Bethe.aligned_value",
+    "Margin.Bethe.val_nonneg",
+    "Margin.Bethe.adjacent",
+    "Margin.Bethe.mode",
+    "Margin.Bethe.centre",
+    "Margin.Bethe.plan_le_one",
+    "Margin.Bethe.main_term",
+    "Margin.Bethe.local_bound",
+    "Margin.Bethe.emp_DS",
+    "Margin.Bethe.emp_supported",
+    "Margin.Bethe.profile_bound",
+    "Margin.Bethe.size",
+    "Margin.Bethe.closed_all",
+    "Margin.Bethe.proj",
+    "Margin.Bethe.closed",
+    "Margin.Bethe.compact",
+    "Margin.Bethe.extend",
+    "Margin.Bethe.value_continuous",
+    "Margin.Bethe.empty",
+    "Margin.Bethe.finite_roots",
+    "Margin.Bethe.error_limit",
+    "Margin.Parts.hit_of_work",
+    "Margin.Parts.replay",
+    "Margin.Parts.reads",
+    "Margin.Parts.fixed_lift",
+    "Margin.Parts.uniform",
+    "Margin.Bethe.degree_eq",
+    "Margin.Bethe.perm_congr",
+    "Margin.Bethe.unfold_one",
+    "Margin.Bethe.raised_nonneg",
+    "Margin.Bethe.raised_support",
+    "Margin.Bethe.raised_DS",
+    "Margin.Bethe.lifted_value",
+    "Margin.Cross.expectation",
+    "Margin.LogBox.small",
+    "Margin.LogBox.scales",
+    "Margin.LogBox.refined",
+    "Margin.LogBox.scaled_term",
+    "Margin.LogBox.tuple_iff",
+    "Margin.LogBox.gridChecked",
+    "Margin.LogBox.gap_bounds",
+    "Margin.LogBox.ordered_iff",
+    "Margin.LogBox.le_blend",
+    "Margin.LogBox.le_base",
+    "Margin.LogBox.le_rate",
+    "Margin.LogBox.lower_score",
+    "Margin.LogBox.close_score",
+    "Margin.LogBox.examples",
+    "Margin.Orbit.shifts",
+    "Margin.Orbit.identity",
+    "Margin.Orbit.here",
+    "Margin.Orbit.back",
+    "Margin.Orbit.same_orbit",
+    "Margin.Orbit.multiplicity",
+    "Margin.Orbit.orbit_card",
+    "Margin.Orbit.swap_eq",
+    "Margin.Orbit.all_swaps",
+    "Margin.Orbit.sum_swaps",
+    "Margin.Orbit.invariant",
+    "Margin.Orbit.rot_score",
+    "Margin.Orbit.key_eq",
+    "Margin.Orbit.separated",
+    "Margin.Orbit.by_code",
+    "Margin.Orbit.no_repeats",
+    "Margin.Orbit.belongs",
+    "Margin.Orbit.family",
+    "Margin.Orbit.count_tables",
+    "Margin.Orbit.scale_census",
+    "Margin.Orbit.census2",
+    "Margin.Orbit.census3",
+    "Margin.Orbit.census4",
+    "Margin.Orbit.census5",
+    "Margin.Orbit.counts_of_product",
     "Margin.Tilt.transpose_split",
     "Margin.Tilt.transpose_total",
-    "Margin.Tilt.transpose_scaled",
-    "Margin.Tilt.choose_ratio",
-    "Margin.Tilt.step",
-    "Margin.Tilt.value_eq",
-    "Margin.Tilt.window_mono",
-    "Margin.Tilt.value_le",
-    "Margin.Tilt.window_blocks",
-    "Margin.Tilt.average_order",
-    "Margin.Tilt.average_strict",
-    "Margin.Tilt.average_mono"
+    "Margin.Tilt.transpose_scaled"
   ]
 }

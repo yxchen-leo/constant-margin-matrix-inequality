@@ -20,7 +20,7 @@ exchanges $M$ and $N-M$ and preserves each quotient by symmetry of
 the binomial coefficients. Put $m=\min(M,N-M)$.
 
 An earlier Lean proof by \texttt{yukiiqwq245}~\cite{Prior} implies
-\eqref{eq:Z} in every order. We use it to obtain an explicit strict
+\eqref{eq:Z} in every order. We use its argument to obtain an explicit strict
 gap in Theorem~\ref{thm:gap}. We first state what follows from our
 independent argument by real stability.
 
@@ -93,7 +93,8 @@ is 1, including at $X_{ij}=y_{ij}=0$. We set $\Bper(X)=0$ if
 there is no such $Y$.
 
 By \eqref{eq:profile}, Theorem~\ref{thm:main} implies the product
-inequality $P_N(X)\le P_M(X)P_{N-M}(X)$ in its stated ranges.
+inequality $P_N(X)\le P_M(X)P_{N-M}(X)$ for nonnegative $X$ in
+its stated ranges, with the row bound imposed on the support of $X$.
 This is the comparison in~\cite[Conjecture~28]{HKV} when $P_N(X)>0$.
 Even the eventual comparison has a consequence for the limit.
 
@@ -105,9 +106,10 @@ the infimum of every tail, including the entire sequence.
 \end{cor}
 \end{samepage}
 
-Section~\ref{sec:cover} explains both the consequence of eventual
-subadditivity and the short argument from known bounds that yields
-this corollary independently.
+Section~\ref{sec:cover} derives this corollary from finite bounds
+on $P_n$ and explains what follows from eventual subadditivity
+alone. The finite bounds hold without any comparison between
+degrees.
 
 \begin{samepage}
 \begin{thm}\label{thm:gap}
@@ -147,7 +149,7 @@ Straszak and Vishnoi~\cite[Theorem~3.2]{SV} use real stability
 to bound partition functions of binary graphical models.
 The normalization and the contraction of a pair of positions
 also appear in the Left to Solve discussion~\cite{board}.
-We give the attributions by case in Section~\ref{sec:cover}.
+We give the attributions by case in Section~\ref{sec:switch}.
 
 \noindent\textbf{Organization.}
 Sections~\ref{sec:stable} and~\ref{sec:costs} give the two matching
@@ -163,6 +165,8 @@ the two corollaries and examines a proposed comparison under doubling.
 Section~\ref{sec:row} proves a sharp binomial product bound
 and treats an unrestricted row. Section~\ref{sec:switch}
 uses the row estimate to prove Theorem~\ref{thm:gap}.
+Appendix~\ref{sec:all} gives the proof of the unrestricted weak
+comparison used in that final step, following~\cite{Prior}.
 
 \noindent\textbf{Conventions and notation.}
 In Sections~\ref{sec:stable} to~\ref{sec:finite} we take

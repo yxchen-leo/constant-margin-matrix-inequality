@@ -26,7 +26,8 @@ Apache-2.0. See lean/UPSTREAM-NOTICE.txt. Changes include the namespace,
 the use of Classical, the documentation and the additional order bound.
 lean/MatrixStatement.lean retains the catalogue definitions by @caprest.
 The theorem is restated as a proposition, with module and export syntax
-added. Its type is checked against the SHA-256 in scripts/prior/sources.json.
+added. The check in scripts/check_lean.py verifies the SHA-256 of the extracted
+proposition after removal of the module-system edits.
 No board transcript is distributed here.
 
 The build scripts, release checks and compiled-type comparator include
@@ -39,14 +40,12 @@ The Lean replay script is adapted for this project's module graph and
 the release verifier checks the local coverage and paper. Mathlib, Lean
 and the other external tools retain their respective licenses.
 
-The unified Lean project and the historical check in scripts/prior/ use
-the HKV28 proof by yukiiqwq245, commit
-da72eb5945121186f9d72424a25da563e4517c8f.
+The all-order coefficient comparison and the argument via grouped
+interactions, zero-free polynomials and graph covers are due to
+yukiiqwq245 in the following work.
 https://github.com/yukiiqwq245/Math/tree/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28
-The 46 external source files are obtained separately. They are not
-included in the repository or source archives. scripts/prepare_hkv.py
-checks the pinned inputs and generates local Lean 4.35.0 adaptations.
-The upstream source remains credited to its author. The new translation
-and application are based on our older files in scripts/prior/.
-That historical driver takes the original statement by @caprest as an
-additional external input. See docs/lean-bridge.md.
+The proof here implements these mathematical ideas locally in Lean
+4.35.0. No source from the external HKV28 tree is distributed or
+required by this build. The manuscript discusses the construction
+in Appendix A. See docs/lean-bridge.md for details and the historical
+checks. The software license here applies to the local implementation.

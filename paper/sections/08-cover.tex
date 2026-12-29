@@ -54,10 +54,114 @@ $P_{u+v}(X)=0$. For every order the case $P_{v+1}(X)\le P_1(X)P_v(X)$
 is already in~\cite[Appendix~F, Lemma~35]{HKV}, and the entire
 product inequality follows from~\cite{Prior}. Huang, Kashyap and
 Vontobel explain after Conjecture~28 how full subadditivity implies
-convergence. Here we first use only the eventual inequality in
-Corollary~\ref{cor:point}.
+convergence. We give a direct estimate at each degree and then
+spell out the separate implication of eventual subadditivity.
+
+\subsection*{A finite-degree estimate for the variational objective}
+Write $\phi(x,p)=(x/p)^p(1-p)^{1-p}$, with the conventions
+of~\eqref{eq:objective}, in particular $\phi(x,0)=1$, and
+$\Phi_X(Y)=\prod_{ij}\phi(X_{ij},y_{ij})$. We call a doubly
+stochastic matrix $Y$ feasible if $y_{ij}=0$ wherever $X_{ij}=0$.
+The feasible set is compact. For $x>0$ the expression
+\[
+ \log\phi(x,p)=p\log x-p\log p+(1-p)\log(1-p)
+\]
+is continuous on $[0,1]$ with $0\log0=0$. For $x=0$ the feasible
+factor is identically one. Hence the maximum in~\eqref{eq:objective}
+is attained whenever the feasible set is nonempty.
+
+\begin{prop}\label{prop:sandwich}
+For every nonnegative $k$-by-$k$ matrix $X$ and every $n\ge1$,
+\begin{equation}\label{eq:sandwich}
+ \Bper(X)^n\ \le\ P_n(X)\ \le\ (n+1)^{2k^2}\Bper(X)^n .
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix a feasible $Y$. At row $i$ take $n$ independent draws from
+$(y_{ij})_j$. Independently, at column $j$ take $n$ draws from
+$(y_{ij})_i$. For a cell write $d$ and $d'$ for the counts from
+its row and column, respectively. Use exponents $d,n-d'$ in the
+two variables for this cell. The generating polynomial factors into
+$n$-th powers of
+\[
+ \sum_j y_{ij}z_{ij}
+ \quad\text{and}\quad
+ \sum_i y_{ij}\prod_{a\ne i} w_{aj}
+    =\bigg(\prod_a w_{aj}\bigg)\sum_i\frac{y_{ij}}{w_{ij}}.
+\]
+It is stable since for upper half-plane arguments the two sums of
+linear and reciprocal terms have imaginary parts of opposite strict
+signs. Its capacity at the mean exponents $np,n(1-p)$, with
+$p=y_{ij}$ in each cell, is one by weighted AM--GM.
+
+In an interior cell $0<p<1$ put $x=X_{ij}$ and
+$t=x/(p(1-p))>0$. Scale the row variable by $t$ and compensate
+by $t^{-np}$. Polarize both variables into $n$ positions each.
+Polarization preserves the capacity bound at the split indices
+$p,1-p$, since the elementary symmetric mean of positive numbers
+is at least the corresponding power of their geometric mean.
+Match the positions in pairs by Lemma~\ref{lem:binary}.
+Given the counts, the two subsets are independent and uniform.
+They must be complementary. Hence the operation kills $d\ne d'$
+and contributes $1/(\binom nd p^d(1-p)^{n-d})$ when $d=d'$.
+For $p=0$ or $1$ the counts are already equal and deterministic,
+so set both variables to one. The final sum is at least one.
+
+Multiply by $\Phi_X(Y)^n$. At an interior cell the two probabilities
+of the draw sequences, scaling, matching and objective give
+\[
+ p^{2d}\,t^{d-np}\,
+ \frac{\phi(x,p)^n}{\binom nd p^d(1-p)^{n-d}}
+   =\frac{x^d}{\binom nd},
+ \qquad \phi(x,p)=t^p(1-p).
+\]
+At the endpoints the same right side is $1$ or $x^n$, respectively.
+Summing over the surviving pairs of draw sequences counts a subset
+of the partitions in the lift expansion. The omitted terms are
+nonnegative. Thus $\Phi_X(Y)^n\le P_n(X)$, giving the lower bound
+also when the feasible set is empty by our zero convention.
+
+For the upper bound, take any $D'=(d_{ij})\in\cD_{k,n}$ with
+$X^{D'}>0$ and put $Y=D'/n$. This $Y$ is feasible.
+At $p=d/n$, $d$ is a mode of the binomial law with parameters
+$n,p$, so $\binom nd p^d(1-p)^{n-d}\ge1/(n+1)$. This follows
+by comparing consecutive probabilities and includes $d=0,n$.
+Consequently $x^d/\binom nd\le(n+1)p^{2d}\phi(x,p)^n$.
+Put $W=(n!)^k/\prod_{ij}d_{ij}!$. Then $W Y^{D'}\le1$,
+as it is the probability of these row counts in the experiment above.
+The partition formula now gives
+\[
+ c(D')X^{D'}=W^2\prod_{ij}\frac{X_{ij}^{d_{ij}}}{\binom n{d_{ij}}}
+ \le (n+1)^{k^2}\big(WY^{D'}\big)^2\Phi_X(Y)^n.
+\]
+There are at most $(n+1)^{k^2}$ tables. Adding their contributions
+proves the upper bound, also if every term is zero.
+\end{proof}
+
+At $n=1$ the lower bound gives Gurvits's inequality
+$\per(X)\ge\Bper(X)$~\cite[Theorem~2.2]{Gurvits}.
+In fact $\per(\widetilde X)\ge\Bper(X)^n$ for \emph{every} lift.
+When a feasible $Y$ exists, lift a maximizer by the same permutations
+as $X$. It stays doubly stochastic, and each original factor in
+$\Phi_X(Y)$ occurs $n$ times with the other factors equal to one.
+Apply the $n=1$ inequality to the resulting larger matrix.
+If there is no feasible $Y$, nonnegativity suffices.
 
 \begin{proof}[Proof of Corollary~\ref{cor:lim}]
+Taking $n$-th roots in~\eqref{eq:sandwich} bounds every term below
+by $\Bper(X)$ and above by $(n+1)^{2k^2/n}\Bper(X)$.
+The upper bound tends to the lower one. This gives convergence
+and the exact infimum on every positive tail. In particular it
+recovers the known identity~\cite[Theorem~39]{Vontobel},
+\cite[Proposition~13]{HKV}
+\begin{equation}\label{eq:limsup}
+ \limsup_{n\to\infty}P_n(X)^{1/n}=\Bper(X).
+\end{equation}
+\end{proof}
+
+\subsection*{What eventual subadditivity gives}
+For comparison, the independent coefficient theorem alone gives
+convergence to the infimum of a sufficiently late tail.
 If the support has no perfect matching, there are no supported
 exponent matrices of positive margin by the decomposition in
 Section~\ref{sec:finite}. A doubly stochastic $Y$ supported on $X$
@@ -80,30 +184,8 @@ over a fixed finite set, $\limsup_n a_n/n\le a_t/t$. Hence
  \le\inf_{t\ge L}\frac{a_t}{t}.
 \]
 After exponentiation, the limit is the infimum of that tail.
-To identify it we use~\cite[Theorem~39]{Vontobel}
-and~\cite[Proposition~13]{HKV}, which give
-\begin{equation}\label{eq:limsup}
- \limsup_{n\to\infty}P_n(X)^{1/n}=\Bper(X).
-\end{equation}
-
-For the infimum over all indices, the following argument from
-known bounds also proves convergence independently. Fix a maximizer
-$Y$ in~\eqref{eq:objective} and any lift $\widetilde X$.
-Using the same permutation blocks we obtain a doubly stochastic
-$\widetilde Y$ supported on $\widetilde X$. At $\widetilde Y$,
-each factor of~\eqref{eq:objective} for $Y$ occurs $n$ times,
-with the additional zero positions contributing 1.
-The positive matching of $X$ lifts to a positive matching, so
-$\per(\widetilde X)>0$. Applying~\cite[Theorem~2.2]{Gurvits}
-to $\widetilde X$ and then evaluating the maximum at $\widetilde Y$
-gives
-\[
- \per(\widetilde X)\ge\Bper(\widetilde X)\ge\Bper(X)^n .
-\]
-Averaging over the lifts gives $P_n(X)^{1/n}\ge\Bper(X)$ for
-every $n\ge1$. By~\eqref{eq:limsup} the sequence converges to
-this lower bound, which is therefore the infimum of every tail.
-\end{proof}
+The identification with the variational maximum follows
+from~\eqref{eq:sandwich} or~\eqref{eq:limsup}.
 
 \subsection*{An obstruction to comparing grouped summands under doubling}
 For fixed $B,M$, Theorem~\ref{thm:main} applies to $(tB,tM)$ for

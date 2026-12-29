@@ -1,8 +1,8 @@
 # A coefficient inequality for finite-cover Bethe permanents
 
-**Chen Yanxi** · Version 1.3.0-rc1 · 22 pages · 29 December 2026
+**Chen Yanxi** · [Version 1.3.0](https://github.com/yxchen-leo/constant-margin-matrix-inequality/releases/tag/v1.3.0) · 28 pages · 29 December 2026
 
-[Paper (PDF)](output/pdf/ConstantMarginInequality.pdf) · [TeX](paper/main.tex) · [Reproduction](docs/reproduction.md) · [Theorem map](docs/theorem-map.md) · [Earlier proof](docs/lean-bridge.md) · [Attribution](docs/contributions.md) · [Releases](https://github.com/yxchen-leo/constant-margin-matrix-inequality/releases)
+[Paper (PDF)](output/pdf/ConstantMarginInequality.pdf) · [TeX](paper/main.tex) · [Reproduction](docs/reproduction.md) · [Theorem map](docs/theorem-map.md) · [All-order proof](docs/lean-bridge.md) · [Attribution](docs/contributions.md) · [Releases](https://github.com/yxchen-leo/constant-margin-matrix-inequality/releases)
 
 Let $P_n(X)$ be the expected permanent of a permutation lift of a square matrix $X$ of indeterminates. In a lift, each entry becomes a block equal to that entry times an independent uniform $n\times n$ permutation matrix. The question is how the coefficients change when the lift degree is split.
 
@@ -16,7 +16,7 @@ $$
 
 Thus every coefficient of $P_uP_v-P_N$ is nonnegative. Among matrices with the specified margins it vanishes exactly at scaled permutations. For nonnegative numerical $X$, equality $P_u(X)P_v(X)=P_N(X)$ holds exactly when the support of $X$ admits at most one perfect matching.
 
-The [earlier theorem by yukiiqwq245](https://github.com/yukiiqwq245/Math/blob/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28/HKV28/Conjecture28.lean#L17-L20) proves the non-strict coefficient comparison. To get the gap we switch one entry between two copies of $B$. Only pairs of splits that agree there survive. Section 10 bounds the lost weight, then uses the earlier theorem on the switched matrix of order $2k$. The [Lean 4.35.0 application](lean/ApplyDouble.lean) now checks that last step in the main build. The earlier result is proved from [pinned source](docs/lean-bridge.md) inside the same environment. The exported gap, equality and evaluation theorems have no doubled-order premise.
+The [earlier theorem by yukiiqwq245](https://github.com/yukiiqwq245/Math/blob/da72eb5945121186f9d72424a25da563e4517c8f/Conjecture28/HKV28/Conjecture28.lean#L17-L20) proves the non-strict coefficient comparison. To get the gap we switch one entry between two copies of $B$. Only pairs of splits that agree there survive. Section 10 bounds the lost weight, then uses the earlier theorem on the switched matrix of order $2k$. [Appendix A](paper/sections/11-comparison.tex) explains the prior argument. [AllMargins](lean/AllMargins.lean) implements it locally and [ApplyDouble](lean/ApplyDouble.lean) applies it in the same Lean 4.35.0 build. The exported gap, equality and evaluation theorems have no doubled-order premise.
 
 **Theorem 9.3.** If every row except possibly one has at most two positive entries, the inequality and equality criterion also follow by counting sets of permutation layers. The same is true for columns. This proof uses the sharp binomial product bound in Lemma 9.1 and needs no earlier coefficient comparison.
 
@@ -35,38 +35,45 @@ $$
 
 At order four the first part already covers all margins. For a bound on all coefficients take $D=k$. For the numerical inequality and its equality criterion, use a bound $D$ on the number of positive entries per row of $X$. For example, the cutoff is 35 at order five, falling to 18 for exponent matrices with at most three positive entries per row. The paper also proves a forest criterion and gives an exact obstruction to a proposed termwise dilation argument.
 
-[Corollary 1.2](paper/sections/01-result.tex) also shows that for every nonnegative square matrix $X$, the sequence $P_n(X)^{1/n}$ converges to the Bethe permanent of $X$. Its limit is the infimum of every tail.
+## The variational limit
 
-## Independent proof and verification
+**Proposition 8.2 and Corollary 1.2.** For every nonnegative square matrix $X$ let $b$ be its variational Bethe permanent, with value zero if no doubly stochastic matrix is supported on $X$. For every $n\ge1$,
 
-A row and a column independently sample labelled positions. Each matrix entry specifies a group at the two endpoints. A weighted match of the counts gives a tensor contraction for the normalized coefficient ratio. Contractions along a forest preserve real stability. Keeping a single edge or a whole row until the last step gives lower bounds on the remaining contraction.
+$$
+b^n\le P_n(X)\le (n+1)^{2k^2} b^n .
+$$
 
-| Scope | Evidence |
+Taking roots proves convergence to $b$ and identifies it with the infimum of **every** positive tail. These bounds use no comparison between degrees. The proof also gives a lower bound $b^n$ on the permanent of **each** permutation lift.
+
+## Reading the proofs
+
+| Result | Where to start |
 | --- | --- |
-| Orders one through three | Analytic proof in Sections 2 to 5. Finite tests are supplemental. |
-| Order four | Analytic reduction in Sections 4 and 6. The finite proof in Section 7 uses rational bounds and exact sums. |
-| Higher orders | Explicit sufficient condition proved in Section 4. |
-| [Unified Lean 4.35.0 build](lean/README.md) | 91 modules, 248 audited declarations and 42 independent statement comparisons. Includes the unrestricted gap, all equality cases, the expected lift formula and convergence to each positive-tail infimum. |
-| [Stability and high margins](docs/theorem-map.md) | Both marginals in an attachment, signed shift and polarization, capacity, the stable binary contraction, and the two threshold implications with their inputs stated explicitly. |
-| [Order-four calculations](lean/Grid.lean) | A kernel proof of (6.3) for every ordered nonpure grid row. [ExceptionRows](lean/ExceptionRows.lean) checks the parameter range and the divisibility reduction given the two score bounds. |
-| [Historical Lean 4.33.1 build](docs/lean-bridge.md) | Preserved as a separate reproduction of the prior application. |
+| Original rational question by Navin K. | [Target by @caprest](lean/MatrixStatement.lean) and [verified_MO198423](lean/ApplyDouble.lean) |
+| Independent theorem in the stated ranges | [Independent](lean/Independent.lean) combines the two sides of the split with [order three](lean/OrderThree.lean), [order four and the general threshold](lean/HighRange.lean). |
+| Real stability | [ForestLaw](lean/ForestLaw.lean) attaches groups. [Reserve](lean/Reserve.lean) keeps one constraint. [SelectForest](lean/SelectForest.lean) controls the remaining cost. |
+| Order-four computation | [Table 1](lean/GridPrecision.lean) and [Table 2](lean/TableCounts.lean), [rounded row bounds](lean/ScoreWitness.lean) and [exact minima](lean/OrderFourCases.lean) |
+| Cover formula and limit | [LiftAverage](lean/LiftAverage.lean), [BetheMaximum](lean/BetheMaximum.lean) and [DegreeLifts](lean/DegreeLifts.lean) |
+| Product bound and one unrestricted row or column | [TiltProduct](lean/TiltProduct.lean), [TiltOne](lean/TiltOne.lean) and [TiltTranspose](lean/TiltTranspose.lean) |
+| All-order equality and gap | [CrossLoss](lean/CrossLoss.lean), [ApplyDouble](lean/ApplyDouble.lean) and [ExpectedLift](lean/ExpectedLift.lean) |
+
+[The 100 compared statements](docs/theorem-map.md) retain the first 39 targets from version 1.2.0. Positions 40–42 now contain stronger results with the doubled-order hypothesis discharged. The three old implications are still proved. Another 1,062 public theorems are checked for axioms and included in the solution export for kernel replay. [Challenge](lean/Challenge.lean) is a separate statement file. Its 100 intentional placeholders do not occur in the proof graph. The [verification record](verification/README.md) gives the exact scope.
 
 ## Rebuilding
 
-Run `python -B scripts/prepare_hkv.py SOURCE` before `lake build` in `lean/`. From the repository root, `SOURCE` can be the [pinned ZIP](https://github.com/yukiiqwq245/Math/archive/da72eb5945121186f9d72424a25da563e4517c8f.zip) or its `Conjecture28` directory. The [reproduction guide](docs/reproduction.md) gives the complete commands. The repository and the ancillary archive exclude the 46 external source files.
-
-To rerun the finite part use Python 3.10 or later with its standard library and assertions enabled.
+The [Lean project](lean/README.md) uses Lean 4.35.0 and the dependencies in its [lock file](lean/lake-manifest.json). All local proofs and finite data are included. With elan, Python 3.10 or later, Git and a C toolchain, run
 
 ```sh
-python -B scripts/verify_release.py
-python -B scripts/verify_all.py --proof-only
+python -B scripts/verify_all.py --quick
+(cd lean && lake exe cache get && lake build)
+python -B scripts/check_lean.py --jobs 2
 ```
 
-Two independent implementations check the same 109 grid rows and 396 parameter pairs. Six pairs require an additional divisibility test and exact evaluation over 221 matrix orbits. See the [primary results](computations/results/check_four.json), [independent results](computations/results/audit_four.json) and [calculation guide](computations/README.md).
+The first command verifies the repository inventory, regenerates the manuscript archive and reruns the computations. The final command rebuilds all 130 modules in temporary storage, compares compiled statements and replays the solution in an empty kernel. See the [reproduction guide](docs/reproduction.md) for TeX, Linux and offline options.
 
-The [verification record](verification/README.md) distinguishes the unrestricted result from the independent proof in Sections 2–7. The latter is partially formalized. The full forest construction, reserved-edge and reserved-row probability estimates, the order-three argument, the Poisson reduction and the exceptional matrix enumeration remain outside Lean. The identification of the root limit with the ordinary variational Bethe permanent uses the literature cited in Section 8.
+Two independent Python programs check the 109 grid rows and 396 parameter pairs. Six pairs need an extra divisibility test and exact evaluation over 221 matrix orbits. Lean independently proves the bounds and the completeness of the enumeration. See the [primary results](computations/results/check_four.json), [independent results](computations/results/audit_four.json) and [calculation guide](computations/README.md).
 
-Chen Yanxi used OpenAI Codex for research, programming, proof work and writing. The previous editions record the model identifiers used for those revisions. This is an author verification record. It does not establish peer review or priority.
+Chen Yanxi used OpenAI Codex (`gpt-6.3-astra`) for research, programming, proof development and writing. The verification record is an author report. The [source credits](docs/contributions.md) identify prior results and public research notes.
 
 ## Citation and rights
 

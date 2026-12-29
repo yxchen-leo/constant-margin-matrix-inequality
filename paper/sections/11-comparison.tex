@@ -1,0 +1,326 @@
+\appendix
+\section{The comparison used at doubled order}\label{sec:all}
+
+Here we give the argument for the unrestricted weak inequality
+that is checked in the accompanying project. The result and the
+method of grouped interactions, zero-free polynomials and covers
+are due to \texttt{yukiiqwq245}~\cite{Prior}. We present the
+normalization and finite counting arguments used in our implementation.
+Sections~\ref{sec:stable}--\ref{sec:row} are independent of this appendix.
+
+\subsection*{A finite model}
+Let $A$ be a nonempty finite set of states with a strictly positive
+rational probability distribution $\mu$. For each label $e$ in a
+finite set $E$ fix an integer $d_e\ge0$ and two integer counts $r_e,s_e$ on $A$
+in $[0,d_e]$. For each $e$ suppose every pair of values in $\{0,\ldots,d_e\}^2$ occurs.
+Suppose also that $r_e$ and $d_e-s_e$ have the same marginal $h_e$.
+Choose positive functions $l_e,u_e$ on these intervals satisfying
+\begin{equation}\label{eq:calibration}
+ l_e(i)u_e(d_e-i)h_e(i)=\binom{d_e}{i}.
+\end{equation}
+Set $m(a)=\mu(a)\prod_e l_e(r_e(a))u_e(s_e(a))$. Assume that
+\[
+ F(x,y)=\sum_{a\in A}m(a)\prod_e x_e^{r_e(a)}y_e^{s_e(a)}
+\]
+is nonzero when all arguments lie in the open upper half-plane,
+and also when all lie in the open right half-plane.
+We will show
+\begin{equation}\label{eq:abstract}
+ \sum_a\mu(a)\prod_e
+ \frac{\indic_{\{r_e(a)+s_e(a)=d_e\}}}{h_e(r_e(a))}\ge1 .
+\end{equation}
+
+For $0\le t\le1$ set $\alpha=(1-t)/2$, $\beta=(1+t)/2$.
+A pair of bits carries weight $\alpha$ for agreement and $\beta$
+for disagreement. Let $K_{d,t}(i,j)$ be the mean product of the
+$d$ weights for two independent uniform bit strings of respective
+sums $i,j$. These polynomials are characterized by
+\begin{equation}\label{eq:bitpoly}
+ \sum_{i,j}\binom di\binom dj K_{d,t}(i,j)x^iy^j
+       =\big(\alpha+\beta(x+y)+\alpha xy\big)^d .
+\end{equation}
+They equal $2^{-d}$ at $t=0$, and
+$\indic_{\{i+j=d\}}/\binom di$ at $t=1$.
+For $0\le t<1$ they lie between $\alpha^d$ and $\beta^d$.
+In particular this includes $d=0$.
+
+A cover consists of a nonempty finite set $S$ and a permutation
+$\pi_e$ of $S$ for every $e$. A directed edge $b=(e,x)$ goes from
+$x$ to $\pi_e x$. We allow loops and parallel edges.
+With a separate parameter $t_b$ on each edge let
+\[
+ Z_\pi(\mathbf t)=
+  \sum_{a:S\to A}\ \prod_{x\in S}m(a_x)
+  \prod_{b=(e,x)}
+  K_{d_e,t_b}\big(r_e(a_x),s_e(a_{\pi_e x})\big).
+\]
+Write $Z_\pi(t)$ for the diagonal specialization, $N_\pi=|S|$,
+$D=\sum_e d_e$ and $P_\pi(t)=N_\pi^{-1}\log Z_\pi(t)$ for
+$0\le t<1$. The one-vertex cover is denoted by $*$.
+By~\eqref{eq:calibration} the left side of~\eqref{eq:abstract}
+is $Z_*(1)$. Our aim is to show $P_*(t)\ge D\log\beta$ and pass
+to the limit as $t$ tends to one.
+
+\subsection*{Two consequences of stability}
+Start with a copy of $F$ at each vertex. Polarize the two variables
+paired by each edge into $d_e$ positions and contract pairs of bits
+using their weights. For a single pair, after freezing all remaining
+variables write $Q(z)=a+(b+c)z+fz^2$ for the diagonal polynomial.
+The contraction is
+\[
+ \alpha(a+f)+\beta(b+c)=\tfrac12\big(Q(1)-t_b Q(-1)\big).
+\]
+If the other variables lie in the open right half-plane, every root
+$\zeta$ of $Q$ has $\Re\zeta\le0$. Hence
+$|1-\zeta|\ge|-1-\zeta|$ and $|Q(1)|\ge |Q(-1)|$ with $Q(1)\ne0$.
+Polarization preserves this half-plane by rotation. Iteration shows
+that $Z_\pi$ has no zeros in the polydisk $|t_b|<1$.
+
+For real parameters $0\le t_b<1$, the operation also preserves
+upper half-plane stability. In fact, with $t=t_b$ and
+$\lambda=(1+\sqrt t)/(1-\sqrt t)$, it is $\alpha$ times the
+polarization of $Q$ evaluated at $\lambda,\lambda^{-1}$, since
+$(\lambda+\lambda^{-1})/2=\beta/\alpha$. Approach both points
+from above. The limit polynomial is nonzero at all ones by positivity.
+
+Leave one edge uncontracted and write $M_{ij}$ for the coefficient
+of $x^iy^j$ in the remaining two variables. Every entry is positive
+by the joint support assumption and the positivity of the other
+weights. Its two-by-two minors in increasing index order are
+nonpositive. Indeed, polarize both variables to degree $d_e$.
+Fixing all but one position on each side, by taking a constant or
+linear coefficient, gives the four adjacent entries of
+$M_{ij}/(\binom{d_e}{i}\binom{d_e}{j})$ as coefficients.
+Apply the determinant inequality of Lemma~\ref{lem:binary}.
+Row and column factors cancel, and multiplication of adjacent
+ratio inequalities gives the assertion for arbitrary minors.
+The same argument applies to $K=K_{d_e,t_b}$ by~\eqref{eq:bitpoly},
+since $\alpha^2\le\beta^2$ makes the bilinear factor stable.
+
+Take two copies of a cover and exchange the destinations of the two
+copies of this one edge. The old partition sum minus the new one is
+\[
+ 2\sum_{\substack{i<k\\j<l}}
+  (M_{ij}M_{kl}-M_{il}M_{kj})(K_{ij}K_{kl}-K_{il}K_{kj})\ge0 .
+\]
+This follows by expanding the two products and grouping equal
+unordered pairs of row and column indices. Thus one such exchange
+cannot increase the partition sum.
+
+\subsection*{Locality of the logarithmic derivatives}
+Fix $0<t<1$. The function $g_b=\partial_{t_b}Z_\pi/Z_\pi$ is
+holomorphic on the open polydisk. For $|t_b|\le t$ with the other parameters in that polydisk, it satisfies
+$|g_b|\le d_e/(1-t)$, since factorization in that variable expresses
+it as a sum of at most $d_e$ terms $1/(t_b-\zeta)$, each root $\zeta$
+having modulus at least one.
+
+Measure distances using edges in either direction. Suppose two
+covers agree near a root, including the edge labels, directions
+and parameters on the inner part. More precisely, the vertices
+through distance $r$ correspond bijectively, with matching edges
+whose endpoints are both inside, and with the same incoming and
+outgoing labels at the boundary. The following estimate also holds
+with distance replaced by any nonnegative integer levels changing
+by at most one along each edge. Give each edge with maximum
+endpoint level $j+1$ a common variable $z_j$ for $1\le j\le r$.
+Keep the parameters at levels zero and one fixed, of modulus at most
+$t$, including that of a marked edge $b$ leaving the root.
+For corresponding marked edges,
+\begin{equation}\label{eq:local}
+ |g_b-g_{b'}|\le\frac{2d_e}{1-t}\,t^r
+\end{equation}
+when the common variables are set to $t$. Indeed, setting any $z_j$
+to zero makes all edges crossing the cut at level $j$ constant.
+Then the partition sum factors across the cut, so the logarithmic
+derivatives agree. With the remaining variables in the unit disk,
+their difference is bounded by $2d_e/(1-t)$. Applying Schwarz's
+lemma in each of the $r$ variables gives~\eqref{eq:local}.
+The same proof works at a common value $0\le u\le t$.
+
+A word is a sequence of labels with directions, acting by the
+permutations and their inverses. Let $\mathcal W_L$ consist of all
+words of length at most $L$, including the empty word. A bypass of
+$(e,x)$ is a word starting at $x$, ending at $\pi_e x$ and avoiding
+this particular edge in both directions. Let $f_L(\pi)$ be the
+number of pairs of edges and bypasses in $\mathcal W_L$, divided
+by $N_\pi$. Call a vertex clear if none of the vertices reached by
+words in $\mathcal W_L$ starts such a bypass. The proportion of
+vertices that are not clear is at most $|\mathcal W_L| f_L(\pi)$,
+because each word acts bijectively.
+
+For $L=2r+2$, the neighbourhoods through distance $r$ of any two
+clear vertices agree. To see this, any closed walk of length at most
+$L$ based there must reduce to the empty word by cancelling consecutive
+inverse steps. Otherwise a shortest nonempty closed segment in its
+reduction would give a bypass of one of its edges, including the
+possibilities of a loop or two distinct parallel edges. Thus equality
+of the endpoints of two words of length at most $r+1$ is the same
+at both roots, by following one word and reversing the other.
+This gives the required identification, including labelled edges.
+
+Put $H_t=2D/(1-t)$. The derivative $P_\pi'(u)$ averages the sums
+of $g_b$ over the edges leaving each vertex. Average the difference
+of these sums over all pairs of vertices of two covers. Use
+\eqref{eq:local} at clear pairs and the trivial bound $H_t$ elsewhere.
+Since $P_\pi(0)=\log\sum_a m(a)-D\log2$ is independent of $\pi$,
+integration on $[0,t]$ gives
+\begin{equation}\label{eq:nearby}
+ |P_\pi(t)-P_{\pi'}(t)|\le H_t\left(t^r+
+ |\mathcal W_L|\big(f_L(\pi)+f_L(\pi')\big)\right).
+\end{equation}
+
+\subsection*{Covers obtained by exchanges}
+For any fixed $L$ and $\delta,\eta>0$ we construct a cover with
+$f_L<\delta$ and $P_\pi(t)\le P_*(t)+\eta$.
+Choose an integer $R\ge L$. In a given cover select a maximal
+set $U$ of edges admitting a bypass of length at most $L$ whose
+sources are pairwise at distance greater than $R$. Double the cover
+and exchange the destinations at each selected edge. Denote the
+new cover by $\pi^+$.
+
+We have
+\begin{equation}\label{eq:many}
+ P_{\pi^+}(t)\le P_\pi(t)+
+     2H_t\,t^R |U|/N_\pi .
+\end{equation}
+To check this, introduce the exchanges one by one. In both the
+crossed and uncrossed cases for the next edge, vary its two
+parameters together from zero to $t$. At zero the two partition
+sums coincide. Compare the change in their log ratio with that for
+the same exchange in a double having no other exchanges. Use as
+levels the distance in the original cover from the selected source,
+on both copies, truncated at $R+1$ with this same level
+assigned to unreachable vertices. Earlier exchanges have source level greater than $R$,
+so~\eqref{eq:local} compares each derivative with its counterpart.
+The four derivatives together give an error of at most $4H_t t^R$
+in the log ratio after integration. The isolated exchange has
+nonpositive log ratio. Summing and dividing by $2N_\pi$ proves
+\eqref{eq:many}.
+
+To count progress, let $b_L$ count all pairs of an edge and a word in
+$\mathcal W_L$ with the same endpoints, divided by the number of
+vertices. Here the word may use the edge. Then $b_L\le |E||\mathcal W_L|$,
+and
+\[
+ b_L(\pi^+)\le b_L(\pi)-|U|/N_\pi .
+\]
+Indeed, every pair upstairs projects to such a pair downstairs with
+at most two preimages. For each selected edge, one of its bypasses
+lifts without changing copies, since it avoids this edge and cannot
+visit any other selected edge within $L$ steps. The crossed edge
+changes copies, so neither lift gives a pair.
+
+Choose $R$ large enough that $2H_t t^R |E||\mathcal W_L|<\eta$.
+Starting at $*$, iterate while $f_L\ge\delta$.
+Maximality implies $f_L\le |E||\mathcal W_L||\mathcal W_R|\,|U|/N_\pi$,
+so $b_L$ then drops by a fixed positive amount at each step.
+The process terminates and~\eqref{eq:many} bounds the accumulated
+increase by $\eta$. If $E$ is empty, the one-vertex cover suffices.
+
+\subsection*{Covers obtained by weighted averaging}
+Now we construct covers with $f_L<\delta$ and
+$P_\pi(t)\ge D\log\beta-\eta$.
+Take arbitrarily large $n$ with every $n\mu(a)$ integral and put
+$|S|=n$. Average $Z_\pi(1)$ over independent uniform permutations.
+Restrict the state assignments to those using each $a$ exactly
+$n\mu(a)$ times. Then for each $e$ both $r_e$ and $d_e-s_e$
+occur with frequencies $h_e$. A uniform permutation matches their
+values with probability $\prod_i(nh_e(i))!/n!$. Whenever it does,
+the weights in~\eqref{eq:calibration} contribute
+$\prod_i h_e(i)^{-nh_e(i)}$ after permuting the factors $u_e$.
+The probability times this contribution is the reciprocal of a
+multinomial probability and hence at least one. It follows that
+\[
+ \EE_\pi Z_\pi(1)\ge
+ \frac{n!}{\prod_a(n\mu(a))!}\prod_a\mu(a)^{n\mu(a)}
+ \ge(n+1)^{-|A|}.
+\]
+For the last inequality, the indicated counts maximize the
+multinomial probability. Moving one item from an overrepresented
+state to an underrepresented one increases it, by the ratio of the
+two factorial expressions. There are at most $(n+1)^{|A|}$ count
+vectors. Since $K_{d,t}\ge\beta^d K_{d,1}$ entrywise,
+\begin{equation}\label{eq:softmean}
+ \EE_\pi Z_\pi(t)\ge\beta^{Dn}(n+1)^{-|A|}.
+\end{equation}
+
+Give each cover weight $Z_\pi(t)$. Exchanging the destinations of
+two edges of the same label changes this weight by a factor at most
+$B_t=(\beta/\alpha)^{2D}$ in either direction, by the entrywise
+bounds on the two changed factors. Fix $e,x$ and a word $w$ of
+length at most $L$. For each cover in which $w$ is a bypass of
+$(e,x)$, exchange its destination with that of $(e,y)$ for any $y$
+whose edge is unused by $w$. There are at least $n-L$ choices.
+The image cover determines the original pair of cover and $y$,
+because the walk is unchanged and its endpoint now has incoming
+edge of label $e$ from $y$. This also covers $y=x$. Hence the
+weighted probability of this bypass is at most $B_t/(n-L)$.
+
+The weighted mean of $f_L$ is at most
+$|E||\mathcal W_L|B_t/(n-L)$. For large $n$ at least half the
+weight lies on covers with $f_L<\delta$. By~\eqref{eq:softmean}
+some such cover has
+\[
+ P_\pi(t)\ge D\log\beta-
+         \frac{\log(2(n+1)^{|A|})}{n}.
+\]
+This proves the required estimate. Apply~\eqref{eq:nearby} to
+the two constructions with $L=2r+2$. First let $\delta,\eta$
+decrease to zero for fixed $r$, then let $r$ tend to infinity.
+We obtain $P_*(t)\ge D\log\beta$. Exponentiating and using continuity
+of the polynomial at $t=1$ proves~\eqref{eq:abstract}.
+
+\subsection*{The matrix specialization}
+Fix $M,N,B$ as in Section~\ref{sec:main}. Put $r=M$, $s=N-M$.
+Use the independent vertex experiment~\eqref{eq:law} at margin $r$,
+recording nonselections at columns. Take $A$ in the abstract model
+to be the set of all positive-probability count configurations,
+with their original probabilities. For an entry of size $c$, let
+$i$ be the row count and $j$ the column nonselection count. Set
+\[
+ a=(c-s)_+,\qquad b=(c-r)_+,\qquad d=c-a-b .
+\]
+Here $x_+=\max(x,0)$. Take the two counts to be $i-a,j-b$.
+Each ranges from zero to $d$, and a pair can be chosen independently
+because its two vertices are distinct. The marginal of $i-a$ equals
+that of $d-(j-b)$ by~\eqref{eq:law}. Their matching condition is
+$i+j=c$. Thus~\eqref{eq:abstract} gives $Z(B,M)\ge1$ once the
+remaining hypotheses are verified.
+
+Write
+\[
+ R_{c,r}(i)=\frac{(\max(c,r)-i)!}{\max(c,r)!},\qquad
+ L_c=\frac{\binom Nr\,\max(c,r)!\,\max(c,s)!\,d!}{c!\,(N-c)!}.
+\]
+Use $l_e(i-a)=L_cR_{c,r}(i)$ and $u_e(j-b)=R_{c,s}(j)$.
+For $i+j=c$, the identities
+\[
+ (\max(c,r)-i)!\,(j-b)!=(r-i)!\,j!,\qquad
+ (\max(c,s)-j)!\,(i-a)!=(s-j)!\,i!
+\]
+follow by comparing $c$ with $r,s$ in turn. Expanding
+$h_e(i-a)=\binom ci\binom{N-c}{r-i}/\binom Nr$
+proves~\eqref{eq:calibration}.
+
+It remains to verify the two half-plane conditions. Before removing
+the common powers $a,b$ and multiplying by positive constants, the
+polynomial is a product over vertices. At a vertex of quota $r$ with
+group sizes $c_j$ the factor is
+\begin{equation}\label{eq:star}
+ \sum_{\substack{\sum i_j=r\\0\le i_j\le c_j}}
+     \ \prod_j \binom{c_j}{i_j}R_{c_j,r}(i_j) z_j^{i_j}.
+\end{equation}
+Initially raise each size to $\max(c_j,r)$. Each one-variable
+weight then equals $1/i_j!$, so the polynomial is
+$(\sum_j z_j)^r/r!$. Reduce the raised sizes one unit at a time.
+Reducing $h\le r$ to $h-1$ multiplies the coefficient at exponent
+$i$ in the chosen variable by $(h-i)/h$. This is polarization in
+$h$ positions with one position set to zero and the others identified.
+Equivalently, first set that position to $\epsilon z$ and then let
+$\epsilon$ tend to zero. Stability persists since a configuration
+of positive weight at the final sizes survives every step.
+By homogeneity, rotating all the variables gives the right
+half-plane condition as well. The column factors use quota $s$.
+Removing common powers preserves nonvanishing on both open
+half-planes. This completes the comparison used in
+Section~\ref{sec:switch}.

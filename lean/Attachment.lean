@@ -1,7 +1,7 @@
 module
 
 public import MatchingSlot
-public import HKV28.BooleanPolar
+public import GroupPolar
 
 @[expose] public section
 
@@ -46,20 +46,16 @@ theorem normalized (p : X → ℝ) (q : Y → ℝ) (f : X → J) (g : Y → J)
     ∑ x, ∑ y, attach p q f g x y = 1 :=
   (sum_congr rfl (fun x _ => left _ _ _ _ hp h x)).trans hp'
 
-/-- Both orientations in the vertex step use the same signed shift.
-Only feasible monomials are included in the sample space. -/
+/-- Both orientations of the vertex step use a signed exponent shift,
+followed by polarization into one variable per remaining position. -/
 theorem shift_polar (d : ℕ) (w : X → ℂ) (k l : X → ℕ) (t : ℤ)
     (hshift : ∀ a, (l a:ℤ) = (k a:ℤ) + t) (hl : ∀ a, l a ≤ d)
-    (h : ∀ z : ℂ, HKV.Up z → (∑ a, w a * z^(k a)) ≠ 0)
-    (v : Fin d → ℂ) (hv : ∀ i, HKV.Up (v i)) :
-    (∑ a, w a * HKV.pol (l a) v) ≠ 0 :=
-  HKV.polar_up d w l (fun a _ => hl a) (fun z hz =>
-    have e (a : X) : z^(l a) = z^(k a)*z^t :=
-      calc
-        _ = z^(l a:ℤ) := (zpow_natCast z _).symm
-        _ = _ := by rw [hshift, zpow_add₀ (HKV.up_ne hz), zpow_natCast]
-    ne_of_eq_of_ne (by simp only [e, ← mul_assoc, ← sum_mul])
-      (mul_ne_zero (h z hz) (zpow_ne_zero t (HKV.up_ne hz)))) v hv
+    (h : ∀ z : ℂ, Margin.Polar.Up z → (∑ a, w a * z^(k a)) ≠ 0)
+    (v : Fin d → ℂ) (hv : ∀ i, Margin.Polar.Up (v i)) :
+    (∑ a, w a * Margin.Sample.average (fun _ : Fin d => 1) (l a) v) ≠ 0 :=
+  Margin.Sample.transfer (fun _ : Fin d => 1) (n:=d) (by simp) w l k
+    (-t).toNat t.toNat (fun a _ => hl a)
+    (fun a _ => by have := hshift a; omega) h v hv
 
 variable {ι : Type} [Fintype ι]
 

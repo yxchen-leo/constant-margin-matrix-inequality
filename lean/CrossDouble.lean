@@ -5,10 +5,9 @@ public import CrossLoss
 /-!
 # From a non-strict bound in twice the order to strictness
 
-The input is needed only at a specific double cover. The separate
-Lean 4.33.1 verification instantiates the input with the prior result
-of yukiiqwq245. No external coefficient theorem is assumed by the
-switch loss or the one-exceptional-row theorem.
+The input is needed only at a specific double cover. ApplyDouble supplies
+the weak comparison using the proof in AllMargins. Neither the switch loss
+nor the one-exceptional-row argument uses that comparison.
 -/
 
 @[expose] public section

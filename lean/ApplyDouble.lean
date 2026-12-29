@@ -2,32 +2,37 @@ module
 
 public import CrossEquality
 public import TiltNumerical
-public import HKVAnswer
+public import AllMargins
+public import MatrixStatement
 
 @[expose] public section
 
 /-!
 # Instantiating the double-cover theorem
 
-The coefficient comparison is due to yukiiqwq245, HKV.coefficientwise
-at da72eb5945121186f9d72424a25da563e4517c8f. HKVAnswer translates it
-to the original rational statement. This file uses that bound only on
-doubled orders and contains no copy of the external proof.
+The weak comparison is due to yukiiqwq245. The preceding modules prove it
+in this project, via the grouped interaction and finite covers. The exact
+switch loss below uses only the instance in twice the order.
 -/
 
 namespace Margin.Cross
 
 variable {k m n : ℕ} {B : Fin k → Fin k → ℕ}
 
-/-- For positive order use the translated coefficient comparison.
-The empty matrix is the unique scaled permutation in order zero. -/
-theorem doubled_checked (hm : 0 < m) (hn : m < n) :
-    doubledBound k m n :=
-  match k with
-  | 0 => fun D _ =>
-    have e : D = scaled (Equiv.refl (Fin 0)) n := funext fun i => Fin.elim0 i
-    e.symm ▸ (perm_equality (Equiv.refl (Fin 0)) hn.le).ge
-  | k+1 => fun D h => verified_MO198423 (2*(k+1)) m n (by omega) hm hn D h
+theorem weak_all_orders (hm : 0 < m) (hn : m < n) (hb : hasMargins n B) :
+    baseline k m n ≤ total m n B := by
+  by_cases hk : k = 0
+  · subst k
+    have e : B = scaled (Equiv.refl (Fin 0)) n := funext fun i => Fin.elim0 i
+    rw [e]
+    exact (perm_equality _ hn.le).ge
+  let : NeZero k := ⟨hk⟩
+  have H := Calibration.lower (k:=k) (B:=B) (m:=m) (n:=n) ⟨hm,hn,hb⟩
+  have hc : 0 < baseline k m n := zpow_pos (Nat.cast_pos.mpr (Nat.choose_pos hn.le)) _
+  rwa [ratio_total hn.le, le_div_iff₀ hc, one_mul] at H
+
+theorem doubled_checked (hm : 0 < m) (hn : m < n) : doubledBound k m n :=
+  fun _ h => weak_all_orders hm hn h
 
 theorem gap_all_orders (hm : 0 < m) (hn : m < n) (hb : hasMargins n B)
     (np : ¬∃ p, B = scaled p n) :
@@ -72,3 +77,7 @@ theorem root_limit_all_orders {L : ℕ} (hL : 0 < L)
     (rational_all_orders (hL.trans_le hi) (by omega) hb).1)
 
 end Margin.Cross
+
+/-- The credited catalogue statement, with its original quantifiers and signed exponent. -/
+theorem verified_MO198423 : OMA.S_mo_198423.Target :=
+  fun _ _ _ _ hm hn _ hb => Margin.Cross.weak_all_orders hm hn hb

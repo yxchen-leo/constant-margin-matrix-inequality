@@ -63,9 +63,9 @@ split, whence $w_B(A)\ge C^{-k}$. It follows that
  Z(B,M)^2\ge Z(\widehat B,M)+2C^{-2k}.
 \end{equation}
 Everything up to this point holds without a previous coefficient
-bound. We now use \texttt{HKV.coefficientwise} from~\cite{Prior}
-on the particular matrix $\widehat B$. Equation~\eqref{eq:profile}
-in order $2k$ gives $Z(\widehat B,M)\ge1$. This proves the gap.
+bound. Applying the weak comparison of~\cite{Prior} in order $2k$
+gives $Z(\widehat B,M)\ge1$ and proves the gap. For the version
+checked here see Appendix~\ref{sec:all}.
 \end{proof}
 
 In particular, the assertion of Corollary~\ref{cor:point} holds for
@@ -100,20 +100,18 @@ forest (2811255), order three (2811937), the general threshold
 
 Chen Yanxi used OpenAI Codex for mathematical development,
 computation, Lean proofs and preparation of this manuscript.
-The accompanying Lean~4.35.0 project builds the earlier proof
-of~\cite{Prior} from its pinned sources. It translates the coefficient
-inequality to the rational sum in~\eqref{eq:Z} and applies the result
-at order $2k$ to the switched table. Thus the proof of
-Theorem~\ref{thm:gap} in this project requires no additional
-comparison hypothesis. It also proves the equality criterion for
-expected lift permanents and convergence of the roots to the infimum
-of every positive tail. Identification with~\eqref{eq:objective}
-uses the literature cited in Section~\ref{sec:cover}.
+The accompanying Lean~4.35.0 project proves the restricted
+comparison and its equality cases independently of the general
+comparison. Its verification of the finite calculation includes the
+entry bounds, orbit counts and minima in Section~\ref{sec:finite}.
+It also gives a direct proof of~\eqref{eq:sandwich} and identifies
+the limit and every positive-tail infimum with~\eqref{eq:objective}.
 
-The project also verifies Section~\ref{sec:row}, the binary
-contraction in Lemma~\ref{lem:binary}, parts of the forest and
-threshold arguments, the grid inequality~\eqref{eq:grid} and the
-divisibility reduction given the row bounds. The independent proof
-in Sections~\ref{sec:stable}--\ref{sec:finite} is only partly
-formalized. The two programs of Section~\ref{sec:finite} check the
-finite bounds and matrix counts separately.
+The general comparison has a separate development within the project.
+It follows the mathematical argument of~\cite{Prior} and supplies
+the input at the switched matrix in~\eqref{eq:switch}.
+All required proofs build with the pinned Mathlib dependencies.
+The comparison interface lists 100 statements, including the
+original rational formulation by \texttt{@caprest} and the
+unrestricted gap and equality results. Its statement file is
+compiled separately from the proofs.

@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 COMPUTATIONS = ROOT / "computations"
 PROOF = ["check_four", "audit_four"]
+GENERATORS = ["lean_log_data", "lean_four_data"]
 EXTRA = ["check_three", "check_forest", "check_recursions"]
 
 
@@ -52,10 +53,14 @@ def compare(proof, audit):
 def verify(proof_only=False):
     require(sys.version_info >= (3, 10) and __debug__, "use Python 3.10+ without -O")
     compare(*(rerun(name) for name in PROOF))
+    for name in GENERATORS:
+        print("REGENERATE", name, flush=True)
+        subprocess.run([sys.executable, "-B", "-E", str(COMPUTATIONS / (name + ".py"))],
+                       cwd=COMPUTATIONS, check=True)
     if not proof_only:
         for name in EXTRA:
             rerun(name)
-    print("PASS finite checks. Analytic arguments are in the paper.")
+    print("PASS finite checks and reproduction of the Lean proof data.")
 
 
 def main():

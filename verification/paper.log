@@ -1,32 +1,44 @@
-PASS tectonic ConstantMarginInequality.pdf (202716 bytes)
+PASS tectonic ConstantMarginInequality.pdf (249080 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic ConstantMarginInequality.pdf (202716 bytes)
+US Letter, 28 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  28.75  28.75  48.15  25.40
+02  28.58  28.40  27.52  39.16
+03  28.58  28.40  27.52  31.93
+04  28.58  28.40  27.52  34.22
+05  28.58  28.22  27.52  38.81
+06  28.58  28.40  27.52  35.98
+07  28.58  28.40  27.52  33.51
+08  28.58  28.40  27.52  32.28
+09  28.58  28.40  27.52  32.10
+10  28.58  28.40  27.52  42.86
+11  28.58  28.40  27.52  56.27
+12  28.58  28.40  27.52  36.87
+13  28.58  28.58  27.52  58.56
+14  28.58  28.40  27.52  34.40
+15  28.58  28.40  27.52  31.93
+16  28.58  28.22  27.52  46.57
+17  28.58  28.40  27.52  38.28
+18  28.58  28.40  27.52  39.33
+19  28.75  28.40  27.52  35.81
+20  28.58  28.40  27.52  33.16
+21  28.58  28.40  27.52  32.10
+22  28.58  28.40  27.52  45.16
+23  28.75  28.40  27.52  49.57
+24  28.58  28.40  27.52  35.63
+25  28.58  28.40  27.52  36.34
+26  28.58  28.40  27.52  44.10
+27  28.75  28.40  27.52  33.34
+28  28.58  28.40  27.52  54.15
+All page margins passed, including the running heads and page numbers.
+
+PASS tectonic ConstantMarginInequality.pdf (249080 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP ConstantMarginInequality-arXiv.zip 93 files SHA256 46c95a1dae6c44f864d22caf58ea3e6b0d402ca5911f884b5ba69abd1e0180d2
+ZIP ConstantMarginInequality-arXiv.zip 177 files SHA256 2e42f0f1417146f842e78da633421ac3c0c316f47710c521f42e1e1d162bc312
 PASS manuscript and computations
-Checked a second isolated build with the same PDF digest and a clean final TeX log.
-US Letter, 22 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
-01  28.75  28.75  48.15  25.40
-02  28.58  28.40  27.52  40.57
-03  28.58  28.40  27.52  37.92
-04  28.58  28.40  27.52  32.28
-05  28.58  28.22  27.52  32.46
-06  28.58  28.40  27.52  32.10
-07  28.58  28.40  27.52  32.63
-08  28.58  28.40  27.52  35.45
-09  28.58  28.40  27.52  47.45
-10  28.58  28.40  27.52  39.51
-11  28.58  28.40  27.52  38.10
-12  28.58  28.58  27.52  48.15
-13  28.58  28.40  27.52  36.16
-14  28.58  28.40  27.52  32.81
-15  28.58  28.40  27.52  44.80
-16  28.58  28.40  27.52  45.68
-17  28.75  28.40  27.52  67.03
-18  28.58  28.40  27.52  42.16
-19  28.58  28.58  27.52  35.28
-20  28.58  28.40  27.52  35.81
-21  28.75  28.40  27.52  113.07
-22  29.10  28.75  27.52  148.17
-All page margins passed, including the running heads and page numbers.
+
+Title A coefficient inequality for finite-cover Bethe permanents Author Chen Yanxi
+PASS 28 US Letter pages, 22 embedded fonts, 133 named destinations, 198 internal links, 12 HTTPS links
+PDF byte count 249080 SHA256 12bf9df72c4cfebb54aeaa2773d5e80983262fcd6852fb0146aa39fbb9e8d603
+PASS all reference URLs match the source
+PASS distributed PDF matches the repository and extracted archive rebuilds.

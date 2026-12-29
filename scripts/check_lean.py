@@ -13,7 +13,7 @@ import tempfile
 
 import check_axioms
 import check_comparator
-import prepare_hkv
+import proof_inventory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,14 +36,14 @@ def command(args: list, directory: Path = PACKAGE) -> str:
 
 
 def inputs() -> dict[str, str]:
-    upstream = prepare_hkv.check()
-    files = list(PACKAGE.glob("*.lean")) + list((PACKAGE / "HKV28").rglob("*.lean"))
-    need({f.relative_to(PACKAGE).as_posix() for f in files if f.parts[-2] == "HKV28"
-          or f.name == "HKV28.lean"} == set(upstream), "Unexpected upstream file")
+    files = list(PACKAGE.glob("*.lean"))
+    for child in PACKAGE.iterdir():
+        if child.is_dir() and child.name != ".lake":
+            need(not any(child.rglob("*.lean")), f"Unlisted Lean source in {child}")
     statement = (PACKAGE / "MatrixStatement.lean").read_text(encoding="utf-8")
     raw = (statement.removeprefix("module\n\n").replace("public import ", "import ")
            .replace("\n\n@[expose] public section", ""))
-    need(hashlib.sha256(raw.encode()).hexdigest() == prepare_hkv.sources()["target"],
+    need(hashlib.sha256(raw.encode()).hexdigest() == "2a86bff9815ee18d40a05be65c332872f36045d5fc70c6df562c794cdc5fb803",
          "Catalogue proposition differs from the pinned extraction")
     for path in ("lakefile.toml", "lean-toolchain", "lake-manifest.json",
                  "audit.json", "comparator.json"):
@@ -96,16 +96,22 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 42 and len(names) == 248 and len(set(names)) == len(names)
-         and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
-         "Invalid or incomplete list of theorems")
+    modules, owners = proof_inventory.inventory(PACKAGE)
+    challenge = (PACKAGE / "Challenge.lean").read_text("utf-8")
+    obligations = proof_inventory.theorem_names(challenge)
+    need(modules == audit["modules"], "The import graph changed")
+    need(len(targets) == 100 and len(names) == 1162 and len(set(names)) == len(names)
+         and set(names) == set(owners) and len(obligations) == len(targets)
+         and set(obligations) == set(targets), "Invalid or incomplete list of theorems")
+    need(len(challenge.splitlines()) <= 1000 and len(challenge.encode("utf-8")) <= 100 * 1024,
+         "Challenge exceeds the statement budget")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
          and set(config["permitted_axioms"]) == check_axioms.STANDARD,
          "Unexpected comparator policy")
-    need(targets[-3:] == ["Margin.Cross.gap_all_orders", "Margin.Cross.rational_all_orders",
+    need(targets[39:42] == ["Margin.Cross.gap_all_orders", "Margin.Cross.rational_all_orders",
                           "Margin.Cross.evaluations_all_orders"] and
-         "doubledBound" not in (PACKAGE / "Challenge.lean").read_text("utf-8"),
+         "doubledBound" not in challenge and targets[-1] == "verified_MO198423",
          "Expected the unconditional all-order statements")
     report = (PACKAGE / "Audit.lean").read_text("utf-8")
     need(re.findall(r"(?m)^#print axioms (.+)$", report) == names, "Stale Audit.lean")
@@ -116,15 +122,22 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         rel = name.replace(".", "/") + ".lean"
         need(name not in done and rel in files, f"Bad module {name}")
         text = (PACKAGE / rel).read_text("utf-8")
-        need(text.startswith("module\n"), f"Missing module header in {name}")
+        need(text.startswith("module\n") and len(text.splitlines()) <= 10000,
+             f"Bad module header or excessive source length in {name}")
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
         need(imports == row["imports"] and "Challenge" not in imports
              and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
              f"Unexpected imports in {name}")
         if name == "Challenge":
-            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)\
-                 and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)
+                 and len(re.findall(r"(?m):= by sorry$", text)) == len(targets)
+                 and len(re.findall(r"\bsorry\b", text)) == len(targets),
                  "Challenge must contain exactly the listed independent proof obligations")
+            lines = text.splitlines()
+            for i, line in enumerate(lines):
+                if re.match(r"^(?:noncomputable )?(?:def|abbrev|structure|inductive) ", line):
+                    need(i > 0 and lines[i-1].startswith("/-- ") and lines[i-1].endswith(" -/"),
+                         f"Missing mathematical description at Challenge.lean:{i+1}")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
@@ -176,7 +189,6 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict, jobs: int) -
 
 def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--jobs", type=int, default=1, help="Concurrent isolated Lean processes")
-    parser.add_argument("--hkv", type=Path, help="Prepare upstream sources from ZIP or directory")
     parser.add_argument("--mathlib", type=Path, help="An already cached, pinned Mathlib checkout")
     parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
     parser.add_argument("--lake-comparator", action="store_true",
@@ -184,13 +196,11 @@ def arguments(parser: argparse.ArgumentParser) -> None:
 
 
 def verify(opts: argparse.Namespace) -> None:
-    if opts.hkv:
-        prepare_hkv.prepare(opts.hkv)
     snapshot = inputs()
     audit = load("audit.json")
     config = load("comparator.json")
     names = inspect(audit, config, snapshot)
-    print("Verified catalogue type, 46 pinned port files and local module inventory.", flush=True)
+    print("Verified catalogue type, module inventory and independent proof imports.", flush=True)
     with tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir) as tmp:
         work = Path(tmp).resolve()
         tools, env = environment(work, opts.mathlib.resolve() if opts.mathlib else None)

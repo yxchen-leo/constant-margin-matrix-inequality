@@ -3,10 +3,16 @@ PASS check_four matched the saved data
 RUN audit_four
 PASS audit_four matched the saved data
 PASS independent calculations agree on all six exceptional cases
+REGENERATE lean_log_data
+PASS 88 packed log-factorials, 10 grid rows, 390 affine tests and six exceptions
+REGENERATE lean_four_data
+OrbitLayers: 40308 characters
+OrbitSplits: 266689 characters
+TableCounts: 6554 characters
 RUN check_three
 PASS check_three matched the saved data
 RUN check_forest
 PASS check_forest matched the saved data
 RUN check_recursions
 PASS check_recursions matched the saved data
-PASS finite checks. Analytic arguments are in the paper.
+PASS finite checks and reproduction of the Lean proof data.

@@ -1,11 +1,12 @@
 # History
 
-## Version 1.3.0-rc1 · local candidate · 29 December 2026
+## Version 1.3.0 · 29 December 2026
 
-* Build the earlier coefficient proof by yukiiqwq245 in the same Lean 4.35.0 environment as the switch argument. The [last three comparisons](lean/comparator.json) now cover the unrestricted results. The old implications are still available as intermediate lemmas.
-* Add the exact expectation formula, equality test and positive-tail limit for permutation lifts to the main audit. Preserve the [historical Lean 4.33.1 build](docs/lean-bridge.md).
-* Check the binary stability and capacity argument, the attachment lemmas, the quantitative threshold estimates, the grid inequality and the conditional reduction for indivisible entries. Replace the calculus argument for the tangent in Section 4 with the logarithm inequality used in Lean. Add an integer proof of the grid test to Section 7.
-* Expand the audit from 185 to 248 declarations while keeping 42 independent comparisons. The new modules and scope limits are in the [theorem map](docs/theorem-map.md).
+* Complete the independent proof of Theorem 1.1 and Corollary 8.1 in Lean 4.35.0. This includes all margins through order four, the explicit threshold, the equality criteria and the one-row and one-column results of Section 9.
+* Prove the analytic reductions and all entries of the two order-four tables. Verify 109 grid rows, the 396 parameter pairs, the exceptional score bounds and the counts and minima across 221 orbits. Supply two reproducible programs for the Lean proof data alongside the independent Python calculations.
+* Derive the permutation-lift expectation, the variational bounds of Proposition 8.2, the limit and every positive-tail infimum. Formalize the grouped-summand obstruction in the 12-cycle example.
+* Give the general comparison argument of yukiiqwq245 in Appendix A and implement it locally. The same project now proves the doubled-order input to the gap theorem. The tagged [v1.2.0 materials](https://github.com/yxchen-leo/constant-margin-matrix-inequality/tree/v1.2.0/scripts/prior) preserve the previous Lean 4.33.1 reproduction.
+* Expand the [comparison](lean/comparator.json) from 42 to 100 statements and the theorem audit from 185 to 1,162. The [theorem map](docs/theorem-map.md) gives the assumptions and locations. The revised manuscript has 28 pages.
 
 ## Version 1.2.0 · 22 December 2026
 

@@ -157,3 +157,63 @@ reduces the degree by one, proving the decomposition by induction.
 Direct evaluation of~\eqref{eq:profile} gives the same counts of
 labelled matrices and orbits, the same equality test and the same
 strict minima in each case.
+
+\subsection*{Verification in Lean}
+The Lean calculation proves the entries of both tables using integer
+inequalities and finite lists. It also proves why the lists suffice.
+The two Python computations above serve as separate checks.
+
+\emph{Rounding.}
+For $1\le j\le87$ split $j=2^a x$ as above. Take $H=2^{64}$,
+$\Lambda=2^{52}$ and start at the integer $u=Hx\in[H,2H)$.
+One step emits $\epsilon=\indic_{\{u^2\ge2H^2\}}$ and replaces $u$
+by $u'=\floor{u^2/(2^\epsilon H)}$. Then $H\le u'<2H$ and
+\[
+ 0\le 2\log(u/H)-\epsilon\log 2-\log(u'/H)\le 1/H.
+\]
+Indeed $u'\le u^2/(2^\epsilon H)<u'+1$ and $\log(1+1/u')\le1/u'$. After 52 steps let $b_j$
+be $\Lambda a$ plus the integer with these 52 binary digits in order.
+The unprocessed logarithm is below $\log2$ and accumulated error
+is at most $(\Lambda-1)/H<\log2$. Thus
+\[
+ b_j\frac{\log2}{\Lambda}\le\log j\le (b_j+2)\frac{\log2}{\Lambda}.
+\]
+The kernel checks the first differences of a table of the partial
+sums of $b_j$. Directed rounding of factorial ratios now gives bounds
+on all the binomial logarithms. To convert to natural units we use
+$0.6931471803\le\log2\le0.6931471808$. For Table~\ref{tab:grid} it bounds
+the gap for every row from below and exhibits a row less than one
+unit above the printed lower bound.
+
+\emph{Row estimates.}
+In units of $(\log2)/\Lambda$ let $a$ bound $N^3\log g$ from above
+and $w_b$ bound $N(N^2+3(N-b)^2)\ell(b)$ from above.
+For each of the 390 regular pairs one integer $\lambda$ satisfies
+\[
+ 4w_b+a < (4b-N)\lambda \qquad(0\le b<N).
+\]
+Summing over a row cancels the affine right side, proving $S_i<0$.
+For the other six pairs the kernel checks all nonpure rows. It
+also verifies a row within one millionth of each upper bound,
+with an indivisible entry when the bound is $A'$.
+
+\emph{Orbit counts and minima.}
+Start with the zero table. For each listed table add each of the
+24 permutation matrices and check a row and column relabelling to
+a listed table at the next margin. This gives 1,488 transitions
+and list lengths $1,1,5,12,43,106$ at margins zero through five.
+The decomposition by Hall's theorem proves coverage. To distinguish
+the listed orbits, read each row as a base-eight integer, cube it
+and sum over rows. Cube that sum and add over the 24 column orders.
+This invariant takes distinct values within each list, as checked
+directly. Orbit--stabilizer then gives the labelled counts.
+
+For each of the 215 nonscaled representatives across the six cases
+it suffices to sum a subset of the normalized terms in~\eqref{eq:Z}.
+The kernel checks membership and distinctness of the chosen $A$'s
+and rounds their contributions \emph{down} in units of $10^{-4}$.
+The 13,104 terms so checked give at least the stated minima.
+For one representative per case, a separate test generates all
+sums of $m$ supported permutation matrices subject to $A\le B$.
+It verifies that the selected terms exhaust the possibilities,
+that no rounding is lost and that their sum attains the bound.

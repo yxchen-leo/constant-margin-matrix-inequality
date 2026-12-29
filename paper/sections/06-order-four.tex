@@ -63,25 +63,20 @@ of constant $j$ it satisfies
  E''(d)=\sum_{i=0}^{j-1}\left(\frac1{d^2}-\frac1{(d-i)^2}\right)
              +\frac{j^2(2d-pd-j)}{d^2(d-j)^2}.
 \]
-The summand is decreasing in $i$, so the sum is bounded below by its
-integral over $[0,j]$, namely $-j^2/(d^2(d-j))$.
+For $0\le i<j$ we have
+$(d-i)^{-2}\le(d-i-1)^{-1}-(d-i)^{-1}$. Summing gives the lower
+bound $-j^2/(d^2(d-j))$ for the sum in this display.
 Hence $E''(d)\ge j^2q/(d(d-j)^2)\ge0$.
 
 It remains to compare the endpoints $d=j/p$. At a positive endpoint
 we have $pd=j$ and $d-j=qd$. Writing the falling factorial as
 $\Gamma(d+1)/\Gamma(qd+1)$ and using the remainder
-in~\eqref{eq:binet}, we obtain
+in~\eqref{eq:remainder}, we obtain
 \[
  E(d)=-\tfrac12\log q+ R(d)-R(qd)<-\tfrac12\log q .
 \]
-These values increase with $d$. Indeed, differentiation
-in~\eqref{eq:binet} and the substitution $t=du$ give
-\[
- dR'(d)=-2\int_0^\infty\frac{u}{1+u^2}
-                 \frac{d}{\exp(2\pi du)-1}\dd u.
-\]
-For each $u>0$ the last fraction strictly decreases with $d$, so
-$R'(d)>qR'(qd)$. The first positive endpoint satisfies
+These endpoint values are nondecreasing by Lemma~\ref{lem:scale}
+with $c=q$. The first positive endpoint satisfies
 $E(1/p)=(q\log q+p)/p>0$. Convexity on each interval now gives
 $E(N-b)\le E(N)<-\tfrac12\log q$. Since $P(m)=-L_m$, this proves
 both inequalities.
@@ -148,12 +143,11 @@ $[m-1,m]$ gives
 \begin{align*}
  G_m(1-\delta)&\le L_m-p(1-\log p)+3p^2,\\
  G_m(\delta)&\le 4m\big(\delta+(1-\delta)\log(1-\delta)\big)
-       \le\frac{2m\delta^2}{1-\delta}\le\frac{2p^2}{1-p}.
+       \le 4m\delta^2\le4p^2.
 \end{align*}
-The middle bound follows by integrating
-$-\log(1-u)\le u/(1-\delta)$ for $0\le u\le\delta$.
+The middle bound uses $\log(1-\delta)\le-\delta$.
 As $p\le1/8$ and $-\log p\ge\log8>2$, we have
-$p(1-\log p)-3p^2-2p^2/(1-p)>p/(2q)$. Also $G_m(0)=0$.
+$p(1-\log p)-7p^2>p/(2q)$. Also $G_m(0)=0$.
 
 Both types of vertices therefore satisfy
 $\sum_iG_m(x_i)<L_m-p/(2q)$. The same bound holds on every polytope by convexity.

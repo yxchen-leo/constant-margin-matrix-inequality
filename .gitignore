@@ -28,7 +28,3 @@ Thumbs.db
 .env.*
 
 .venv/
-
-# Derived from independently supplied, hash-pinned upstream inputs.
-/lean/HKV28/
-/lean/HKV28.lean

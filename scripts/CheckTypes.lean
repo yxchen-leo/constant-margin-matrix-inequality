@@ -1,9 +1,10 @@
+module
+
 /-
 Copyright 2026 Chen Yanxi. Licensed under Apache-2.0.
 The comparison uses the public interfaces of Lake.Check in Lean 4.35.0.
 The primitive list follows Lake/CLI/Check.lean in that version.
 -/
-module
 
 import Lake.Check.Compare
 import Lake.Check.Axioms

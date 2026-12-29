@@ -1,17 +1,11 @@
 module
 
-public import MatchingSlot
-public import StableSlots
-public import Grid
-public import LargeMargin
-public import Attachment
-public import ExceptionRows
+public import Dilations
+public import DoubledCycle
 public import ExpectedLift
-public import ForestCharge
-public import CoverLimit
-public import TailLimit
-public import CrossEquality
-public import TiltNumerical
+public import GridPrecision
+public import ScoreWitness
+public import TableCounts
 public import TiltTranspose
 
 @[expose] public section

@@ -1,6 +1,6 @@
 name = "ConstantMarginInequality"
-version = "1.3.0-rc1"
-defaultTargets = ["Solution", "Audit"]
+version = "1.3.0"
+defaultTargets = ["Solution", "Challenge", "Audit"]
 
 [[require]]
 name = "mathlib"
@@ -9,7 +9,34 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "CoverMass"
-roots = ["CoverDefinitions", "CoverMass", "MatchingSlot", "ForestCharge", "Grid", "StableSlots", "LargeMargin", "Attachment", "ExceptionRows", "TailLimit", "MatrixBridge", "SmallOrders", "Support", "CoverLimit", "CrossSheets", "CrossBoundary", "CrossPairs", "CrossMass", "TiltKernel", "TiltBlock", "TiltWindow", "TiltPeak", "TiltPlane", "TiltProduct", "TiltComplement", "TiltLayers", "TiltCount", "TiltRow", "TiltSparse", "TiltPure", "TiltOne", "CrossRange", "CrossLoss", "CrossDouble", "CrossEquality", "TiltNumerical", "TiltTranspose"]
+roots = [
+  "MatchingSlot", "SlotPolar", "GroupChoose", "GroupPolar", "Attachment",
+  "SlotLimits", "StableSlots", "GroupBounds", "VertexLaw", "LeafStep",
+  "ForestLaw", "SplitGroups", "TiltKernel", "TiltBlock", "TiltWindow",
+  "TiltPeak", "TiltPlane", "TiltProduct", "CoverDefinitions", "CoverMass",
+  "MatrixBridge", "SmallOrders", "Support", "CrossSheets", "CrossBoundary",
+  "CrossPairs", "CrossMass", "TiltComplement", "TiltLayers", "TiltCount",
+  "CrossRange", "TiltRow", "TiltSparse", "TiltPure", "TiltOne",
+  "CrossLoss", "CrossDouble", "SquareLaw", "TiltLaw", "Reserve",
+  "SparseEdges", "FractionalForest", "ForestCharge", "LargeMargin", "Interpolation",
+  "StirlingTerms", "StirlingScale", "ContinuousMass", "PoissonBend", "Grid",
+  "PoissonCost", "RowCurve", "SimplexRows", "RowScore", "SelectForest",
+  "CycleSix", "CrossEquality", "HyperAtoms", "AdjacentPeak", "ThreeChoice",
+  "ThreePeaks", "FourOrbits", "LowerSums", "SmallSide", "OrderThree",
+  "DyadicLogs", "AffineRows", "ExceptionRows", "FiniteWeights", "OrbitLayers",
+  "OrbitSplits", "UpperSums", "OrderFourCases", "HighRange", "TailLimit",
+  "CoverLimit", "Independent", "Dilations", "DoubledCycle", "TiltNumerical",
+  "Channel", "PortIdentity", "ChannelAction", "Panels", "Influence",
+  "ShellBound", "PortSum", "PortMinors", "ExchangeSign", "Covers",
+  "Patches", "Tracks", "SheetRadius", "Defects", "SparseSwitch",
+  "BreakingLoops", "SparsePacking", "UpperCover", "SheetSwitch", "CoverWeights",
+  "PartitionCount", "CentralType", "PortAverage", "GroupedLower", "QuotaRate",
+  "QuotaWords", "QuotaTrim", "LiveStates", "CountRange", "AllMargins",
+  "MatrixStatement", "ApplyDouble", "CountProfiles", "BetheSample", "BetheGroups",
+  "BetheLower", "BinomialCentre", "BetheMaximum", "LiftAverage", "DegreeLifts",
+  "ExpectedLift", "GridPrecision", "ScoreWitness", "OrbitSizes", "CanonicalTables",
+  "TableCounts", "TiltTranspose",
+]
 
 [[lean_lib]]
 name = "Challenge"
@@ -19,10 +46,3 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Audit"
-
-[[lean_lib]]
-name = "HKV28"
-
-[[lean_lib]]
-name = "LiftComparison"
-roots = ["MatrixStatement", "HKVBridge", "HKVAnswer", "ApplyDouble", "ExpectedLift"]

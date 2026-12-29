@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 import build_paper
-from check_computations import EXTRA, PROOF
+from check_computations import EXTRA, GENERATORS, PROOF
 
 PROGRAMS = PROOF + EXTRA
 
@@ -22,28 +22,27 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its 42 placeholders
-belong to the question only. The proof modules are imported by lean/Solution.lean. Each
-interface is compiled separately. The scripts need Python 3.10+, Git, and
-the Lean installation selected by lean/lean-toolchain.
+The self-contained interface is in lean/Challenge.lean. Its 100 placeholders
+belong to the question only. The solution imports the proofs through
+lean/Solution.lean. The two modules are compiled separately. The scripts
+need Python 3.10+, Git, a C toolchain and the Lean installation selected
+by lean/lean-toolchain.
 
 Run from this directory in a shell with Lean available through elan.
 
-    python scripts/prepare_hkv.py /path/to/Math-COMMIT.zip
     cd lean
     lake exe cache get
     cd ..
     python scripts/check_lean.py
     python scripts/check_computations.py
 
-The main build checks the all-order gap, the formula and equality cases
-of the lift expectations, and the positive-tail limit in Lean 4.35.0.
-Obtain the earlier coefficient proof by yukiiqwq245 from
-https://github.com/yukiiqwq245/Math/archive/da72eb5945121186f9d72424a25da563e4517c8f.zip
-Pass the downloaded ZIP or the Conjecture28 directory to prepare_hkv.py.
-The driver checks 46 input and output hashes. The archive excludes those
-external Lean sources. The older Lean 4.33.1 driver in scripts/prior is
-optional. See docs/lean-bridge.md for both sets of instructions.
+The Lean 4.35.0 build covers the independent bounds through order four
+and above the stated threshold, the finite tables, the lift expansion
+and the variational limit. It includes a separate proof of the all-order
+weak comparison following yukiiqwq245. This supplies the doubled-order
+input for the sharp gap. The pinned Lake dependencies suffice.
+See docs/lean-bridge.md for attribution and docs/theorem-map.md for the
+interface between the paper, the proof modules and the statements.
 
 Further documentation and a theorem index are available at
 https://github.com/yxchen-leo/constant-margin-matrix-inequality
@@ -71,20 +70,15 @@ def gather() -> dict[str, bytes]:
              "lean/lakefile.toml", "lean/lake-manifest.json", "lean/comparator.json",
              "lean/audit.json", "scripts/CheckTypes.lean", "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
-             "scripts/prepare_hkv.py", "scripts/prior/ported.json", "docs/lean-bridge.md",
-             "scripts/check_computations.py", "scripts/prior/HKVAnswer.lean",
-             "scripts/prior/HKVBridge.lean", "scripts/prior/ApplyDouble.lean",
-             "scripts/prior/ExpectedLift.lean", "scripts/prior/sources.json", "scripts/prior/verify.py"]
+             "scripts/proof_inventory.py", "docs/lean-bridge.md", "docs/theorem-map.md",
+             "scripts/check_computations.py", "lean/README.md", "docs/contributions.md"]
     files.extend(
-        "computations/" + name + ".py" for name in PROGRAMS
+        "computations/" + name + ".py" for name in PROGRAMS + GENERATORS
     )
     files.extend(
         "computations/results/" + name + ".json" for name in PROGRAMS
     )
-    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean")
-                 if p.name != "HKV28.lean")
-    if any(name.startswith("lean/HKV28") for name in files):
-        raise SystemExit("Unexpected external Lean source in archive")
+    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean"))
     for name in files:
         file = ROOT / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(ROOT):
